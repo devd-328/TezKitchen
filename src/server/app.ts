@@ -1,4 +1,5 @@
 import express, { type ErrorRequestHandler } from 'express';
+import type { MenuEntry } from '../lib/menu.ts';
 import { allow, currentUser, sameSiteOnly } from './access.ts';
 import { auth } from './auth.ts';
 import { db } from './db.ts';
@@ -24,6 +25,19 @@ app.get('/api/counters', allow('CASHIER', 'MANAGER'), async (_req, res) => {
   res.json(
     await db.counter.findMany({ where: { branchId }, select: { id: true, code: true }, orderBy: { code: 'asc' } }),
   );
+});
+
+app.get('/api/menu', allow('CASHIER', 'MANAGER'), async (_req, res) => {
+  const { branchId } = currentUser(res);
+  const items = await db.branchMenuItem.findMany({
+    where: { branchId },
+    select: {
+      isAvailable: true,
+      menuItem: { select: { id: true, name: true, category: true, price: true, contents: true } },
+    },
+    orderBy: { menuItem: { position: 'asc' } },
+  });
+  res.json(items.map(({ isAvailable, menuItem }): MenuEntry => ({ ...menuItem, isAvailable })));
 });
 
 app.use('/api', (_req, res) => {
