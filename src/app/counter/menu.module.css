@@ -1,0 +1,202 @@
+.message {
+  margin: 0;
+  padding: 24px 0;
+  font-size: 18px;
+}
+
+.message button {
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.categories button {
+  flex: 1 1 auto;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.categories button[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.grid,
+.big,
+.mini {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.grid {
+  flex: 1;
+  grid-auto-rows: minmax(168px, 1fr);
+}
+
+.big {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  grid-auto-rows: 300px;
+}
+
+.mini {
+  gap: 8px;
+}
+
+.restTitle {
+  margin: 8px 0 0;
+  font-size: 18px;
+}
+
+.tile {
+  --ray-1: #fbe3a6;
+  --ray-2: #f9da8c;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 18px;
+}
+
+.tile[data-category='CHICKEN'] {
+  --ray-1: #f8d7c0;
+  --ray-2: #f5caac;
+}
+
+.tile[data-category='SIDES'] {
+  --ray-1: #cfe6d6;
+  --ray-2: #bfddc9;
+}
+
+.tile[data-category='DEALS'] {
+  --ray-1: #1f7559;
+  --ray-2: #2a8266;
+}
+
+/* A sunburst behind the drawing */
+.stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 64px;
+  background: repeating-conic-gradient(from 0deg at 50% 100%, var(--ray-1) 0deg 10deg, var(--ray-2) 10deg 20deg);
+}
+
+.stage svg {
+  position: absolute;
+  left: 10%;
+  top: 8%;
+  width: 80%;
+  height: 84%;
+}
+
+.words {
+  min-width: 0;
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.3;
+}
+
+.contents {
+  font-size: 14px;
+  margin: 2px 0 4px;
+}
+
+.grid .tile[data-category='DEALS'],
+.big .tile[data-category='DEALS'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+/* Deals are twice as wide, so 10 items fill the grid with no gaps. */
+.grid .tile[data-category='DEALS'] {
+  grid-column: span 2;
+  flex-direction: row;
+}
+
+.grid .tile[data-category='DEALS'] .stage {
+  flex: 1 1 46%;
+}
+
+.grid .tile[data-category='DEALS'] .words {
+  flex: 0 1 54%;
+}
+
+.mini .tile {
+  flex-direction: row;
+  align-items: center;
+  min-height: 84px;
+  padding: 0 0 0 10px;
+  font-size: 16px;
+}
+
+.mini .stage {
+  flex: 0 0 40px;
+  min-height: 30px;
+  background: none;
+}
+
+.mini .stage svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mini .contents {
+  display: none;
+}
+
+/* The category is part of these selectors so that they beat the deal colours above. */
+.tile[data-category][data-off] {
+  --ray-1: #dee3de;
+  --ray-2: #dee3de;
+  border-color: var(--line);
+  background: #e9ece6;
+  color: var(--muted);
+}
+
+.tile[data-off] svg {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+@media (max-width: 999px) {
+  .grid,
+  .mini {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid {
+    grid-auto-rows: minmax(144px, 1fr);
+  }
+
+  .big {
+    grid-auto-rows: 220px;
+  }
+}
