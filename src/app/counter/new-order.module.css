@@ -30,6 +30,59 @@
   gap: 16px;
 }
 
+.finish {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.finish p {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--error);
+  font-weight: 600;
+}
+
+.payment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.payment button {
+  min-height: 56px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payment button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--white);
+}
+
+.place {
+  min-height: 72px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--turmeric);
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.place:disabled {
+  background: #c9d2ca;
+  color: #46534c;
+  cursor: not-allowed;
+}
+
 .jump {
   display: none;
 }

@@ -1,8 +1,10 @@
 import express, { type ErrorRequestHandler } from 'express';
 import type { MenuEntry } from '../lib/menu.ts';
+import { salesDayStart } from '../lib/sales-day.ts';
 import { allow, currentUser, sameSiteOnly } from './access.ts';
 import { auth } from './auth.ts';
 import { db } from './db.ts';
+import { orders } from './orders.ts';
 
 export const app = express();
 
@@ -22,8 +24,14 @@ app.use('/api/auth', auth);
 
 app.get('/api/counters', allow('CASHIER', 'MANAGER'), async (_req, res) => {
   const { branchId } = currentUser(res);
+  // `lastCount` is today's highest order number, so numbers carry on if a browser forgets its own.
   res.json(
-    await db.counter.findMany({ where: { branchId }, select: { id: true, code: true }, orderBy: { code: 'asc' } }),
+    await db.$queryRaw`
+      SELECT c."id", c."code", coalesce(max(split_part(o."orderNumber", '-', 2)::int), 0) AS "lastCount"
+      FROM "Counter" c
+      LEFT JOIN "Order" o ON o."counterId" = c."id" AND o."placedAt" >= ${salesDayStart(new Date())}
+      WHERE c."branchId" = ${branchId}
+      GROUP BY c."id" ORDER BY c."code"`,
   );
 });
 
@@ -39,6 +47,8 @@ app.get('/api/menu', allow('CASHIER', 'MANAGER'), async (_req, res) => {
   });
   res.json(items.map(({ isAvailable, menuItem }): MenuEntry => ({ ...menuItem, isAvailable })));
 });
+
+app.use('/api/orders', orders);
 
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'There is nothing at this address.' });
