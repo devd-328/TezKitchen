@@ -1,0 +1,175 @@
+import { Router } from 'express';
+import { Prisma } from '../generated/prisma/client.ts';
+import { MAX_NOTE, MAX_QUANTITY } from '../lib/cart.ts';
+import { allow, currentUser } from './access.ts';
+import { db } from './db.ts';
+import type { SessionUser } from './session.ts';
+
+const MAX_LINES = 50;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** A reason the cashier can read. The order was not saved. */
+class Refused extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+type NewOrder = {
+  clientOrderId: string;
+  counterId: string;
+  orderNumber: string;
+  paymentType: 'CASH' | 'CARD';
+  items: { menuItemId: string; quantity: number; note: string | null }[];
+};
+
+const isText = (value: unknown, max: number): value is string =>
+  typeof value === 'string' && value !== '' && value.length <= max;
+
+/** Checks everything the browser sent and keeps only the fields we use. A price is never one of them. */
+function readOrder(body: unknown): NewOrder {
+  const { clientOrderId, counterId, orderNumber, paymentType, items } = (body ?? {}) as Record<string, unknown>;
+  const valid =
+    isText(clientOrderId, 36) &&
+    UUID.test(clientOrderId) &&
+    isText(counterId, 50) &&
+    isText(orderNumber, 20) &&
+    (paymentType === 'CASH' || paymentType === 'CARD') &&
+    Array.isArray(items) &&
+    items.length > 0 &&
+    items.length <= MAX_LINES;
+  if (!valid) throw new Refused(400, 'This order is not complete.');
+
+  return {
+    clientOrderId,
+    counterId,
+    orderNumber,
+    paymentType,
+    items: items.map((line) => {
+      const { menuItemId, quantity, note } = line ?? {};
+      const noteOk = note === undefined || note === null || (typeof note === 'string' && note.length <= MAX_NOTE);
+      if (!isText(menuItemId, 50) || !Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY || !noteOk) {
+        throw new Refused(400, 'One of the items is not right.');
+      }
+      return { menuItemId, quantity, note: note?.trim() || null };
+    }),
+  };
+}
+
+const receipt = { id: true, clientOrderId: true, orderNumber: true, status: true, total: true } as const;
+
+/** Finds an order that was already saved, so sending it twice returns the first one. */
+async function findSaved(user: SessionUser, clientOrderId: string) {
+  const saved = await db.order.findUnique({
+    where: { clientOrderId },
+    select: { ...receipt, branchId: true },
+  });
+  if (!saved) return null;
+  const { branchId, ...order } = saved;
+  if (branchId !== user.branchId) throw new Refused(409, 'This order can’t be saved. Start a new one.');
+  return order;
+}
+
+export async function placeOrder(user: SessionUser, body: unknown) {
+  const order = readOrder(body);
+  const { branchId } = user;
+
+  const saved = await findSaved(user, order.clientOrderId);
+  if (saved) return { order: saved, isNew: false };
+
+  const [counter, menu] = await Promise.all([
+    db.counter.findFirst({ where: { id: order.counterId, branchId } }),
+    db.branchMenuItem.findMany({
+      where: { branchId, menuItemId: { in: order.items.map((line) => line.menuItemId) } },
+      select: { isAvailable: true, menuItem: { include: { recipe: true } } },
+    }),
+  ]);
+  if (!counter || !new RegExp(`^${counter.code}-\\d{3,}$`).test(order.orderNumber)) {
+    throw new Refused(400, 'This counter is not right. Choose the counter again.');
+  }
+
+  const byId = new Map(menu.map((entry) => [entry.menuItem.id, entry]));
+  const needs = new Map<string, number>();
+  let total = 0;
+  const items = order.items.map((line) => {
+    const entry = byId.get(line.menuItemId);
+    if (!entry) throw new Refused(400, 'One of the items is not on the menu.');
+    if (!entry.isAvailable) throw new Refused(409, `${entry.menuItem.name} is unavailable. Remove it and try again.`);
+    for (const { ingredientId, quantityNeeded } of entry.menuItem.recipe) {
+      needs.set(ingredientId, (needs.get(ingredientId) ?? 0) + quantityNeeded * line.quantity);
+    }
+    total += entry.menuItem.price * line.quantity;
+    return { ...line, unitPrice: entry.menuItem.price };
+  });
+
+  try {
+    const placed = await db.$transaction(async (tx) => {
+      // The order goes first. If the same one is being saved at this moment, the unique ID makes this
+      // line wait for it and then fail, before any stock has moved.
+      const created = await tx.order.create({
+        data: {
+          clientOrderId: order.clientOrderId,
+          orderNumber: order.orderNumber,
+          paymentType: order.paymentType,
+          counterId: counter.id,
+          branchId,
+          cashierId: user.id,
+          total,
+          placedAt: new Date(),
+          items: { create: items },
+        },
+        select: receipt,
+      });
+      await takeStock(tx, branchId, needs);
+      return created;
+    });
+    return { order: placed, isNew: true };
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+      const first = await findSaved(user, order.clientOrderId);
+      if (first) return { order: first, isNew: false };
+    }
+    throw error;
+  }
+}
+
+/** Reduces every ingredient, or refuses the order and names what is short. */
+async function takeStock(tx: Prisma.TransactionClient, branchId: string, needs: Map<string, number>) {
+  const ids = [...needs.keys()];
+  const amounts = [...needs.values()];
+
+  // Locks the rows in the same order every time. Without this, one order could hold the buns and wait
+  // for the fillets while another holds the fillets and waits for the buns.
+  const stock = await tx.$queryRaw<{ ingredientId: string; name: string; quantity: number }[]>`
+    SELECT s."ingredientId", i."name", s."quantity"
+    FROM "BranchStock" s JOIN "Ingredient" i ON i."id" = s."ingredientId"
+    WHERE s."branchId" = ${branchId} AND s."ingredientId" = ANY(${ids})
+    ORDER BY s."ingredientId"
+    FOR UPDATE OF s`;
+
+  // The check and the change are one statement, so two cashiers can't both sell the last bun.
+  const changed = await tx.$executeRaw`
+    UPDATE "BranchStock" s SET "quantity" = s."quantity" - n."amount"
+    FROM unnest(${ids}::text[], ${amounts}::int[]) AS n("ingredientId", "amount")
+    WHERE s."branchId" = ${branchId} AND s."ingredientId" = n."ingredientId" AND s."quantity" >= n."amount"`;
+  if (changed === needs.size) return;
+
+  // Throwing undoes the whole transaction: the order and any stock already taken.
+  const short = stock.filter((row) => row.quantity < (needs.get(row.ingredientId) ?? 0));
+  const details = short.map((row) => `${row.name} (need ${needs.get(row.ingredientId)}, ${Math.max(0, row.quantity)} left)`);
+  throw new Refused(409, `Not enough stock: ${details.join(', ') || 'an ingredient'}. Remove something and try again.`);
+}
+
+export const orders = Router();
+
+orders.post('/', allow('CASHIER', 'MANAGER'), async (req, res) => {
+  try {
+    const { order, isNew } = await placeOrder(currentUser(res), req.body);
+    res.status(isNew ? 201 : 200).json(order);
+  } catch (error) {
+    if (!(error instanceof Refused)) throw error;
+    res.status(error.status).json({ error: error.message });
+  }
+});
