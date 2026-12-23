@@ -4,3 +4,5 @@ node_modules/
 .env*
 !.env.example
 brain/interview.md
+next-env.d.ts
+*.tsbuildinfo
