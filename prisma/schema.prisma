@@ -1,0 +1,168 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  importFileExtension    = "ts"
+  generatedFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CASHIER
+  KITCHEN
+  MANAGER
+}
+
+enum Category {
+  BURGERS
+  CHICKEN
+  SIDES
+  DEALS
+}
+
+enum Unit {
+  GRAM
+  MILLILITRE
+  PIECE
+}
+
+enum OrderStatus {
+  NEW
+  PREPARING
+  READY
+  COLLECTED
+  CANCELLED
+}
+
+enum PaymentType {
+  CASH
+  CARD
+}
+
+model Branch {
+  id       String           @id @default(uuid())
+  name     String           @unique
+  city     String
+  counters Counter[]
+  users    User[]
+  menu     BranchMenuItem[]
+  stock    BranchStock[]
+  orders   Order[]
+}
+
+model Counter {
+  id       String  @id @default(uuid())
+  branchId String
+  code     String
+  branch   Branch  @relation(fields: [branchId], references: [id])
+  orders   Order[]
+
+  @@unique([branchId, code])
+}
+
+model User {
+  id           String  @id @default(uuid())
+  name         String
+  email        String  @unique
+  passwordHash String
+  role         Role
+  branchId     String
+  branch       Branch  @relation(fields: [branchId], references: [id])
+  orders       Order[]
+}
+
+/// Prices are whole rupees. A deal is a normal item whose recipe covers everything in it.
+model MenuItem {
+  id         String           @id @default(uuid())
+  name       String           @unique
+  category   Category
+  price      Int
+  /// Order on the menu screen, lowest first
+  position   Int
+  /// What is inside a deal, such as "Crispy Burger, Fries, Soft Drink"
+  contents   String?
+  branches   BranchMenuItem[]
+  recipe     Recipe[]
+  orderItems OrderItem[]
+}
+
+model BranchMenuItem {
+  branchId    String
+  menuItemId  String
+  isAvailable Boolean  @default(true)
+  branch      Branch   @relation(fields: [branchId], references: [id])
+  menuItem    MenuItem @relation(fields: [menuItemId], references: [id])
+
+  @@id([branchId, menuItemId])
+}
+
+model Order {
+  id            String      @id @default(uuid())
+  /// Made by the browser. Unique, so the same order sent twice is saved once.
+  clientOrderId String      @unique @db.Uuid
+  /// Shown to people, such as A-014. Not unique: numbers restart each sales day.
+  orderNumber   String
+  branchId      String
+  counterId     String
+  cashierId     String
+  status        OrderStatus @default(NEW)
+  paymentType   PaymentType
+  total         Int
+  isOffline     Boolean     @default(false)
+  priceFlagged  Boolean     @default(false)
+  placedAt      DateTime    @db.Timestamptz(3)
+  syncedAt      DateTime    @default(now()) @db.Timestamptz(3)
+  branch        Branch      @relation(fields: [branchId], references: [id])
+  counter       Counter     @relation(fields: [counterId], references: [id])
+  cashier       User        @relation(fields: [cashierId], references: [id])
+  items         OrderItem[]
+
+  @@index([branchId, status])
+  @@index([branchId, placedAt])
+}
+
+model OrderItem {
+  id         String   @id @default(uuid())
+  orderId    String
+  menuItemId String
+  quantity   Int
+  /// Copied from the menu, so old bills stay correct when a price changes
+  unitPrice  Int
+  note       String?  @db.VarChar(100)
+  order      Order    @relation(fields: [orderId], references: [id])
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+
+  @@index([orderId])
+}
+
+model Ingredient {
+  id     String        @id @default(uuid())
+  name   String        @unique
+  unit   Unit
+  recipe Recipe[]
+  stock  BranchStock[]
+}
+
+model Recipe {
+  menuItemId     String
+  ingredientId   String
+  quantityNeeded Int
+  menuItem       MenuItem   @relation(fields: [menuItemId], references: [id])
+  ingredient     Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@id([menuItemId, ingredientId])
+}
+
+/// `quantity` may go below zero, because offline orders are always accepted.
+model BranchStock {
+  branchId      String
+  ingredientId  String
+  quantity      Int
+  lowStockLevel Int
+  branch        Branch     @relation(fields: [branchId], references: [id])
+  ingredient    Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@id([branchId, ingredientId])
+}
