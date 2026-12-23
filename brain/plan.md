@@ -26,12 +26,12 @@ Status is one of: To do, In progress, Done, Blocked.
 
 | Step | What | Needs | Status | Pull request | Proof |
 |---|---|---|---|---|---|
-| 1 | Project setup, tests and CI | | To do | | |
-| 2 | Database tables and first migration | 1 | To do | | |
-| 3 | Sample data | 2 | To do | | |
-| 4 | Login API (L1) | 3 | To do | | |
-| 5 | Login screen, counter choice, role screens (L1, L2, L3) | 4 | To do | | |
-| 6 | Menu by category (C1) | 5 | To do | | |
+| 1 | Project setup, tests and CI | | Done | [25](https://github.com/devd-328/TezKitchen/pull/25) | `tests/app.test.ts`, and CI passed on the pull request |
+| 2 | Database tables and first migration | 1 | Done | [26](https://github.com/devd-328/TezKitchen/pull/26) | Migration applied to a new PostgreSQL 17. `tests/database.test.ts` checks the unique order ID |
+| 3 | Sample data | 2 | Done | [27](https://github.com/devd-328/TezKitchen/pull/27) | `tests/database.test.ts`: counts, running it twice, deal recipes |
+| 4 | Login API (L1) | 3 | Done | [28](https://github.com/devd-328/TezKitchen/pull/28) | `tests/auth.test.ts`. The Secure cookie flag was checked by hand in production mode |
+| 5 | Login screen, counter choice, role screens (L1, L2, L3) | 4 | Done | [29](https://github.com/devd-328/TezKitchen/pull/29) | Checked by hand in a browser with all three roles, including blocked links and logging out. No browser test until step 20 |
+| 6 | Menu by category (C1) | 5 | Done | [30](https://github.com/devd-328/TezKitchen/pull/30) | `tests/menu.test.ts`, and checked by hand at 1280, 800 and 390 px. Tapping items into an order is step 8 |
 | 7 | Live-update test on Vercel | 1, accounts | Blocked: no Vercel or Supabase account yet | | |
 
 ## Week 2: ordering and kitchen

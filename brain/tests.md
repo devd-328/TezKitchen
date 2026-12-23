@@ -1,6 +1,6 @@
 # Tests
 
-What we test and why. No tests are written yet. Tick each one when it exists and passes.
+What we test and why. Tick each one when it exists and passes.
 
 ## Kinds of test
 
@@ -52,7 +52,7 @@ Most tests should be API tests, because the most important rules live in the API
 
 ### Access
 
-- [ ] Requests without a login are refused
+- [x] Requests without a login are refused
 - [ ] Every route refuses the roles that shouldn't use it
 - [ ] **A Lahore manager can't read or change Karachi's data**
 - [ ] A live-update token can't join another branch's channel
