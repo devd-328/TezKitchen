@@ -4,6 +4,11 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 23, 2026 | Express runs inside the Next.js project, behind one `/api` route | One address and one deployment, so there is no CORS and the login cookie just works | Scaling or deploying the API separately |
+| Dec 23, 2026 | Role and branch are read from the database on every request, not from the cookie | Removing someone or changing their role works straight away | One small extra query per request |
+| Dec 23, 2026 | Login tries are counted before the password is checked | Guesses sent at the same moment can't slip past the limit | Someone could lock a cashier out on purpose for 15 minutes |
+| Dec 23, 2026 | Tests use a real PostgreSQL, rebuilt from the migrations each run | Locks and unique rules only behave correctly in the real database | Tests take about 15 seconds instead of 1 |
+| Dec 23, 2026 | Payment is cash or card for now | It matches the mockup. Mobile wallet is still open in the PRD and can be added with a small migration | Nothing important |
 | Dec 23, 2026 | Supabase Realtime for live updates | No extra service, and Vercel's 5-minute connection limit doesn't apply | Showing Socket.IO skills. We must sign our own channel tokens |
 | Dec 23, 2026 | Live messages carry only an event name and an ID | The API stays the only way to read data, so role checks can't be skipped | One extra API request for each message |
 | Dec 23, 2026 | Supabase for the database | Dev's choice. Easy dashboard, Mumbai region, and live updates in the same service | Neon, which wakes up by itself. Supabase pauses quiet free projects, so a daily cron job is needed |

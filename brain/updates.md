@@ -2,6 +2,24 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 23, 2026: week 1 build
+
+**Done**
+- Wrote [plan.md](plan.md) and opened one GitHub issue for each of its 23 steps
+- Built steps 1 to 6: project setup, database, sample data, login, role screens and the menu
+- 26 automated tests pass on a real PostgreSQL
+
+**Learned**
+- Counting a login try after checking the password lets guesses sent at the same moment through. It has to be counted first
+- Next.js reloads server files on every edit, so the database client is kept in one shared place
+
+**Not done**
+- Step 7, the live-update test, needs the Vercel and Supabase accounts. It is still the biggest unknown
+- The kitchen and manager screens only have a header
+
+**Next**
+- Step 8: build an order
+
 ## Dec 23, 2026: planning
 
 **Done**

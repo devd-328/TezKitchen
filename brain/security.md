@@ -1,6 +1,6 @@
 # Security
 
-What we protect and how. Nothing is built yet, so every control below is a plan until it is ticked.
+What we protect and how. A control below is only a plan until it is ticked.
 
 ## What we protect
 
@@ -24,17 +24,17 @@ We don't store customer names, phone numbers or card details, so they can't leak
 | Send harmful database commands | Prisma and parameters only. Never build SQL by joining text |
 | Steal the login from the page | The session cookie can't be read by page scripts and is only sent over HTTPS |
 | Trick a logged-in user's browser into sending a request | `SameSite` cookie, and the API refuses requests from other sites |
-| Guess passwords | Limit failed logins. See I-7 in [issues.md](issues.md) |
+| Guess passwords | 5 tries per email, then a 15-minute wait. Counted in the database |
 
 ## Checklist
 
 ### Login
 
-- [ ] Passwords hashed with a slow method made for passwords (`scrypt`, built into Node.js)
-- [ ] The same error for a wrong email and a wrong password
-- [ ] Session cookie set to `HttpOnly`, `Secure` and `SameSite=Lax`
-- [ ] Sessions end after 12 hours (starting value)
-- [ ] Failed logins are limited
+- [x] Passwords hashed with a slow method made for passwords (`scrypt`, built into Node.js)
+- [x] The same error for a wrong email and a wrong password
+- [x] Session cookie set to `HttpOnly`, `Secure` and `SameSite=Lax`
+- [x] Sessions end after 12 hours (starting value)
+- [x] Failed logins are limited
 
 ### API
 

@@ -5,8 +5,8 @@ Start here. This folder keeps what you need to remember between work sessions.
 ## Status
 
 **Updated:** Dec 23, 2026
-**Stage:** planning. No code written yet.
-**Next:** follow [plan.md](plan.md). Create the Vercel and Supabase accounts for step 7.
+**Stage:** week 1. Login, roles, counter choice and the menu work on a local machine. Nothing is deployed.
+**Next:** step 8 in [plan.md](plan.md). Step 7 waits for the Vercel and Supabase accounts.
 
 ## Files
 

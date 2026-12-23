@@ -6,12 +6,12 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 
 - [ ] Create the Supabase account and project in Mumbai (Dev)
 - [ ] Create the Vercel account (Dev)
-- [ ] Set up the project and Git
+- [x] Set up the project and Git
 - [ ] Live-update test on a real Vercel link
-- [ ] Database tables, including the unique order ID
-- [ ] Sample data
-- [ ] Login, roles and counter choice (L1, L2, L3)
-- [ ] Menu by category (C1)
+- [x] Database tables, including the unique order ID
+- [x] Sample data
+- [x] Login, roles and counter choice (L1, L2, L3)
+- [x] Menu by category (C1)
 
 ## Week 2: ordering and kitchen (Dec 30 to Jan 5)
 
