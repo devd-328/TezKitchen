@@ -1,0 +1,68 @@
+# Build plan
+
+The order we build in, and the proof that each step works. [tasks.md](tasks.md) is the short weekly checklist; this file is the detailed record.
+
+Step numbers match the [GitHub issues](https://github.com/devd-328/TezKitchen/issues): step 9 is issue #9.
+
+## How to use this file
+
+1. Take the first step that is not done and not blocked.
+2. Read its issue. The "Done when" list there is the target. The [PRD](../PRD.md) wins if they disagree.
+3. Work on a branch named after the step, such as `step-9-place-order`.
+4. Open a pull request that says `Closes #9`. Merge it only when the checks pass.
+5. Fill in the step's row below, then update [tasks.md](tasks.md), [changelog.md](changelog.md) and [updates.md](updates.md).
+
+## Keeping the record true
+
+- **Done means proven.** A step is Done only when its pull request is merged and the Proof column names a test or a check someone actually ran.
+- **Write what happened, not what was planned.** If part of a step is missing, say so and keep it open.
+- **Look, don't remember.** Before relying on a file, route or setting named in this folder, open the code and check it still exists.
+- **Not tested is a valid answer.** Write "not tested" instead of guessing.
+- Bugs go in [bugs.md](bugs.md) and choices go in [decisions.md](decisions.md) on the day they happen.
+
+Status is one of: To do, In progress, Done, Blocked.
+
+## Week 1: foundation
+
+| Step | What | Needs | Status | Pull request | Proof |
+|---|---|---|---|---|---|
+| 1 | Project setup, tests and CI | | To do | | |
+| 2 | Database tables and first migration | 1 | To do | | |
+| 3 | Sample data | 2 | To do | | |
+| 4 | Login API (L1) | 3 | To do | | |
+| 5 | Login screen, counter choice, role screens (L1, L2, L3) | 4 | To do | | |
+| 6 | Menu by category (C1) | 5 | To do | | |
+| 7 | Live-update test on Vercel | 1, accounts | Blocked: no Vercel or Supabase account yet | | |
+
+## Week 2: ordering and kitchen
+
+| Step | What | Needs | Status | Pull request | Proof |
+|---|---|---|---|---|---|
+| 8 | Build an order (C2, C6, C8) | 6 | To do | | |
+| 9 | Place an order and reduce stock (C3, S1) | 8 | To do | | |
+| 10 | Status steps and cancelling (C4, K3) | 9 | To do | | |
+| 11 | Open orders view (C4) | 10 | To do | | |
+| 12 | Live kitchen screen (K1 to K4) | 7, 10 | To do | | |
+
+If step 7 is still blocked, build step 12 with reloading only. Live messages are added on top later, because the database is the truth and messages only make it faster.
+
+## Week 3: offline and manager
+
+| Step | What | Needs | Status | Pull request | Proof |
+|---|---|---|---|---|---|
+| 13 | Save and sync offline orders (C5) | 9 | To do | | |
+| 14 | Finish a waiting order (C7) | 13 | To do | | |
+| 15 | Open the counter with no internet | 13 | To do | | |
+| 16 | Stock page and alerts (S2, S3) | 9 | To do | | |
+| 17 | Sales, best sellers, flagged orders (M1, M2, M5) | 9, 13 | To do | | |
+| 18 | Turn menu items on and off (M3) | 6 | To do | | |
+| 19 | Sales by hour (M4). Drop first if late | 17 | To do | | |
+
+## Week 4: finish
+
+| Step | What | Needs | Status | Pull request | Proof |
+|---|---|---|---|---|---|
+| 20 | Browser tests for the full flows | 12, 13 | To do | | |
+| 21 | Daily job | 7 | To do | | |
+| 22 | Final deployment and security checklist | all above | To do | | |
+| 23 | README, diagram and demo video | 22 | To do | | |
