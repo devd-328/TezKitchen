@@ -4,7 +4,7 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 
 ## Week 1: foundation (Dec 23 to 29)
 
-- [ ] Create the Supabase account and project in Mumbai (Dev)
+- [ ] Create the Supabase account and project in Mumbai (Dev). Created on Dec 23, but in Ireland. See I-12 in [issues.md](issues.md)
 - [ ] Create the Vercel account (Dev)
 - [x] Set up the project and Git
 - [ ] Live-update test on a real Vercel link
@@ -15,8 +15,8 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 
 ## Week 2: ordering and kitchen (Dec 30 to Jan 5)
 
-- [ ] Build an order, with notes and deals (C2, C6, C8)
-- [ ] Place an order and reduce stock in one transaction (C3, S1)
+- [x] Build an order, with notes and deals (C2, C6, C8)
+- [x] Place an order and reduce stock in one transaction (C3, S1)
 - [ ] Cancel an order (C4)
 - [ ] Live kitchen screen and status buttons (K1, K2, K3, K4)
 

@@ -32,14 +32,14 @@ Status is one of: To do, In progress, Done, Blocked.
 | 4 | Login API (L1) | 3 | Done | [28](https://github.com/devd-328/TezKitchen/pull/28) | `tests/auth.test.ts`. The Secure cookie flag was checked by hand in production mode |
 | 5 | Login screen, counter choice, role screens (L1, L2, L3) | 4 | Done | [29](https://github.com/devd-328/TezKitchen/pull/29) | Checked by hand in a browser with all three roles, including blocked links and logging out. No browser test until step 20 |
 | 6 | Menu by category (C1) | 5 | Done | [30](https://github.com/devd-328/TezKitchen/pull/30) | `tests/menu.test.ts`, and checked by hand at 1280, 800 and 390 px. Tapping items into an order is step 8 |
-| 7 | Live-update test on Vercel | 1, accounts | Blocked: no Vercel or Supabase account yet | | |
+| 7 | Live-update test on Vercel | 1, accounts | Blocked: no Vercel account yet. Supabase is ready, but its region is not settled (I-12) | [33](https://github.com/devd-328/TezKitchen/pull/33) (table lockdown, issue #32) | |
 
 ## Week 2: ordering and kitchen
 
 | Step | What | Needs | Status | Pull request | Proof |
 |---|---|---|---|---|---|
-| 8 | Build an order (C2, C6, C8) | 6 | To do | | |
-| 9 | Place an order and reduce stock (C3, S1) | 8 | To do | | |
+| 8 | Build an order (C2, C6, C8) | 6 | Done | [34](https://github.com/devd-328/TezKitchen/pull/34) | `tests/cart.test.ts`, and checked by hand at 1280 and 390 px |
+| 9 | Place an order and reduce stock (C3, S1) | 8 | Done | [35](https://github.com/devd-328/TezKitchen/pull/35) | `tests/orders.test.ts`, which failed as it should when the safety code was removed. One order placed by hand on Supabase |
 | 10 | Status steps and cancelling (C4, K3) | 9 | To do | | |
 | 11 | Open orders view (C4) | 10 | To do | | |
 | 12 | Live kitchen screen (K1 to K4) | 7, 10 | To do | | |

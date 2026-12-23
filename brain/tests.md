@@ -16,27 +16,27 @@ Most tests should be API tests, because the most important rules live in the API
 
 ### Orders and money
 
-- [ ] The total is right for several items and quantities
-- [ ] Online, a changed price from the browser is ignored
+- [x] The total is right for several items and quantities
+- [x] Online, a changed price from the browser is ignored
 - [ ] Offline, a different price is kept and the order is flagged
-- [ ] An unavailable item is refused online
-- [ ] A burger with a note and one without stay as separate lines
-- [ ] An old order keeps its price after the menu changes
+- [x] An unavailable item is refused online
+- [x] A burger with a note and one without stay as separate lines
+- [x] An old order keeps its price after the menu changes
 
 ### Stock
 
-- [ ] 3 burgers using 1 bun each remove 3 buns
-- [ ] A deal reduces every ingredient in it
-- [ ] If one ingredient is short, nothing is saved and no stock changes
-- [ ] **Two orders for the last item at the same moment: one succeeds, one is refused**
+- [x] 3 burgers using 1 bun each remove 3 buns
+- [x] A deal reduces every ingredient in it
+- [x] If one ingredient is short, nothing is saved and no stock changes
+- [x] **Two orders for the last item at the same moment: one succeeds, one is refused**
 - [ ] Cancelling adds the stock back once, even if Cancel is tapped twice
 - [ ] The low-stock alert appears once, not on every order after that
 - [ ] A +20 delivery made during a sale keeps both changes
 
 ### Offline sync
 
-- [ ] **The same order sent twice is saved once, and stock drops once**
-- [ ] The same order sent twice at the same moment is still saved once
+- [x] **The same order sent twice is saved once, and stock drops once**
+- [x] The same order sent twice at the same moment is still saved once
 - [ ] 10 offline orders all sync, with none lost and none repeated
 - [ ] An order survives a page refresh before it syncs
 - [ ] An offline order is accepted without enough stock, and the manager is alerted
@@ -56,12 +56,12 @@ Most tests should be API tests, because the most important rules live in the API
 - [ ] Every route refuses the roles that shouldn't use it
 - [ ] **A Lahore manager can't read or change Karachi's data**
 - [ ] A live-update token can't join another branch's channel
-- [ ] The Supabase Data API can't read any table
+- [x] The Supabase Data API can't read any table. Checked by hand on Dec 23, and a test checks that every table is locked
 
 ### Reports
 
 - [ ] Sales leave out cancelled orders
-- [ ] An order at 1:30 am counts toward the previous day
+- [ ] An order at 1:30 am counts toward the previous day. The date rule is tested, the report is not built
 - [ ] Orders at 4:59 am and 5:00 am land on different sales days
 - [ ] A late offline order counts on the day it was placed
 
