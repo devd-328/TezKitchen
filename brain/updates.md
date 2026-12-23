@@ -2,6 +2,25 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 23, 2026: Supabase, steps 8 and 9
+
+**Done**
+- Created the tables and sample data on Supabase, and locked the tables against direct access
+- Built steps 8 and 9: building an order, and placing it with stock in one transaction
+- 59 automated tests pass. Two were checked by breaking the code on purpose, and both failed as they should
+
+**Learned**
+- Supabase's Data API is on by default. Without row level security, the public key could have read the staff table
+- A `?` in a database password breaks the link. It has to be written as `%3F`
+- The dev server keeps its old database connection when `.env` changes. Restart it, or it quietly uses the old database
+
+**Not done**
+- The Supabase project is in Ireland, not Mumbai, so orders take 1.7 seconds from here. See I-12
+- The Data API is still switched on in the dashboard
+
+**Next**
+- Settle the region, then step 10: order status and cancelling
+
 ## Dec 23, 2026: week 1 build
 
 **Done**
