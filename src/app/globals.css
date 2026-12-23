@@ -1,0 +1,37 @@
+/* Colours and sizes come from brain/design.md. */
+:root {
+  --ink: #16261f;
+  --muted: #55645c;
+  --paper: #f7f8f5;
+  --white: #ffffff;
+  --border: #7f8d86;
+  --line: #d5dbd6;
+  --turmeric: #f2b705;
+  --green: #0f5c43;
+  --green-dark: #0a4331;
+  --chilli: #c4511c;
+  --error: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.4 var(--font-sans), var(--font-urdu), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #1d5fbf;
+  outline-offset: 2px;
+}
