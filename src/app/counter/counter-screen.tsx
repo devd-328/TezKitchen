@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Header } from '../../components/header.tsx';
 import { CounterChoice, type Counter } from './counter-choice.tsx';
+import styles from './counter-screen.module.css';
+import { Menu } from './menu.tsx';
 
 type Props = { name: string; branchId: string; branchName: string; isManager: boolean };
 
@@ -31,11 +33,16 @@ export function CounterScreen({ name, branchId, branchName, isManager }: Props) 
   if (counter === null) return <CounterChoice onChoose={choose} />;
 
   return (
-    <Header place={`${branchName}, Counter ${counter.code}`} name={name}>
-      {isManager && <Link href="/manager">Manager page</Link>}
-      <button type="button" onClick={() => choose(null)}>
-        Change counter
-      </button>
-    </Header>
+    <div className={styles.shell}>
+      <Header place={`${branchName}, Counter ${counter.code}`} name={name}>
+        {isManager && <Link href="/manager">Manager page</Link>}
+        <button type="button" onClick={() => choose(null)}>
+          Change counter
+        </button>
+      </Header>
+      <main className={styles.menu}>
+        <Menu />
+      </main>
+    </div>
   );
 }
