@@ -4,7 +4,7 @@ Something that was built and doesn't work as the PRD says. Risks and unanswered 
 
 ## Open
 
-None. No code has been written yet.
+None.
 
 ## Fixed
 

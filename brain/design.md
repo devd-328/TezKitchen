@@ -1,6 +1,6 @@
 # Design
 
-First draft, Dec 23, 2026. Nothing here has been tested on a real screen yet. Change it when we build and see what works.
+First draft, Dec 23, 2026. The login, counter choice and menu are built and were checked in a desktop browser at tablet and phone sizes, not on a real tablet. Change this file when we see what works.
 
 **Mockup:** finished Dec 23, 2026, and private to Dev. It covers login, counter, counter while offline, kitchen, and the manager's Today, Stock and Menu pages. The data is made up.
 
