@@ -8,17 +8,21 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 |---|---|---|---|
 | I-1 | Supabase Realtime is untested with our own login tokens | Live kitchen updates depend on it | Test in week 1. Backup: check for orders every 2 seconds |
 | I-2 | Supabase may still pause the project despite the daily job | The portfolio link would break | Watch for the warning email, and test the link before sharing it |
-| I-3 | If browser data is cleared, order numbers restart and may repeat that day | Two orders could both be called A-014. No order is lost, but staff could mix them up | At login, continue from the last number the server has. Decide in week 2 |
 | I-4 | Clearing browser data deletes orders that haven't synced | Those orders are lost | Warn before logging out with waiting orders. Clearing data by hand can't be prevented |
 | I-5 | Opening the counter screen with no internet is untested in Next.js | The cashier must be able to refresh the page while offline | Test early in week 3 |
 | I-6 | Vercel and Supabase accounts are not created | Blocks the live-update test | Dev creates them |
 | I-8 | If demo logins are public, any visitor can change the data or type rude notes | The next visitor, maybe a recruiter, sees a mess | Decide before going live. Suggested: the daily job also resets the sample data |
-| I-9 | Nothing stops two devices from choosing the same counter. The mockup shows "In use on another device" | Two orders could get the same number that day | Decide together with I-3 in week 2 |
+| I-9 | Nothing stops two devices from choosing the same counter. The mockup shows "In use on another device" | Two orders could get the same number that day | Decide before the final deployment. No order is lost, because the unique ID tells them apart |
 | I-10 | `npm audit` shows 4 high warnings, all from a MySQL driver inside Prisma's command line tool | The app uses PostgreSQL and never loads that driver, but the security checklist asks for a clean audit | Update when Prisma's database client reaches version 8 like its command line tool, and check again in step 22 |
-| I-11 | The database for development runs outside the project, because Docker needs more memory than this computer has free | Someone new must bring their own PostgreSQL 17 | Use a Supabase project for development once the account exists |
+| I-12 | The Supabase project is in Ireland (`eu-west-1`), but the PRD says Mumbai | Each query takes about 153 ms from Pakistan, and placing an order needs about 11, so it takes 1.7 seconds. The target is 0.5 | Dev chooses: make a new project in Mumbai while this one is still empty, or run the Vercel functions in Dublin, next to the database |
+| I-13 | The connection to Supabase is encrypted, but the app does not check the server's certificate | Someone able to intercept the connection could pretend to be the database | Add Supabase's certificate before the final deployment |
+| I-14 | An order that was sent but not answered is lost if the page is refreshed | The cashier can't tell whether it was saved | Step 13 saves every order in the browser before sending it |
+| I-15 | Tests need a local PostgreSQL. Docker needs more memory than this computer has free, so a temporary one is used | It can disappear after a restart, and then tests can't run on this computer. They still run on GitHub | Install PostgreSQL 17 on this computer |
 
 ## Closed
 
 | ID | Issue | Result |
 |---|---|---|
 | I-7 | Limiting failed logins can't rely on server memory | Tries are counted in the database, in one statement. A test sends 8 at once and only 5 get through |
+| I-3 | Order numbers could restart if browser data is cleared | The server sends the last number of each counter for that sales day, and the browser carries on from it |
+| I-11 | The database for development runs outside the project | Development uses Supabase. Tests are now I-15 |

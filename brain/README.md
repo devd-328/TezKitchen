@@ -5,8 +5,8 @@ Start here. This folder keeps what you need to remember between work sessions.
 ## Status
 
 **Updated:** Dec 23, 2026
-**Stage:** week 1. Login, roles, counter choice and the menu work on a local machine. Nothing is deployed.
-**Next:** step 8 in [plan.md](plan.md). Step 7 waits for the Vercel and Supabase accounts.
+**Stage:** week 2. A cashier can log in, build an order and place it, and stock goes down. The app runs on a local machine with the database on Supabase. Nothing is deployed.
+**Next:** step 10 in [plan.md](plan.md). Step 7 waits for the Vercel account and a choice of region (I-12).
 
 ## Files
 

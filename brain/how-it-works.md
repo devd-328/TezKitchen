@@ -32,6 +32,18 @@ WHERE "branchId" = $2 AND "ingredientId" = $3 AND quantity >= $1;
 
 If no row changes, there wasn't enough stock and the whole order is undone. Offline orders skip the `quantity >= $1` part, because the customer already has the food.
 
+An order uses several ingredients, so the real code first locks all their rows, always in the same order. Without that, order 1 could hold the buns and wait for the fillets while order 2 holds the fillets and waits for the buns. Neither could finish.
+
+## When the reply gets lost
+
+The counter sends an order, the server saves it, and the internet drops before the reply arrives. The counter can't know whether it worked.
+
+1. It locks the order, so nobody can change it.
+2. "Try again" sends exactly the same order with the same ID.
+3. If the first one was saved, the server returns it and changes nothing. If not, it saves it now.
+
+Either way there is one order, and stock drops once.
+
 ## Three checks on every request
 
 1. **Who are you?** The signed session cookie.

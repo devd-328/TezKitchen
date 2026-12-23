@@ -4,6 +4,10 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 23, 2026 | Row level security on every table, with no policies | Supabase's Data API was on by default and could reach the staff table. This keeps it shut even if that switch is on | Every new table needs one extra line. A test checks it |
+| Dec 23, 2026 | Stock rows are locked in a fixed order before they are reduced | Two orders can't each hold an ingredient the other needs | One extra query per order |
+| Dec 23, 2026 | An order without an answer is locked and sent again with the same ID | It may already be saved. Editing it and sending a new one could charge the customer twice | The cashier must wait for an answer before the next order, until step 13 |
+| Dec 23, 2026 | The sales day is the UTC date | Pakistan is 5 hours ahead all year, so 5 am there is midnight UTC | It would need changing for a country with clock changes |
 | Dec 23, 2026 | Express runs inside the Next.js project, behind one `/api` route | One address and one deployment, so there is no CORS and the login cookie just works | Scaling or deploying the API separately |
 | Dec 23, 2026 | Role and branch are read from the database on every request, not from the cookie | Removing someone or changing their role works straight away | One small extra query per request |
 | Dec 23, 2026 | Login tries are counted before the password is checked | Guesses sent at the same moment can't slip past the limit | Someone could lock a cashier out on purpose for 15 minutes |

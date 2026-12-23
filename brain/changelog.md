@@ -12,3 +12,7 @@ Group changes under Added, Changed, Fixed or Removed. Newest version first.
 - Each role opens its own screen. The kitchen and manager screens are still empty.
 - A new device asks which counter it is and remembers the answer.
 - The counter screen shows the branch's menu by category, with unavailable items greyed out.
+- Tap items to build an order, change quantities and add a note for the kitchen in English or Urdu.
+- Place an order with cash or card. It gets a number such as A-014, and stock goes down.
+- If there isn't enough stock, the order is refused and the cashier sees which ingredient is short.
+- If the reply gets lost, the counter sends the same order again without saving it twice.

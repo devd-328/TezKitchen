@@ -1,7 +1,7 @@
 # TezKitchen
 TezKitchen is a web app for fast food restaurants with more than one branch. The cashier enters an order, the kitchen sees it straight away, and the stock goes down on its own.
 
-**Status:** in progress. Login, roles, counter choice and the menu work. Ordering is next. See the [build plan](brain/plan.md).
+**Status:** in progress. A cashier can log in, build an order and place it, and stock goes down. The kitchen screen is next. See the [build plan](brain/plan.md).
 
 ## Run it
 
