@@ -1,0 +1,18 @@
+# Decisions
+
+Newest first. When a decision is reversed, mark the old one "Replaced" instead of deleting it.
+
+| Date | Decision | Why | What we gave up |
+|---|---|---|---|
+| Dec 23, 2026 | Supabase Realtime for live updates | No extra service, and Vercel's 5-minute connection limit doesn't apply | Showing Socket.IO skills. We must sign our own channel tokens |
+| Dec 23, 2026 | Live messages carry only an event name and an ID | The API stays the only way to read data, so role checks can't be skipped | One extra API request for each message |
+| Dec 23, 2026 | Supabase for the database | Dev's choice. Easy dashboard, Mumbai region, and live updates in the same service | Neon, which wakes up by itself. Supabase pauses quiet free projects, so a daily cron job is needed |
+| Dec 23, 2026 | Supabase Data API turned off | Every request must pass our role and branch checks | Reading tables straight from the browser |
+| Dec 23, 2026 | Open 12 pm to 3 am, sales day 5 am to 5 am | One night's sales stay in one report | The simpler midnight cutoff |
+| Dec 23, 2026 | A deal is a normal menu item | Needs no new tables, and stock still works | Swapping items inside a deal |
+| Dec 23, 2026 | Stock in whole grams, millilitres or pieces | Decimals can cause rounding errors that build up | Nothing important |
+| Dec 23, 2026 | Notes on order items | Real orders need them ("no onions") | Paid add-ons, left out of version 1 |
+| Dec 23, 2026 | Late offline orders can sync as Collected | Stops the kitchen cooking the same food twice | Nothing important |
+| Dec 23, 2026 | Stock is built together with ordering in week 2 | They share one transaction, so the order code is written once | A lighter week 2 |
+| Dec 23, 2026 | TypeScript | Catches mistakes between the screens and API, and helps with job applications | A little setup time |
+| Dec 23, 2026 | Vercel only, not Render | Avoids Render's free-plan time limits | A server that stays running, so live updates need extra work |
