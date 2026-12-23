@@ -1,12 +1,29 @@
 import express, { type ErrorRequestHandler } from 'express';
+import { allow, currentUser, sameSiteOnly } from './access.ts';
+import { auth } from './auth.ts';
+import { db } from './db.ts';
 
 export const app = express();
 
 app.disable('x-powered-by');
+app.use('/api', sameSiteOnly, (_req, res, next) => {
+  // Answers depend on who is logged in, so no browser or proxy may keep a copy.
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 app.use(express.json({ limit: '100kb' }));
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
+});
+
+app.use('/api/auth', auth);
+
+app.get('/api/counters', allow('CASHIER', 'MANAGER'), async (_req, res) => {
+  const { branchId } = currentUser(res);
+  res.json(
+    await db.counter.findMany({ where: { branchId }, select: { id: true, code: true }, orderBy: { code: 'asc' } }),
+  );
 });
 
 app.use('/api', (_req, res) => {

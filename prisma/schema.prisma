@@ -166,3 +166,10 @@ model BranchStock {
 
   @@id([branchId, ingredientId])
 }
+
+/// Counts login attempts. It lives in the database because serverless functions don't share memory.
+model LoginLimit {
+  email       String   @id
+  attempts    Int
+  windowStart DateTime @db.Timestamptz(3)
+}
