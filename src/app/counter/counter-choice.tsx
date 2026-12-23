@@ -25,7 +25,7 @@ export function CounterChoice({ onChoose }: { onChoose: (counter: Counter) => vo
         {counters?.length === 0 && <p>This branch has no counters yet.</p>}
         <div className={styles.options}>
           {counters?.map((counter) => (
-            <button key={counter.id} type="button" onClick={() => onChoose(counter)}>
+            <button key={counter.id} type="button" onClick={() => onChoose({ id: counter.id, code: counter.code })}>
               <strong>{counter.code}</strong>
               <span>Orders like {counter.code}-014</span>
             </button>

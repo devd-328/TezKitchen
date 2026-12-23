@@ -40,7 +40,7 @@ export function CounterScreen({ name, branchId, branchName, isManager }: Props) 
           Change counter
         </button>
       </Header>
-      <NewOrder />
+      <NewOrder counter={counter} />
     </div>
   );
 }
