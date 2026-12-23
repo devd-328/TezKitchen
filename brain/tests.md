@@ -1,0 +1,73 @@
+# Tests
+
+What we test and why. No tests are written yet. Tick each one when it exists and passes.
+
+## Kinds of test
+
+| Kind | Checks | Tool (planned) |
+|---|---|---|
+| Rule tests | Small calculations, such as totals and the sales day | Vitest |
+| API tests | Real requests against a real test database | Vitest |
+| Browser tests | Full flows, including turning the internet off | Playwright |
+
+Most tests should be API tests, because the most important rules live in the API and database. Tests use their own PostgreSQL database, never the live one.
+
+## Must pass
+
+### Orders and money
+
+- [ ] The total is right for several items and quantities
+- [ ] Online, a changed price from the browser is ignored
+- [ ] Offline, a different price is kept and the order is flagged
+- [ ] An unavailable item is refused online
+- [ ] A burger with a note and one without stay as separate lines
+- [ ] An old order keeps its price after the menu changes
+
+### Stock
+
+- [ ] 3 burgers using 1 bun each remove 3 buns
+- [ ] A deal reduces every ingredient in it
+- [ ] If one ingredient is short, nothing is saved and no stock changes
+- [ ] **Two orders for the last item at the same moment: one succeeds, one is refused**
+- [ ] Cancelling adds the stock back once, even if Cancel is tapped twice
+- [ ] The low-stock alert appears once, not on every order after that
+- [ ] A +20 delivery made during a sale keeps both changes
+
+### Offline sync
+
+- [ ] **The same order sent twice is saved once, and stock drops once**
+- [ ] The same order sent twice at the same moment is still saved once
+- [ ] 10 offline orders all sync, with none lost and none repeated
+- [ ] An order survives a page refresh before it syncs
+- [ ] An offline order is accepted without enough stock, and the manager is alerted
+- [ ] An order synced as Collected doesn't appear in the kitchen
+- [ ] An order synced as Cancelled doesn't change stock
+- [ ] One bad order doesn't block the others
+- [ ] Orders sync after an expired login is renewed, under the original cashier
+
+### Order status
+
+- [ ] Only the allowed steps work, such as New to Preparing
+- [ ] If Cancel and Preparing arrive together, only one succeeds
+
+### Access
+
+- [ ] Requests without a login are refused
+- [ ] Every route refuses the roles that shouldn't use it
+- [ ] **A Lahore manager can't read or change Karachi's data**
+- [ ] A live-update token can't join another branch's channel
+- [ ] The Supabase Data API can't read any table
+
+### Reports
+
+- [ ] Sales leave out cancelled orders
+- [ ] An order at 1:30 am counts toward the previous day
+- [ ] Orders at 4:59 am and 5:00 am land on different sales days
+- [ ] A late offline order counts on the day it was placed
+
+## Check by hand before a demo
+
+- [ ] An order reaches the kitchen within 2 seconds on two real devices
+- [ ] Turn Wi-Fi off, take orders, turn it on and watch them sync
+- [ ] Someone new places a 3-item order in under 30 seconds
+- [ ] The kitchen screen is readable from 2 metres
