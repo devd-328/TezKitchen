@@ -59,3 +59,10 @@ test('the database refuses a second order with the same browser ID', async () =>
   await expect(db.order.create({ data: order })).rejects.toMatchObject({ code: 'P2002' });
   await db.order.delete({ where: { id: saved.id } });
 });
+
+test('every table refuses direct access through Supabase', async () => {
+  const open = await db.$queryRaw`
+    SELECT relname FROM pg_class
+    WHERE relnamespace = 'public'::regnamespace AND relkind = 'r' AND NOT relrowsecurity`;
+  expect(open).toEqual([]);
+});
