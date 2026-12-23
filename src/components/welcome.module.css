@@ -1,0 +1,109 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  background: #dde5dd;
+}
+
+.hero {
+  background: var(--green);
+  color: var(--white);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.medal {
+  position: relative;
+  width: min(100%, 440px);
+}
+
+.medal > svg {
+  display: block;
+  width: 100%;
+}
+
+.medal .burger {
+  position: absolute;
+  left: 29.5%;
+  top: 34.5%;
+  width: 41%;
+}
+
+.name {
+  display: block;
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.urdu {
+  display: block;
+  font-family: var(--font-urdu), serif;
+  font-size: 34px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--turmeric);
+}
+
+.line {
+  font-size: 20px;
+  text-wrap: balance;
+}
+
+.side {
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticket {
+  width: 100%;
+  max-width: 440px;
+}
+
+.ticket > :first-child {
+  border-radius: 6px 6px 0 0;
+}
+
+.paper {
+  background: var(--white);
+  padding: 28px 28px 24px;
+}
+
+.paper h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.torn {
+  height: 8px;
+  background: conic-gradient(from -45deg at 50% 100%, var(--white) 90deg, transparent 0) 0 0 / 16px 8px round;
+}
+
+@media (max-width: 759px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .medal {
+    width: 176px;
+  }
+
+  .hero {
+    padding: 24px 20px;
+    gap: 12px;
+  }
+
+  .line {
+    display: none;
+  }
+}
