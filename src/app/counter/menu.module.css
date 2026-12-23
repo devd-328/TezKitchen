@@ -1,20 +1,3 @@
-.message {
-  margin: 0;
-  padding: 24px 0;
-  font-size: 18px;
-}
-
-.message button {
-  min-height: 56px;
-  padding: 0 20px;
-  border: 1px solid var(--green);
-  border-radius: 8px;
-  background: var(--white);
-  color: var(--green);
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .categories {
   display: flex;
   flex-wrap: wrap;
@@ -72,7 +55,10 @@
 .tile {
   --ray-1: #fbe3a6;
   --ray-2: #f9da8c;
-  min-width: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -80,6 +66,29 @@
   border-radius: 12px;
   background: var(--white);
   font-size: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tile:disabled {
+  cursor: not-allowed;
+}
+
+.count {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 2px solid var(--white);
+  border-radius: 18px;
+  background: var(--green);
+  color: var(--white);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .tile[data-category='CHICKEN'] {
@@ -100,6 +109,7 @@
 /* A sunburst behind the drawing */
 .stage {
   position: relative;
+  align-self: stretch;
   flex: 1 1 0;
   min-height: 64px;
   background: repeating-conic-gradient(from 0deg at 50% 100%, var(--ray-1) 0deg 10deg, var(--ray-2) 10deg 20deg);
@@ -135,8 +145,11 @@
 }
 
 /* Deals are twice as wide, so 10 items fill the grid with no gaps. */
-.grid .tile[data-category='DEALS'] {
+.grid li[data-category='DEALS'] {
   grid-column: span 2;
+}
+
+.grid .tile[data-category='DEALS'] {
   flex-direction: row;
 }
 
@@ -158,18 +171,39 @@
 
 .mini .stage {
   flex: 0 0 40px;
-  min-height: 30px;
+  align-self: center;
+  height: 30px;
+  min-height: 0;
   background: none;
 }
 
 .mini .stage svg {
-  inset: 0;
+  left: 0;
+  top: 0;
   width: 100%;
   height: 100%;
 }
 
 .mini .contents {
   display: none;
+}
+
+.mini .count {
+  position: static;
+  margin: 0 10px 0 auto;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+}
+
+.tile[data-category][data-chosen] {
+  border-color: var(--green);
+}
+
+.grid .tile[data-category='DEALS'][data-chosen],
+.big .tile[data-category='DEALS'][data-chosen] {
+  border-color: var(--turmeric);
 }
 
 /* The category is part of these selectors so that they beat the deal colours above. */

@@ -1,0 +1,73 @@
+.message {
+  padding: 24px 20px;
+  font-size: 18px;
+}
+
+.message button {
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.columns {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+}
+
+.menu {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jump {
+  display: none;
+}
+
+@media (min-width: 1500px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 460px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 336px;
+  }
+}
+
+/* On a phone the order sits under the menu, and a bar at the bottom jumps to it. */
+@media (max-width: 719px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jump {
+    position: sticky;
+    bottom: 0;
+    min-height: 64px;
+    padding: 8px 20px;
+    background: var(--ink);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .jump span:last-child {
+    text-decoration: underline;
+  }
+}
