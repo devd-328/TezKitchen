@@ -201,7 +201,7 @@ Open kitchen screens call the API every 30 seconds, so close them after a demo. 
 | Branch | id, name, city |
 | Counter | id, branchId, code |
 | User | id, name, email, passwordHash, role, branchId |
-| MenuItem | id, name, category, price |
+| MenuItem | id, name, category, price, position, contents |
 | BranchMenuItem | branchId, menuItemId, isAvailable |
 | Order | id, clientOrderId (unique), orderNumber, branchId, counterId, cashierId, status, paymentType, total, isOffline, priceFlagged, placedAt, syncedAt |
 | OrderItem | id, orderId, menuItemId, quantity, unitPrice, note |
@@ -210,6 +210,9 @@ Open kitchen screens call the API every 30 seconds, so close them after a demo. 
 | BranchStock | branchId, ingredientId, quantity, lowStockLevel |
 
 `unitPrice` is saved with each order item, so old bills stay correct when the menu price changes.
+
+`position` is the order on the menu screen. `contents` is the short text on a deal, such as "Crispy Burger, Fries, Soft Drink".
+
 
 ## Main API routes
 
