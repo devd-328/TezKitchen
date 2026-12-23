@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Header } from '../../components/header.tsx';
 import { CounterChoice, type Counter } from './counter-choice.tsx';
 import styles from './counter-screen.module.css';
-import { Menu } from './menu.tsx';
+import { NewOrder } from './new-order.tsx';
 
 type Props = { name: string; branchId: string; branchName: string; isManager: boolean };
 
@@ -40,9 +40,7 @@ export function CounterScreen({ name, branchId, branchName, isManager }: Props) 
           Change counter
         </button>
       </Header>
-      <main className={styles.menu}>
-        <Menu />
-      </main>
+      <NewOrder />
     </div>
   );
 }
