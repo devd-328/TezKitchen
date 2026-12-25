@@ -38,6 +38,34 @@
   color: var(--green);
 }
 
+.banner {
+  padding: 4px 20px;
+  background: var(--turmeric);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.banner p {
+  margin: 0;
+}
+
+.banner a,
+.banner button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 @media (max-width: 719px) {
   .shell {
     height: auto;

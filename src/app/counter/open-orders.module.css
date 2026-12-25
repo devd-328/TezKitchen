@@ -29,13 +29,28 @@
   gap: 16px;
 }
 
+.waiting {
+  margin-bottom: 24px;
+}
+
+.waiting > p {
+  margin: 8px 0 12px;
+  font-weight: 600;
+}
+
+.waiting .problem {
+  margin: 0;
+  color: var(--error);
+  font-weight: 600;
+}
+
 .columns section {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.columns h2 {
+.page h2 {
   margin: 0;
   padding: 8px 16px;
   border-radius: 8px;
@@ -44,6 +59,11 @@
   background: var(--new);
   color: var(--white);
   font-size: 20px;
+}
+
+.waiting h2 {
+  background: var(--turmeric);
+  color: var(--ink);
 }
 
 .columns h2[data-status='READY'] {

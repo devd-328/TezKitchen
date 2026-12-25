@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { OrderStatus } from '../../generated/prisma/enums.ts';
 import { rupees } from '../../lib/menu.ts';
 import { LATE_MINUTES, minutesWaited, waitingText, type OpenOrder } from '../../lib/open-orders.ts';
 import { STATUS_NAME } from '../../lib/order-status.ts';
+import type { WaitingOrder } from '../../lib/outbox.ts';
 import { useOpenOrders } from '../../lib/use-open-orders.ts';
 import styles from './open-orders.module.css';
 
@@ -14,7 +15,38 @@ const COLUMNS: { status: OrderStatus; empty: string }[] = [
   { status: 'NEW', empty: 'No new orders.' },
 ];
 
-export function OpenOrders() {
+type CardProps = {
+  orderNumber: string;
+  minutes: number;
+  items: { name: string; quantity: number; note: string | null }[];
+  total: number;
+  children?: ReactNode;
+};
+
+function Card({ orderNumber, minutes, items, total, children }: CardProps) {
+  return (
+    <article className={styles.order}>
+      <div className={styles.top}>
+        <h3>{orderNumber}</h3>
+        <span className={minutes >= LATE_MINUTES ? styles.late : undefined}>{waitingText(minutes)}</span>
+      </div>
+      <ul>
+        {items.map((item, index) => (
+          <li key={index}>
+            {item.quantity} {item.name}
+            {item.note && <bdi>{item.note}</bdi>}
+          </li>
+        ))}
+      </ul>
+      <strong>{rupees(total)}</strong>
+      {children}
+    </article>
+  );
+}
+
+type Props = { waiting: WaitingOrder[]; onRetry: (order: WaitingOrder) => void };
+
+export function OpenOrders({ waiting, onRetry }: Props) {
   const { orders, now, lost, problem, busy, move, reload } = useOpenOrders();
   const [cancelling, setCancelling] = useState('');
 
@@ -71,6 +103,29 @@ export function OpenOrders() {
           {problem}
         </p>
       )}
+      {waiting.length > 0 && (
+        <section className={styles.waiting} aria-label="Waiting to sync">
+          <h2>
+            Waiting to sync <span>{waiting.length}</span>
+          </h2>
+          <p>The kitchen can’t see these yet. Tell them, and don’t type the orders again.</p>
+          <div className={styles.columns}>
+            {waiting.map((order) => (
+              // This device set the time, so its own clock measures the wait.
+              <Card key={order.clientOrderId} {...order} minutes={minutesWaited(order.placedAt, Date.now())}>
+                {order.problem && (
+                  <>
+                    <p className={styles.problem}>{order.problem}</p>
+                    <button type="button" onClick={() => onRetry(order)}>
+                      Send again
+                    </button>
+                  </>
+                )}
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
       {!orders && !lost && <p role="status">Loading open orders…</p>}
       {orders && (
         <div className={styles.columns}>
@@ -82,27 +137,11 @@ export function OpenOrders() {
                   {STATUS_NAME[status]} <span>{list.length}</span>
                 </h2>
                 {list.length === 0 && <p>{empty}</p>}
-                {list.map((order) => {
-                  const minutes = minutesWaited(order.placedAt, now);
-                  return (
-                    <article key={order.id} className={styles.order}>
-                      <div className={styles.top}>
-                        <h3>{order.orderNumber}</h3>
-                        <span className={minutes >= LATE_MINUTES ? styles.late : undefined}>{waitingText(minutes)}</span>
-                      </div>
-                      <ul>
-                        {order.items.map((item) => (
-                          <li key={item.id}>
-                            {item.quantity} {item.name}
-                            {item.note && <bdi>{item.note}</bdi>}
-                          </li>
-                        ))}
-                      </ul>
-                      <strong>{rupees(order.total)}</strong>
-                      {actions(order)}
-                    </article>
-                  );
-                })}
+                {list.map((order) => (
+                  <Card key={order.id} {...order} minutes={minutesWaited(order.placedAt, now)}>
+                    {actions(order)}
+                  </Card>
+                ))}
               </section>
             );
           })}

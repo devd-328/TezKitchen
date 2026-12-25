@@ -5,6 +5,7 @@ import { ApiError, callApi } from '../../lib/api.ts';
 import { addToCart, cartTotal, countPieces, type CartLine } from '../../lib/cart.ts';
 import { rupees, type MenuEntry } from '../../lib/menu.ts';
 import { nextCount, orderNumber } from '../../lib/order-number.ts';
+import type { Placed, WaitingOrder } from '../../lib/outbox.ts';
 import { salesDay } from '../../lib/sales-day.ts';
 import type { Counter } from './counter-choice.tsx';
 import { Menu } from './menu.tsx';
@@ -12,24 +13,28 @@ import styles from './new-order.module.css';
 import { OrderPanel } from './order-panel.tsx';
 
 type Payment = 'CASH' | 'CARD';
-type Placed = { orderNumber: string; total: number };
+type Props = {
+  counter: Counter;
+  branchId: string;
+  userId: string;
+  /** Returns nothing if the order was kept on this device to be sent later. */
+  onPlace: (order: WaitingOrder) => Promise<Placed | undefined>;
+};
 
 const numberKey = (counter: Counter) => `lastNumber:${counter.id}`;
 const readNumber = (counter: Counter) => JSON.parse(localStorage.getItem(numberKey(counter)) ?? 'null');
 const saveNumber = (counter: Counter, last: number) =>
   localStorage.setItem(numberKey(counter), JSON.stringify({ day: salesDay(new Date()), last }));
 
-export function NewOrder({ counter }: { counter: Counter }) {
+export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
   const [items, setItems] = useState<MenuEntry[]>();
   const [error, setError] = useState('');
   const [lines, setLines] = useState<CartLine[]>([]);
   const [payment, setPayment] = useState<Payment>('CASH');
-  const [sending, setSending] = useState(false);
+  /** The number of the order being sent */
+  const [sending, setSending] = useState('');
   const [refusal, setRefusal] = useState('');
-  const [placed, setPlaced] = useState<Placed>();
-  // An order that was sent but never answered. The server may have saved it, so it can't be changed:
-  // it is sent again exactly as it was, with the same ID, until there is an answer.
-  const [unanswered, setUnanswered] = useState<{ orderNumber: string }>();
+  const [placed, setPlaced] = useState<{ orderNumber: string; total: number; isWaiting: boolean }>();
 
   const load = useCallback(async () => {
     setError('');
@@ -67,44 +72,42 @@ export function NewOrder({ counter }: { counter: Counter }) {
   if (items.length === 0) return <main className={styles.message}>This branch has no menu items yet.</main>;
 
   const count = nextCount(readNumber(counter), 0, new Date());
-  const locked = sending || unanswered !== undefined;
+  const locked = sending !== '';
 
   async function place() {
-    const order = unanswered ?? {
+    const order: WaitingOrder = {
       clientOrderId: crypto.randomUUID(),
+      branchId,
       counterId: counter.id,
+      cashierId: userId,
       orderNumber: orderNumber(counter.code, count),
       paymentType: payment,
-      items: lines.map(({ itemId, quantity, note }) => ({ menuItemId: itemId, quantity, note })),
+      placedAt: new Date().toISOString(),
+      total,
+      items: lines.map(({ itemId, quantity, note }) => {
+        const { name = 'Item', price = 0 } = byId.get(itemId) ?? {};
+        return { menuItemId: itemId, name, quantity, note, unitPrice: price };
+      }),
     };
-    setSending(true);
+    setSending(order.orderNumber);
     setRefusal('');
+    // Used up before sending, so a refresh in the middle can't give the number to the next order.
+    saveNumber(counter, count);
     try {
-      const saved = await callApi<Placed>('/orders', { method: 'POST', body: order });
-      saveNumber(counter, count);
-      setPlaced(saved);
+      const saved = await onPlace(order);
+      setPlaced({ orderNumber: order.orderNumber, total: saved?.total ?? total, isWaiting: !saved });
       setLines([]);
       setPayment('CASH');
-      setUnanswered(undefined);
     } catch (failure) {
-      const { status, message } = failure as ApiError;
-      // No answer, or a server error: it may or may not be saved. An expired login says nothing new
-      // about an order that was already unanswered.
-      if (status === 0 || status >= 500 || (status === 401 && unanswered)) {
-        setUnanswered(order);
-        setRefusal(
-          status === 401
-            ? message
-            : `No answer yet. ${order.orderNumber} may already be saved, so don’t type it again. Tap Try again.`,
-        );
-      } else {
-        setUnanswered(undefined);
-        setRefusal(message);
-        // The menu here may be out of date, such as an item that was just switched off.
-        if (status === 409) callApi<MenuEntry[]>('/menu').then(setItems, () => {});
-      }
+      saveNumber(counter, count - 1);
+      const refused = failure instanceof ApiError;
+      setRefusal(
+        refused ? failure.message : 'This device could not save the order, so it was not sent. Free some space and try again.',
+      );
+      // The menu here may be out of date, such as an item that was just switched off.
+      if (refused && failure.status === 409) callApi<MenuEntry[]>('/menu').then(setItems, () => {});
     } finally {
-      setSending(false);
+      setSending('');
     }
   }
 
@@ -125,7 +128,7 @@ export function NewOrder({ counter }: { counter: Counter }) {
         />
       </main>
       <OrderPanel
-        title={unanswered?.orderNumber ?? orderNumber(counter.code, count)}
+        title={sending || orderNumber(counter.code, count)}
         items={byId}
         lines={lines}
         total={total}
@@ -134,8 +137,13 @@ export function NewOrder({ counter }: { counter: Counter }) {
         empty={
           placed ? (
             <>
-              <strong>{placed.orderNumber} placed</strong>
-              <span>{rupees(placed.total)}. Tap an item to start the next order.</span>
+              <strong>
+                {placed.orderNumber} {placed.isWaiting ? 'saved on this device' : 'placed'}
+              </strong>
+              <span>
+                {rupees(placed.total)}. {placed.isWaiting && 'It is sent by itself later, so don’t type it again. '}
+                Tap an item to start the next order.
+              </span>
             </>
           ) : (
             <>
@@ -160,8 +168,8 @@ export function NewOrder({ counter }: { counter: Counter }) {
               </button>
             ))}
           </div>
-          <button type="button" className={styles.place} disabled={sending || pieces === 0} onClick={place}>
-            {sending ? 'Placing order…' : unanswered ? 'Try again' : 'Place order'}
+          <button type="button" className={styles.place} disabled={locked || pieces === 0} onClick={place}>
+            {sending ? 'Placing order…' : 'Place order'}
           </button>
         </div>
       </OrderPanel>

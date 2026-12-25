@@ -8,6 +8,7 @@ export default async function CounterPage() {
   const user = await requireRole('CASHIER', 'MANAGER');
   return (
     <CounterScreen
+      userId={user.id}
       name={user.name}
       branchId={user.branchId}
       branchName={user.branch.name}
