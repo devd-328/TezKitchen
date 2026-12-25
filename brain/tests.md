@@ -30,8 +30,8 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] If one ingredient is short, nothing is saved and no stock changes
 - [x] **Two orders for the last item at the same moment: one succeeds, one is refused**
 - [x] Cancelling adds the stock back once, even if Cancel is tapped twice
-- [ ] The low-stock alert appears once, not on every order after that
-- [ ] A +20 delivery made during a sale keeps both changes
+- [x] The low-stock alert appears once, not on every order after that
+- [x] A +20 delivery made during a sale keeps both changes
 
 ### Offline sync
 
@@ -39,7 +39,7 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] The same order sent twice at the same moment is still saved once
 - [x] 10 offline orders all sync, with none lost and none repeated
 - [ ] An order survives a page refresh before it syncs. Checked by hand on Dec 25. An automated browser test comes in step 20
-- [ ] An offline order is accepted without enough stock, and the manager is alerted. The first half is tested, the alert is step 16
+- [x] An offline order is accepted without enough stock, and the manager is alerted
 - [x] An order synced as Collected doesn't appear in the kitchen
 - [x] An order synced as Cancelled doesn't change stock
 - [x] The counter page opens when the server is down, broken or too slow

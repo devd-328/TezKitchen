@@ -4,6 +4,8 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 25, 2026 | A low-stock alert is worked out from the stock, not saved as an event | It can't appear twice, can't be missed, and disappears by itself after a delivery | There is no history of past alerts |
+| Dec 25, 2026 | A stock change is sent as +20, never as the new total | A total typed by the manager would erase sales made in the meantime | Sending the same change twice adds it twice, so after a lost reply the page asks the manager to check first |
 | Dec 25, 2026 | A hand-written service worker of about 40 lines, without a package | It handles one page. Reading it is quicker than learning a library | More work if other pages must open offline later |
 | Dec 25, 2026 | The page saves itself, and the service worker only reads | The worker can't save a manager page by mistake. The page and its files also always come from the same version | The counter page is loaded twice each time it opens |
 | Dec 25, 2026 | The saved page is used after waiting 5 seconds for the server | A cashier can't wait for a connection that hangs | On a very slow connection the page may be slightly old |
