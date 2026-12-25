@@ -111,3 +111,26 @@ test('if Cancel and Preparing arrive together, only one succeeds', async () => {
     expect(await stock()).toEqual((await statusOf(id)) === 'CANCELLED' ? before : taken);
   }
 });
+
+const list = async (name: string) => (await api('/api/orders', { headers: who[name] })).json();
+
+test('open orders are listed oldest first, without finished ones', async () => {
+  const old = await newOrder('READY');
+  const late = await newOrder('NEW', [{ menuItemId: 'fries', quantity: 3 }]);
+  await db.order.update({ where: { id: late }, data: { placedAt: new Date(Date.now() - 3_600_000) } });
+  await newOrder('COLLECTED');
+  await newOrder('CANCELLED');
+
+  const { now, orders } = await list('imran');
+  expect(orders.map((order: { id: string }) => order.id)).toEqual([late, old]);
+  expect(orders[0]).toMatchObject({ status: 'NEW', total: 750, items: [{ name: 'Fries', quantity: 3, note: null }] });
+  expect(orders[1].items[0]).toMatchObject({ name: 'Solo Deal', contents: 'Crispy Burger, Fries, Soft Drink' });
+  expect(Math.abs(Date.parse(now) - Date.now())).toBeLessThan(5_000);
+});
+
+test('the list only shows this branch, and needs a login', async () => {
+  await newOrder();
+  expect((await list('sana')).orders).toHaveLength(1);
+  for (const name of ['hira', 'kamran']) expect((await list(name)).orders).toEqual([]);
+  expect((await api('/api/orders')).status).toBe(401);
+});

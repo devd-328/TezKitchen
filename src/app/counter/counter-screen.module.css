@@ -7,6 +7,37 @@
   flex-direction: column;
 }
 
+.view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.views {
+  display: flex;
+  gap: 8px;
+}
+
+.shell .views button {
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--white);
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.shell .views button[aria-pressed='true'] {
+  background: var(--white);
+  color: var(--green);
+}
+
 @media (max-width: 719px) {
   .shell {
     height: auto;

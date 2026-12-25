@@ -2,6 +2,7 @@ import { Router, type ErrorRequestHandler } from 'express';
 import { Prisma } from '../generated/prisma/client.ts';
 import type { OrderStatus } from '../generated/prisma/enums.ts';
 import { MAX_NOTE, MAX_QUANTITY } from '../lib/cart.ts';
+import type { OpenOrders } from '../lib/open-orders.ts';
 import { STATUS_NAME, STEPS } from '../lib/order-status.ts';
 import { allow, currentUser } from './access.ts';
 import { db } from './db.ts';
@@ -216,6 +217,34 @@ export async function moveOrder(user: SessionUser, id: string, status: unknown) 
 }
 
 export const orders = Router();
+
+orders.get('/', allow('CASHIER', 'KITCHEN', 'MANAGER'), async (_req, res) => {
+  const { branchId } = currentUser(res);
+  const open = await db.order.findMany({
+    where: { branchId, status: { in: ['NEW', 'PREPARING', 'READY'] } },
+    select: {
+      id: true,
+      orderNumber: true,
+      status: true,
+      total: true,
+      placedAt: true,
+      items: {
+        select: { id: true, quantity: true, note: true, menuItem: { select: { name: true, contents: true } } },
+        orderBy: [{ menuItem: { position: 'asc' } }, { id: 'asc' }],
+      },
+    },
+    orderBy: [{ placedAt: 'asc' }, { id: 'asc' }],
+  });
+  const answer: OpenOrders = {
+    now: new Date().toISOString(),
+    orders: open.map(({ placedAt, items, ...order }) => ({
+      ...order,
+      placedAt: placedAt.toISOString(),
+      items: items.map(({ menuItem, ...item }) => ({ ...item, ...menuItem })),
+    })),
+  };
+  res.json(answer);
+});
 
 orders.post('/', allow('CASHIER', 'MANAGER'), async (req, res) => {
   const { order, isNew } = await placeOrder(currentUser(res), req.body);
