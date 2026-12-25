@@ -23,14 +23,16 @@ class Refused extends Error {
   }
 }
 
+type OfflineStatus = 'NEW' | 'COLLECTED' | 'CANCELLED';
+
 type NewOrder = {
   clientOrderId: string;
   counterId: string;
   orderNumber: string;
   paymentType: 'CASH' | 'CARD';
   items: { menuItemId: string; quantity: number; note: string | null; shownPrice: number }[];
-  /** Only for an order that waited in the browser: who took it and when. */
-  offline?: { cashierId: string; placedAt: Date };
+  /** Only for an order that waited in the browser: who took it, when, and how it ended if it already did. */
+  offline?: { cashierId: string; placedAt: Date; status: OfflineStatus };
 };
 
 const isText = (value: unknown, max: number): value is string =>
@@ -41,8 +43,8 @@ const isText = (value: unknown, max: number): value is string =>
  * are read only from an offline order, because nobody but the browser knows them.
  */
 function readOrder(body: unknown): NewOrder {
-  const { clientOrderId, counterId, orderNumber, paymentType, items, isOffline, cashierId, placedAt } = (body ??
-    {}) as Record<string, unknown>;
+  const { clientOrderId, counterId, orderNumber, paymentType, items, isOffline, cashierId, placedAt, status = 'NEW' } =
+    (body ?? {}) as Record<string, unknown>;
   const valid =
     isText(clientOrderId, 36) &&
     UUID.test(clientOrderId) &&
@@ -57,8 +59,9 @@ function readOrder(body: unknown): NewOrder {
   let offline: NewOrder['offline'];
   if (isOffline === true) {
     const timeOk = isText(placedAt, 30) && ISO_TIME.test(placedAt) && !Number.isNaN(Date.parse(placedAt));
-    if (!timeOk || !isText(cashierId, 50)) throw new Refused(400, 'This order is not complete.');
-    offline = { cashierId, placedAt: new Date(placedAt) };
+    const statusOk = status === 'NEW' || status === 'COLLECTED' || status === 'CANCELLED';
+    if (!timeOk || !statusOk || !isText(cashierId, 50)) throw new Refused(400, 'This order is not complete.');
+    offline = { cashierId, placedAt: new Date(placedAt), status };
   }
 
   return {
@@ -82,8 +85,11 @@ function readOrder(body: unknown): NewOrder {
 
 const receipt = { id: true, clientOrderId: true, orderNumber: true, status: true, total: true } as const;
 
-/** Finds an order that was already saved, so sending it twice returns the first one. */
-async function findSaved(user: SessionUser, clientOrderId: string) {
+/**
+ * Finds an order that was already saved, so sending it twice returns the first one. If the cashier
+ * finished it in the meantime, that is applied to the saved one.
+ */
+async function findSaved(user: SessionUser, { clientOrderId, offline }: NewOrder) {
   const saved = await db.order.findUnique({
     where: { clientOrderId },
     select: { ...receipt, branchId: true },
@@ -91,6 +97,9 @@ async function findSaved(user: SessionUser, clientOrderId: string) {
   if (!saved) return null;
   const { branchId, ...order } = saved;
   if (branchId !== user.branchId) throw new Refused(409, 'This order can’t be saved. Start a new one.');
+  if (offline?.status === 'CANCELLED') return changeStatus(branchId, order.id, ['NEW'], 'CANCELLED');
+  // The customer already has the food, so it doesn't matter how far the kitchen got.
+  if (offline?.status === 'COLLECTED') return changeStatus(branchId, order.id, ['NEW', 'PREPARING', 'READY'], 'COLLECTED');
   return order;
 }
 
@@ -103,7 +112,7 @@ export async function placeOrder(user: SessionUser, body: unknown) {
   const { offline } = order;
   const { branchId } = user;
 
-  const saved = await findSaved(user, order.clientOrderId);
+  const saved = await findSaved(user, order);
   if (saved) return { order: saved, isNew: false };
 
   const [counter, cashier, menu] = await Promise.all([
@@ -147,6 +156,7 @@ export async function placeOrder(user: SessionUser, body: unknown) {
           clientOrderId: order.clientOrderId,
           orderNumber: order.orderNumber,
           paymentType: order.paymentType,
+          status: offline?.status,
           counterId: counter.id,
           branchId,
           cashierId: cashier.id,
@@ -158,13 +168,13 @@ export async function placeOrder(user: SessionUser, body: unknown) {
         },
         select: receipt,
       });
-      await takeStock(tx, branchId, needs, offline !== undefined);
+      if (offline?.status !== 'CANCELLED') await takeStock(tx, branchId, needs, offline !== undefined);
       return created;
     });
     return { order: placed, isNew: true };
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-      const first = await findSaved(user, order.clientOrderId);
+      const first = await findSaved(user, order);
       if (first) return { order: first, isNew: false };
     }
     throw error;
@@ -242,13 +252,14 @@ export async function moveOrder(user: SessionUser, id: string, status: unknown) 
   const step = typeof status === 'string' && Object.hasOwn(STEPS, status) ? STEPS[status as OrderStatus] : undefined;
   if (!step) throw new Refused(400, 'An order can’t be moved to that status.');
   if (!step.roles.includes(user.role)) throw new Refused(403, 'Your role can’t do this.');
-  const to = status as OrderStatus;
-  const { branchId } = user;
+  return changeStatus(user.branchId, id, [step.from], status as OrderStatus);
+}
 
+async function changeStatus(branchId: string, id: string, from: OrderStatus[], to: OrderStatus) {
   await db.$transaction(async (tx) => {
     // The old status is part of the update itself. If Cancel and Start preparing arrive together, the
     // second one waits for the first, then finds the status has changed and updates nothing.
-    const { count } = await tx.order.updateMany({ where: { id, branchId, status: step.from }, data: { status: to } });
+    const { count } = await tx.order.updateMany({ where: { id, branchId, status: { in: from } }, data: { status: to } });
     if (count === 1 && to === 'CANCELLED') await returnStock(tx, branchId, id);
   });
 
