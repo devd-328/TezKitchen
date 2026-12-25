@@ -82,6 +82,12 @@ The database is the truth. A live message only makes the screen faster. If one i
 
 The code is `src/server/live.ts` (signing and sending) and `src/lib/live.ts` (listening).
 
+## The daily job
+
+Vercel calls `/api/daily` once a day at about 6 am in Pakistan, when the restaurant is closed. A few small queries keep the free Supabase project from being paused.
+
+If `RESET_DEMO` is `on`, it also deletes all orders and puts back the sample stock and menu. Three things protect real data: the caller needs a secret, the switch must be exactly `on`, and one real staff account stops it. Everything happens in one transaction, and new orders wait until it is finished.
+
 ## Example order
 
 2 Crispy Burgers (one "no mayo") and 1 Fries. Each burger uses 1 bun, 1 fillet, 20 g mayo and 15 g lettuce. Fries use 120 g potato.

@@ -52,6 +52,13 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] Only the allowed steps work, such as New to Preparing
 - [x] If Cancel and Preparing arrive together, only one succeeds
 
+### Daily job
+
+- [x] It deletes nothing unless the switch is exactly "on"
+- [x] It refuses to reset when there is a real staff account
+- [x] Nobody can start it without the secret
+- [x] Orders placed during a reset leave the stock right
+
 ### Access
 
 - [x] Requests without a login are refused

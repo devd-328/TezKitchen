@@ -2,6 +2,18 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 26, 2026: step 21, the daily job
+
+**Done**
+- A job that runs once a day at about 6 am in Pakistan. It keeps Supabase awake, and resets the demo if that is switched on
+- Weakening the switch and the staff check on purpose made the tests fail
+
+**Not done**
+- It has not run on Vercel yet. It needs `CRON_SECRET` in the settings
+
+**Next**
+- Dev adds the settings for steps 7 and 21. Then both can be checked on the live site
+
 ## Dec 26, 2026: step 7, live messages
 
 **Done**

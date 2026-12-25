@@ -4,6 +4,9 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 26, 2026 | The nightly job can reset the demo, but only if `RESET_DEMO` is exactly `on` | Visitors may leave a mess, and Dev may want to keep real data later. Off is the safe default | Until it is switched on, someone has to clean up by hand |
+| Dec 26, 2026 | The reset refuses to run if any staff email is not a sample one | A real account means real data, whatever the switch says | Nothing important |
+| Dec 26, 2026 | Vercel's cron jobs, not its newer Schedules | Schedules is still in beta | It may have to be moved later |
 | Dec 26, 2026 | The app runs in Dublin, and the database stays in Ireland | An order needs about 11 trips to the database and one to the user. The many short ones matter most | People in Pakistan are further from the app than with Mumbai |
 | Dec 26, 2026 | About 100 lines of our own for live messages, not Supabase's library | The browser's WebSocket does the work, and we need only "something changed, load again" | We must handle lost connections ourselves. If that goes wrong, screens still check by themselves |
 | Dec 26, 2026 | The message is sent before the API replies, and may take 2 seconds at most | On Vercel, work after the reply may never finish | If Supabase hangs, placing an order takes 2 seconds longer |

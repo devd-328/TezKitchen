@@ -26,6 +26,7 @@ We don't store customer names, phone numbers or card details, so they can't leak
 | Steal the login from the page | The session cookie can't be read by page scripts and is only sent over HTTPS |
 | Trick a logged-in user's browser into sending a request | `SameSite` cookie, and the API refuses requests from other sites |
 | Read the counter page saved on a shared tablet | It holds only the cashier's name, ID and branch, and logging out removes it. If nobody logs out, it stays, so that orders can still be taken |
+| Call the daily job to delete the orders | It needs a secret that only Vercel sends, a switch that is off by default, and no real staff accounts |
 | Guess passwords | 5 tries per email, then a 15-minute wait. Counted in the database |
 
 ## Checklist
@@ -43,7 +44,7 @@ We don't store customer names, phone numbers or card details, so they can't leak
 - [ ] Every route checks login, role and branch
 - [ ] All input is checked for type, length and range
 - [ ] Error messages don't show database details
-- [ ] The daily job's route needs a secret
+- [x] The daily job's route needs a secret. Without one in the settings it is closed
 
 ### Supabase
 
@@ -67,6 +68,7 @@ We don't store customer names, phone numbers or card details, so they can't leak
 | Supabase secret key | `.env` and Vercel settings | Never |
 | Key that signs live-update tokens | `.env` and Vercel settings | Never |
 | Session signing key | `.env` and Vercel settings | Never |
+| Daily job's secret | Vercel settings | Never |
 | Supabase URL and publishable key | `.env` and Vercel settings | Yes, they are made to be public |
 
 The browser gets the Supabase URL and publishable key from our API after login, together with its token.
