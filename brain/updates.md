@@ -2,6 +2,23 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 25, 2026: steps 16 to 19
+
+**Done**
+- The manager's three pages: Today (sales, chart, best sellers, flagged orders), Stock and Menu. Weeks 1 to 3 are built, except the live-update test
+- 137 automated tests pass. Every page was checked in the finished build with a headless browser, on the test database
+
+**Learned**
+- A test for the sales chart was 5 hours off on this computer. The local database ran on Pakistan time, and Prisma expects UTC. Supabase was fine
+- Showing "Saved" at the top of a long table is useless for the rows below. The message belongs in the row
+
+**Not done**
+- Nothing is instant yet: stock and sales refresh every 30 seconds, the kitchen every 5. Live messages need step 7
+- Not checked on a real tablet
+
+**Next**
+- Step 20: browser tests. Steps 7, 21 and 22 wait for the Vercel account
+
 ## Dec 25, 2026: step 15
 
 **Done**

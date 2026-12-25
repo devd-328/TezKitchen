@@ -4,6 +4,7 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 25, 2026 | The day's total and its hours come from the same list of orders | The bars can never disagree with the total | All orders of that day are read. That is fine for hundreds, not for a whole chain |
 | Dec 25, 2026 | A flagged order is listed on the day it was taken and the day it arrived | An order from late last night can arrive after the manager has looked at that day | The same order can appear on two days |
 | Dec 25, 2026 | One date control changes the whole Today page, not only best sellers | The PRD asks for it only there, but one date that means the same everywhere is easier to understand | Nothing important |
 | Dec 25, 2026 | A low-stock alert is worked out from the stock, not saved as an event | It can't appear twice, can't be missed, and disappears by itself after a delivery | There is no history of past alerts |

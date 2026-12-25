@@ -28,7 +28,7 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [x] Low-stock alerts and stock updates (S2, S3)
 - [x] Sales, best sellers and flagged orders (M1, M2, M5)
 - [x] Menu availability (M3)
-- [ ] Sales by hour (M4). Drop this first if time is short
+- [x] Sales by hour (M4)
 
 ## Week 4: finish (Jan 13 to 20)
 
