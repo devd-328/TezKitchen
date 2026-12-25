@@ -7,3 +7,4 @@ brain/interview.md
 next-env.d.ts
 *.tsbuildinfo
 src/generated/
+test-results/
