@@ -9,6 +9,9 @@ import { db } from './db.ts';
 import type { SessionUser } from './session.ts';
 
 const MAX_LINES = 50;
+/** Far above any menu price, and low enough that a total always fits in the database. */
+const MAX_PRICE = 100_000;
+const ISO_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** A reason the person can read. Nothing was saved. */
@@ -25,15 +28,21 @@ type NewOrder = {
   counterId: string;
   orderNumber: string;
   paymentType: 'CASH' | 'CARD';
-  items: { menuItemId: string; quantity: number; note: string | null }[];
+  items: { menuItemId: string; quantity: number; note: string | null; shownPrice: number }[];
+  /** Only for an order that waited in the browser: who took it and when. */
+  offline?: { cashierId: string; placedAt: Date };
 };
 
 const isText = (value: unknown, max: number): value is string =>
   typeof value === 'string' && value !== '' && value.length <= max;
 
-/** Checks everything the browser sent and keeps only the fields we use. A price is never one of them. */
+/**
+ * Checks everything the browser sent and keeps only the fields we use. Prices, the cashier and the time
+ * are read only from an offline order, because nobody but the browser knows them.
+ */
 function readOrder(body: unknown): NewOrder {
-  const { clientOrderId, counterId, orderNumber, paymentType, items } = (body ?? {}) as Record<string, unknown>;
+  const { clientOrderId, counterId, orderNumber, paymentType, items, isOffline, cashierId, placedAt } = (body ??
+    {}) as Record<string, unknown>;
   const valid =
     isText(clientOrderId, 36) &&
     UUID.test(clientOrderId) &&
@@ -45,18 +54,28 @@ function readOrder(body: unknown): NewOrder {
     items.length <= MAX_LINES;
   if (!valid) throw new Refused(400, 'This order is not complete.');
 
+  let offline: NewOrder['offline'];
+  if (isOffline === true) {
+    const timeOk = isText(placedAt, 30) && ISO_TIME.test(placedAt) && !Number.isNaN(Date.parse(placedAt));
+    if (!timeOk || !isText(cashierId, 50)) throw new Refused(400, 'This order is not complete.');
+    offline = { cashierId, placedAt: new Date(placedAt) };
+  }
+
   return {
     clientOrderId,
     counterId,
     orderNumber,
     paymentType,
+    offline,
     items: items.map((line) => {
-      const { menuItemId, quantity, note } = line ?? {};
+      const { menuItemId, quantity, note, unitPrice } = line ?? {};
+      const priceOk = !offline || (Number.isInteger(unitPrice) && unitPrice >= 0 && unitPrice <= MAX_PRICE);
       const noteOk = note === undefined || note === null || (typeof note === 'string' && note.length <= MAX_NOTE);
-      if (!isText(menuItemId, 50) || !Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY || !noteOk) {
+      const quantityOk = Number.isInteger(quantity) && quantity >= 1 && quantity <= MAX_QUANTITY;
+      if (!isText(menuItemId, 50) || !quantityOk || !noteOk || !priceOk) {
         throw new Refused(400, 'One of the items is not right.');
       }
-      return { menuItemId, quantity, note: note?.trim() || null };
+      return { menuItemId, quantity, note: note?.trim() || null, shownPrice: unitPrice };
     }),
   };
 }
@@ -75,15 +94,22 @@ async function findSaved(user: SessionUser, clientOrderId: string) {
   return order;
 }
 
+/**
+ * An offline order is accepted without checking stock or availability, because the customer has already
+ * paid. It keeps the price the customer saw, and is flagged if that is not today's price.
+ */
 export async function placeOrder(user: SessionUser, body: unknown) {
   const order = readOrder(body);
+  const { offline } = order;
   const { branchId } = user;
 
   const saved = await findSaved(user, order.clientOrderId);
   if (saved) return { order: saved, isNew: false };
 
-  const [counter, menu] = await Promise.all([
+  const [counter, cashier, menu] = await Promise.all([
     db.counter.findFirst({ where: { id: order.counterId, branchId } }),
+    // Whoever is logged in now may not be the person who took the order.
+    offline ? db.user.findFirst({ where: { id: offline.cashierId, branchId }, select: { id: true } }) : user,
     db.branchMenuItem.findMany({
       where: { branchId, menuItemId: { in: order.items.map((line) => line.menuItemId) } },
       select: { isAvailable: true, menuItem: { include: { recipe: true } } },
@@ -92,17 +118,25 @@ export async function placeOrder(user: SessionUser, body: unknown) {
   if (!counter || !new RegExp(`^${counter.code}-\\d{3,}$`).test(order.orderNumber)) {
     throw new Refused(400, 'This counter is not right. Choose the counter again.');
   }
+  if (!cashier) throw new Refused(400, 'The cashier who took this order is not in this branch.');
 
   const byId = new Map(menu.map((entry) => [entry.menuItem.id, entry]));
   let total = 0;
-  const items = order.items.map((line) => {
+  let priceFlagged = false;
+  const items = order.items.map(({ shownPrice, ...line }) => {
     const entry = byId.get(line.menuItemId);
     if (!entry) throw new Refused(400, 'One of the items is not on the menu.');
-    if (!entry.isAvailable) throw new Refused(409, `${entry.menuItem.name} is unavailable. Remove it and try again.`);
-    total += entry.menuItem.price * line.quantity;
-    return { ...line, unitPrice: entry.menuItem.price };
+    if (!entry.isAvailable && !offline) throw new Refused(409, `${entry.menuItem.name} is unavailable. Remove it and try again.`);
+    const unitPrice = offline ? shownPrice : entry.menuItem.price;
+    if (unitPrice !== entry.menuItem.price) priceFlagged = true;
+    total += unitPrice * line.quantity;
+    return { ...line, unitPrice };
   });
   const needs = ingredientsOf(order.items.map((line) => ({ ...line, recipe: byId.get(line.menuItemId)?.menuItem.recipe ?? [] })));
+
+  const now = new Date();
+  // A device whose clock is ahead would put the order in a sales day that hasn't happened yet.
+  const placedAt = offline && offline.placedAt < now ? offline.placedAt : now;
 
   try {
     const placed = await db.$transaction(async (tx) => {
@@ -115,14 +149,16 @@ export async function placeOrder(user: SessionUser, body: unknown) {
           paymentType: order.paymentType,
           counterId: counter.id,
           branchId,
-          cashierId: user.id,
+          cashierId: cashier.id,
           total,
-          placedAt: new Date(),
+          isOffline: offline !== undefined,
+          priceFlagged,
+          placedAt,
           items: { create: items },
         },
         select: receipt,
       });
-      await takeStock(tx, branchId, needs);
+      await takeStock(tx, branchId, needs, offline !== undefined);
       return created;
     });
     return { order: placed, isNew: true };
@@ -158,8 +194,16 @@ const lockStock = (tx: Prisma.TransactionClient, branchId: string, ids: string[]
     ORDER BY s."ingredientId"
     FOR UPDATE OF s`;
 
-/** Reduces every ingredient, or refuses the order and names what is short. */
-async function takeStock(tx: Prisma.TransactionClient, branchId: string, needs: Map<string, number>) {
+/**
+ * Reduces every ingredient, or refuses the order and names what is short. An offline order may go below
+ * zero instead: the food is already gone, so refusing would only hide it.
+ */
+async function takeStock(
+  tx: Prisma.TransactionClient,
+  branchId: string,
+  needs: Map<string, number>,
+  mayGoBelowZero: boolean,
+) {
   const ids = [...needs.keys()];
   const amounts = [...needs.values()];
   const stock = await lockStock(tx, branchId, ids);
@@ -168,8 +212,9 @@ async function takeStock(tx: Prisma.TransactionClient, branchId: string, needs: 
   const changed = await tx.$executeRaw`
     UPDATE "BranchStock" s SET "quantity" = s."quantity" - n."amount"
     FROM unnest(${ids}::text[], ${amounts}::int[]) AS n("ingredientId", "amount")
-    WHERE s."branchId" = ${branchId} AND s."ingredientId" = n."ingredientId" AND s."quantity" >= n."amount"`;
-  if (changed === needs.size) return;
+    WHERE s."branchId" = ${branchId} AND s."ingredientId" = n."ingredientId"
+      AND (${mayGoBelowZero} OR s."quantity" >= n."amount")`;
+  if (changed === needs.size || mayGoBelowZero) return;
 
   // Throwing undoes the whole transaction: the order and any stock already taken.
   const short = stock.filter((row) => row.quantity < (needs.get(row.ingredientId) ?? 0));
