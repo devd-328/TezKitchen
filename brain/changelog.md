@@ -16,3 +16,5 @@ Group changes under Added, Changed, Fixed or Removed. Newest version first.
 - Place an order with cash or card. It gets a number such as A-014, and stock goes down.
 - If there isn't enough stock, the order is refused and the cashier sees which ingredient is short.
 - If the reply gets lost, the counter sends the same order again without saving it twice.
+- The kitchen screen shows orders oldest first, with notes, waiting time and a Late warning. One tap starts an order, the next marks it ready.
+- Open orders on the counter lets the cashier hand over a Ready order or cancel a New one, which puts its stock back.
