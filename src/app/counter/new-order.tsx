@@ -26,6 +26,7 @@ const readNumber = (counter: Counter) => JSON.parse(localStorage.getItem(numberK
 const saveNumber = (counter: Counter, last: number) =>
   localStorage.setItem(numberKey(counter), JSON.stringify({ day: salesDay(new Date()), last }));
 
+const RELOAD_MS = 30_000;
 const RETRY_MS = 10_000;
 const menuKey = (branchId: string) => `menu:${branchId}`;
 const readMenu = (branchId: string): MenuEntry[] | null => JSON.parse(localStorage.getItem(menuKey(branchId)) ?? 'null');
@@ -67,10 +68,9 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
   useEffect(() => {
     load();
   }, [load]);
-  // Prices may have changed since the copy was saved, so keep asking for the real menu.
+  // The manager may switch an item off at any moment. With a saved copy, prices may be old too, so ask sooner.
   useEffect(() => {
-    if (!isOldMenu) return;
-    const timer = setInterval(load, RETRY_MS);
+    const timer = setInterval(() => !document.hidden && load(), isOldMenu ? RETRY_MS : RELOAD_MS);
     return () => clearInterval(timer);
   }, [isOldMenu, load]);
 

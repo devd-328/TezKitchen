@@ -55,7 +55,7 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 | 15 | Open the counter with no internet | 13 | Done | [47](https://github.com/devd-328/TezKitchen/pull/47) | `tests/offline-page.test.ts`, and the finished build checked in a headless browser with the server switched off. Not checked on a real tablet or in Safari |
 | 16 | Stock page and alerts (S2, S3) | 9 | Done. The page refreshes every 30 seconds. Instant alerts are part of step 7 | [49](https://github.com/devd-328/TezKitchen/pull/49) | `tests/stock.test.ts`, and the finished build checked in a headless browser at 1280 and 390 px |
 | 17 | Sales, best sellers, flagged orders (M1, M2, M5) | 9, 13 | Done | [50](https://github.com/devd-328/TezKitchen/pull/50) | `tests/reports.test.ts`, and the finished build checked in a headless browser at 1280 and 390 px with 86 pretend orders |
-| 18 | Turn menu items on and off (M3) | 6 | To do | | |
+| 18 | Turn menu items on and off (M3) | 6 | Done. Open counters follow within 30 seconds. Instant updates are part of step 7 | [51](https://github.com/devd-328/TezKitchen/pull/51) | `tests/menu.test.ts`, and an open counter followed a change in a headless browser |
 | 19 | Sales by hour (M4). Drop first if late | 17 | To do | | |
 
 ## Week 4: finish

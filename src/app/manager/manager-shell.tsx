@@ -7,6 +7,7 @@ import styles from './manager.module.css';
 const PAGES = [
   ['/manager', 'Today'],
   ['/manager/stock', 'Stock'],
+  ['/manager/menu', 'Menu'],
 ] as const;
 
 /** The header around every manager page. It also checks the role, so no page can forget to. */
