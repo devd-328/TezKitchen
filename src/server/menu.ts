@@ -2,6 +2,7 @@ import { Router } from 'express';
 import type { MenuEntry } from '../lib/menu.ts';
 import { allow, currentUser } from './access.ts';
 import { db } from './db.ts';
+import { announce } from './live.ts';
 import { Refused } from './refused.ts';
 
 export const menu = Router();
@@ -27,5 +28,6 @@ menu.patch('/:id/availability', allow('MANAGER'), async (req, res) => {
   if (typeof isAvailable !== 'boolean') throw new Refused(400, 'Choose on or off.');
   const { count } = await db.branchMenuItem.updateMany({ where: { branchId, menuItemId }, data: { isAvailable } });
   if (count === 0) throw new Refused(404, 'This item is not on your menu.');
+  await announce(branchId, 'menu:updated', menuItemId);
   res.json({ id: menuItemId, isAvailable });
 });

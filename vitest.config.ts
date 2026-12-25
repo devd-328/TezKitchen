@@ -11,6 +11,8 @@ export default defineConfig({
     env: {
       DATABASE_URL: testDatabase,
       SEED_PASSWORD: 'only-for-tests',
+      // Empty, so orders placed by tests never send a live message to the real screens.
+      SUPABASE_URL: '',
       SESSION_SECRET: 'only-for-tests-only-for-tests-only-for-tests',
     },
     // The files share one test database, so they run one after another.

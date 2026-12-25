@@ -6,6 +6,7 @@ import type { OpenOrders } from '../lib/open-orders.ts';
 import { STATUS_NAME, STEPS } from '../lib/order-status.ts';
 import { allow, currentUser } from './access.ts';
 import { db } from './db.ts';
+import { announce } from './live.ts';
 import { Refused } from './refused.ts';
 import type { SessionUser } from './session.ts';
 
@@ -295,10 +296,16 @@ orders.get('/', allow('CASHIER', 'KITCHEN', 'MANAGER'), async (_req, res) => {
 });
 
 orders.post('/', allow('CASHIER', 'MANAGER'), async (req, res) => {
-  const { order, isNew } = await placeOrder(currentUser(res), req.body);
+  const user = currentUser(res);
+  const { order, isNew } = await placeOrder(user, req.body);
+  // Before the reply, because on Vercel work after the reply may never finish.
+  await announce(user.branchId, isNew ? 'order:new' : 'order:updated', order.id);
   res.status(isNew ? 201 : 200).json(order);
 });
 
 orders.patch('/:id/status', allow('CASHIER', 'KITCHEN', 'MANAGER'), async (req, res) => {
-  res.json(await moveOrder(currentUser(res), String(req.params.id), req.body?.status));
+  const user = currentUser(res);
+  const order = await moveOrder(user, String(req.params.id), req.body?.status);
+  await announce(user.branchId, 'order:updated', order.id);
+  res.json(order);
 });
