@@ -29,7 +29,7 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] A deal reduces every ingredient in it
 - [x] If one ingredient is short, nothing is saved and no stock changes
 - [x] **Two orders for the last item at the same moment: one succeeds, one is refused**
-- [ ] Cancelling adds the stock back once, even if Cancel is tapped twice
+- [x] Cancelling adds the stock back once, even if Cancel is tapped twice
 - [ ] The low-stock alert appears once, not on every order after that
 - [ ] A +20 delivery made during a sale keeps both changes
 
@@ -47,8 +47,8 @@ Most tests should be API tests, because the most important rules live in the API
 
 ### Order status
 
-- [ ] Only the allowed steps work, such as New to Preparing
-- [ ] If Cancel and Preparing arrive together, only one succeeds
+- [x] Only the allowed steps work, such as New to Preparing
+- [x] If Cancel and Preparing arrive together, only one succeeds
 
 ### Access
 

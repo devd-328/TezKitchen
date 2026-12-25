@@ -17,8 +17,8 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 
 - [x] Build an order, with notes and deals (C2, C6, C8)
 - [x] Place an order and reduce stock in one transaction (C3, S1)
-- [ ] Cancel an order (C4)
-- [ ] Live kitchen screen and status buttons (K1, K2, K3, K4)
+- [x] Cancel an order (C4)
+- [x] Kitchen screen and status buttons (K1, K2, K3, K4). It reloads every 5 seconds until live messages work
 
 ## Week 3: offline and manager (Jan 6 to 12)
 
