@@ -97,6 +97,10 @@ Without this, screens check for changes every few seconds. With a free [Supabase
 
 4. In **Project Settings > JWT Keys**, create a standby key by importing it, then rotate to it.
 
+### The daily job on Vercel (optional)
+
+Free Supabase projects are paused when nobody uses them. A job visits the database once a day. It needs a `CRON_SECRET` in the Vercel settings. If `RESET_DEMO` is `on` there as well, it also deletes all orders and restores the sample stock and menu each night.
+
 ## Run the tests
 
 | Command | What it checks |
