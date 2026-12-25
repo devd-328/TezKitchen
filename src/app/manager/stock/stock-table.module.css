@@ -1,0 +1,227 @@
+.low {
+  margin-bottom: 16px;
+  padding: 12px 24px;
+  border: 1px solid var(--error);
+  border-radius: 12px;
+  background: #fbeceb;
+}
+
+.low strong {
+  color: var(--error);
+  font-size: 18px;
+}
+
+.low ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.card {
+  padding: 20px 24px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.card > p {
+  margin: 4px 0 12px;
+  color: var(--muted);
+}
+
+.card h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.good,
+.bad {
+  margin: 4px 0 0;
+  text-align: right;
+  color: var(--ready);
+  font-weight: 700;
+}
+
+.bad {
+  color: var(--error);
+}
+
+.card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.card th,
+.card td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.card thead th {
+  border-color: var(--border);
+  font-size: 14px;
+}
+
+.card tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.card th:nth-child(2),
+.card td:nth-child(2) {
+  text-align: right;
+  font-weight: 700;
+}
+
+.card th:nth-child(3),
+.card td:nth-child(3) {
+  width: 38%;
+  padding: 10px 24px 10px 32px;
+}
+
+.card thead th:last-child {
+  text-align: right;
+}
+
+.level {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level > :last-child {
+  flex: 1;
+}
+
+.state {
+  flex: 0 0 44px;
+  padding: 2px 0;
+  border-radius: 6px;
+  background: var(--ready);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+[data-low='true'] .state,
+[data-low='true'] .bar > span {
+  background: var(--error);
+}
+
+.bar {
+  position: relative;
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: #e1e7e1;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--ready);
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  left: 25%;
+  top: -4px;
+  width: 2px;
+  height: 18px;
+  background: var(--ink);
+}
+
+.level small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.card input {
+  width: 96px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  text-align: right;
+}
+
+.card form button {
+  min-width: 92px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* On a phone each ingredient becomes a small block: name and amount, then the level, then the change. */
+@media (max-width: 719px) {
+  .card {
+    padding: 16px;
+  }
+
+  .card thead {
+    display: none;
+  }
+
+  .card table,
+  .card tbody {
+    display: block;
+  }
+
+  .card tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card tr:last-child {
+    border-bottom: 0;
+  }
+
+  .card tbody tr > * {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .card td:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    width: auto;
+    padding: 0;
+  }
+
+  .card form {
+    justify-content: flex-start;
+  }
+
+  .good,
+  .bad {
+    text-align: left;
+  }
+}

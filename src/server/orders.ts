@@ -1,4 +1,4 @@
-import { Router, type ErrorRequestHandler } from 'express';
+import { Router } from 'express';
 import { Prisma } from '../generated/prisma/client.ts';
 import type { OrderStatus } from '../generated/prisma/enums.ts';
 import { MAX_NOTE, MAX_QUANTITY } from '../lib/cart.ts';
@@ -6,6 +6,7 @@ import type { OpenOrders } from '../lib/open-orders.ts';
 import { STATUS_NAME, STEPS } from '../lib/order-status.ts';
 import { allow, currentUser } from './access.ts';
 import { db } from './db.ts';
+import { Refused } from './refused.ts';
 import type { SessionUser } from './session.ts';
 
 const MAX_LINES = 50;
@@ -13,15 +14,6 @@ const MAX_LINES = 50;
 const MAX_PRICE = 100_000;
 const ISO_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** A reason the person can read. Nothing was saved. */
-class Refused extends Error {
-  status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
-}
 
 type OfflineStatus = 'NEW' | 'COLLECTED' | 'CANCELLED';
 
@@ -310,9 +302,3 @@ orders.post('/', allow('CASHIER', 'MANAGER'), async (req, res) => {
 orders.patch('/:id/status', allow('CASHIER', 'KITCHEN', 'MANAGER'), async (req, res) => {
   res.json(await moveOrder(currentUser(res), String(req.params.id), req.body?.status));
 });
-
-const onRefused: ErrorRequestHandler = (error, _req, res, next) => {
-  if (error instanceof Refused) res.status(error.status).json({ error: error.message });
-  else next(error);
-};
-orders.use(onRefused);
