@@ -18,20 +18,17 @@ export function Header({ place, name, children }: { place: string; name: string;
   }
 
   return (
-    <>
-      <header className={styles.header}>
-        <div className={styles.brand}>
-          <strong>TezKitchen</strong>
-          <span>{place}</span>
-        </div>
-        {children}
-        <span>{name}</span>
-        <button type="button" onClick={logOut}>
-          Log out
-        </button>
-        {error && <p role="alert">{error}</p>}
-      </header>
-      <div className="trim" aria-hidden="true" />
-    </>
+    <header className={styles.header}>
+      <div className={styles.brand}>
+        <strong>TezKitchen</strong>
+        <span>{place}</span>
+      </div>
+      {children}
+      <span>{name}</span>
+      <button type="button" onClick={logOut}>
+        Log out
+      </button>
+      {error && <p role="alert">{error}</p>}
+    </header>
   );
 }

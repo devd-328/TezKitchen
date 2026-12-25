@@ -18,20 +18,16 @@
 }
 
 .medal {
-  position: relative;
-  width: min(100%, 440px);
-}
-
-.medal > svg {
-  display: block;
-  width: 100%;
+  width: 240px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fbe3a6;
+  display: grid;
+  place-items: center;
 }
 
 .medal .burger {
-  position: absolute;
-  left: 29.5%;
-  top: 34.5%;
-  width: 41%;
+  width: 74%;
 }
 
 .name {
@@ -68,11 +64,8 @@
   max-width: 440px;
 }
 
-.ticket > :first-child {
-  border-radius: 6px 6px 0 0;
-}
-
 .paper {
+  border-radius: 6px 6px 0 0;
   background: var(--white);
   padding: 28px 28px 24px;
 }
@@ -95,7 +88,7 @@
   }
 
   .medal {
-    width: 176px;
+    width: 112px;
   }
 
   .hero {

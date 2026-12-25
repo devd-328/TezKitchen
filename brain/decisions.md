@@ -4,6 +4,7 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 25, 2026 | Truck-art scallops and flower replaced by a thin line and a plain circle | Dev wants a more professional, minimal look | Some local character. The drawn food, paper ticket and Urdu name stay |
 | Dec 25, 2026 | An offline order marked Collected closes the server's copy even if the kitchen hasn't finished it | The customer already has the food, so cooking it again would be waste | The order skips the usual steps. Only an order that was already cancelled can't be closed this way |
 | Dec 25, 2026 | An order the server never saved can't be deleted from the counter screen | The PRD says an order leaves the browser only after the server confirms it, and a delete button could hide a sale | A rare refused order stays on screen (I-16) |
 | Dec 25, 2026 | An order without an answer becomes a waiting order, and the counter moves on | The next customer doesn't wait for the internet. The same ID makes resending safe | An order whose refusal got lost is accepted as an offline order, even if stock is short |

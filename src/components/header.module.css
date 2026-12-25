@@ -1,5 +1,6 @@
 .header {
   background: var(--green);
+  border-bottom: 4px solid var(--turmeric);
   color: var(--white);
   min-height: 72px;
   padding: 8px 20px;

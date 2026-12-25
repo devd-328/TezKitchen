@@ -14,7 +14,7 @@ First draft, Dec 23, 2026. The login, counter choice and menu are built and were
 ## Look
 
 - **An order is a paper ticket.** It is a receipt with a torn edge at the counter, a ticket in the kitchen, and a bag on the pickup shelf when it is ready. One idea ties the three screens together.
-- **Truck-art trim.** A thin band of scallops runs under every header, and the login page has a truck-art flower. It is decoration only and never carries meaning.
+- **Plain headers.** One thin turmeric line runs under every header, and the login page shows a burger on a plain circle. The first version had truck-art scallops and a flower. Dev replaced them on Dec 25 for a more professional, minimal look.
 - **Drawn food.** Each menu item has a simple drawing on a sunburst, so cashiers can find items by picture as well as name.
 
 ## Colours
@@ -36,7 +36,7 @@ All text and background pairs below meet the 4.5:1 contrast standard.
 
 The kitchen screen is dark because it stays on all night. The counter and manager screens are light.
 
-Decoration only: chilli `#C4511C` and dark green `#0A4331` in the trim, and pale yellow, peach and green sunbursts behind the food.
+Decoration only: pale yellow, peach and green sunbursts behind the food.
 
 ### Status colours
 
