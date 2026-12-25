@@ -30,6 +30,15 @@
   gap: 16px;
 }
 
+.old {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--turmeric);
+  border-radius: 8px;
+  background: #fcefc2;
+  font-weight: 600;
+}
+
 .finish {
   display: flex;
   flex-direction: column;
