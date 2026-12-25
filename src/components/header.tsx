@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { callApi } from '../lib/api.ts';
+import { forgetPage } from '../lib/offline-page.ts';
 import styles from './header.module.css';
 
 export function Header({ place, name, children }: { place: string; name: string; children?: ReactNode }) {
@@ -10,6 +11,7 @@ export function Header({ place, name, children }: { place: string; name: string;
   async function logOut() {
     try {
       await callApi('/auth/logout', { method: 'POST' });
+      await forgetPage();
       // A full page load, so nothing from this person stays in memory.
       window.location.assign('/login');
     } catch (failure) {

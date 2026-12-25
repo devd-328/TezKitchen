@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Header } from '../../components/header.tsx';
+import { savePage } from '../../lib/offline-page.ts';
 import { bannerText } from '../../lib/outbox.ts';
 import { useOutbox } from '../../lib/use-outbox.ts';
 import { CounterChoice, type Counter } from './counter-choice.tsx';
@@ -28,6 +29,12 @@ export function CounterScreen({ userId, name, branchId, branchName, isManager }:
       setCounter(null);
     }
   }, [storageKey]);
+
+  useEffect(() => {
+    // Only the finished build: while developing, files change without changing their names.
+    if (process.env.NODE_ENV !== 'production') return;
+    savePage().catch((error) => console.warn('This page could not be saved for offline use.', error));
+  }, []);
 
   function choose(chosen: Counter | null) {
     if (chosen) localStorage.setItem(storageKey, JSON.stringify(chosen));
