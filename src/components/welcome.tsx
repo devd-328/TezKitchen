@@ -1,15 +1,13 @@
 import type { ReactNode } from 'react';
-import { FoodArt } from './food-art.tsx';
+import { Burger } from './burger.tsx';
 import styles from './welcome.module.css';
 
-/** The page behind the login form and the counter choice: the name on one side, a paper ticket on the other. */
+/** The page behind the login form and the counter choice: a burger on one side, a paper ticket on the other. */
 export function Welcome({ children }: { children: ReactNode }) {
   return (
     <div className={styles.split}>
       <div className={styles.hero}>
-        <div className={styles.medal} aria-hidden="true">
-          <FoodArt id="crispy" className={styles.burger} />
-        </div>
+        <Burger />
         <div>
           <strong className={styles.name}>TezKitchen</strong>
           <span className={styles.urdu} lang="ur" dir="rtl">

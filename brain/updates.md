@@ -2,11 +2,16 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
-## Dec 25, 2026: plainer headers
+## Dec 25, 2026: plainer headers and the login page
 
 **Done**
+- Drew a burger for the login page that builds itself as the form is filled in. Checked in a browser at 1920, 1280, 1024 and 390 px wide. Saved logins filled in by the browser were not checked
 - Replaced the truck-art border under every header and the flower on the login page. The mockup still shows the old look
 - Checked the counter and the counter choice in a browser at 1280 and 390 px. The kitchen and manager pages use the same header and were not opened
+
+**Learned**
+- A "1 Issue" badge on the login page came from a browser extension that changes the email box, not from our code
+- The burger needs no JavaScript. The stylesheet asks whether the fields are valid (`:has(input:invalid)`)
 
 ## Dec 25, 2026: step 14
 

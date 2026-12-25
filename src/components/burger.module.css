@@ -1,0 +1,91 @@
+.burger {
+  --width: min(340px, 42vh);
+  display: block;
+  width: var(--width);
+  overflow: visible;
+}
+
+.burger g {
+  transition: transform 450ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  animation: drop 500ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+.burger .patty {
+  animation-delay: 70ms;
+}
+
+.burger .cheese {
+  animation-delay: 140ms;
+}
+
+.burger .tomato {
+  animation-delay: 210ms;
+}
+
+.burger .lettuce {
+  animation-delay: 280ms;
+}
+
+.burger .top {
+  animation-delay: 350ms;
+}
+
+/* `translate` is separate from `transform`, so falling in and floating apart don't fight each other. */
+@keyframes drop {
+  from {
+    translate: 0 -700px;
+  }
+}
+
+/* No password yet: the upper half waits. */
+body:has(input[name='password']:invalid:not(:autofill)) .tomato {
+  transform: translateY(-40px);
+}
+
+body:has(input[name='password']:invalid:not(:autofill)) .lettuce {
+  transform: translateY(-76px);
+}
+
+body:has(input[name='password']:invalid:not(:autofill)) .top {
+  transform: translateY(-122px);
+}
+
+/* No email yet: everything waits. These come last, so they win when both are empty. */
+body:has(input[name='email']:invalid:not(:autofill)) .patty {
+  transform: translateY(-30px);
+}
+
+body:has(input[name='email']:invalid:not(:autofill)) .cheese {
+  transform: translateY(-62px);
+}
+
+body:has(input[name='email']:invalid:not(:autofill)) .tomato {
+  transform: translateY(-104px);
+}
+
+body:has(input[name='email']:invalid:not(:autofill)) .lettuce {
+  transform: translateY(-142px);
+}
+
+body:has(input[name='email']:invalid:not(:autofill)) .top {
+  transform: translateY(-190px);
+}
+
+/* Without a form nothing floats, so the space above the burger isn't needed. */
+body:not(:has(form)) .burger {
+  margin-top: calc(var(--width) * -0.5);
+}
+
+@media (max-width: 759px) {
+  .burger {
+    --width: clamp(80px, 26vw, 120px);
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger g {
+    transition: none;
+    animation: none;
+  }
+}
