@@ -5,7 +5,8 @@ import { allow, currentUser } from './access.ts';
 import { db } from './db.ts';
 import { Refused } from './refused.ts';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
 
 /** The sales day that was asked for, or today's. */
 function readDay(date: unknown) {
@@ -25,8 +26,8 @@ reports.get('/daily', allow('MANAGER'), async (req, res) => {
   const within = { gte: day, lt: new Date(day.getTime() + DAY_MS) };
   const sold = { branchId, placedAt: within, status: { not: 'CANCELLED' as const } };
 
-  const [totals, best, flagged] = await Promise.all([
-    db.order.aggregate({ where: sold, _sum: { total: true }, _count: true }),
+  const [orders, best, flagged] = await Promise.all([
+    db.order.findMany({ where: sold, select: { placedAt: true, total: true } }),
     db.orderItem.groupBy({
       by: ['menuItemId'],
       where: { order: sold },
@@ -53,11 +54,19 @@ reports.get('/daily', allow('MANAGER'), async (req, res) => {
     select: { id: true, name: true },
   });
 
+  // The total and the hours come from the same orders, so the bars always add up to the total.
+  const hours = new Map<number, number>();
+  for (const { placedAt, total } of orders) {
+    const hour = Math.floor((placedAt.getTime() - day.getTime()) / HOUR_MS);
+    hours.set(hour, (hours.get(hour) ?? 0) + total);
+  }
+
   const answer: DailyReport = {
     date: salesDay(day),
     isToday: salesDay(day) === salesDay(new Date()),
-    sales: totals._sum.total ?? 0,
-    orderCount: totals._count,
+    sales: orders.reduce((sum, { total }) => sum + total, 0),
+    orderCount: orders.length,
+    hours: [...hours].map(([hour, sales]) => ({ hour, sales })),
     best: best.map(({ menuItemId, _sum }) => ({
       id: menuItemId,
       name: names.find(({ id }) => id === menuItemId)?.name ?? menuItemId,
