@@ -26,7 +26,8 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [x] Finish a waiting order as Collected or Cancelled (C7)
 - [x] Open the counter with no internet
 - [x] Low-stock alerts and stock updates (S2, S3)
-- [ ] Sales, best sellers, availability and flagged orders (M1, M2, M3, M5)
+- [x] Sales, best sellers and flagged orders (M1, M2, M5)
+- [ ] Menu availability (M3)
 - [ ] Sales by hour (M4). Drop this first if time is short
 
 ## Week 4: finish (Jan 13 to 20)

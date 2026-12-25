@@ -18,6 +18,7 @@ Group changes under Added, Changed, Fixed or Removed. Newest version first.
 - If there isn't enough stock, the order is refused and the cashier sees which ingredient is short.
 - If the internet drops, orders are saved on the device and sent by themselves later, never twice. A banner shows how many are waiting, and Open orders lists them.
 - The counter page opens and refreshes without internet, with the last saved menu.
+- Managers see the day's sales, order count, best sellers and offline orders with a wrong price, for today or any earlier day.
 - Managers have a stock page. They enter deliveries and waste, and see which ingredients are low.
 - An order that is still waiting can be marked collected or cancelled. The kitchen never gets it, and a cancelled one doesn't change stock.
 - The kitchen screen shows orders oldest first, with notes, waiting time and a Late warning. One tap starts an order, the next marks it ready.
