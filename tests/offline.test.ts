@@ -63,7 +63,11 @@ function outboxOf(...orders: WaitingOrder[]) {
   const outbox: Outbox = {
     all: async () => [...saved.values()],
     save: async (one) => saved.set(one.clientOrderId, one),
-    remove: async (id) => saved.delete(id),
+    settle: async (sent, next) => {
+      if (saved.get(sent.clientOrderId)?.status !== sent.status) return;
+      if (next) saved.set(next.clientOrderId, next);
+      else saved.delete(sent.clientOrderId);
+    },
   };
   return { outbox, left: () => [...saved.values()] };
 }
@@ -103,7 +107,7 @@ test('one bad order stays with its reason and does not block the others', async 
   const bad = order(1, { counterId: 'karachi-A' });
   const { outbox, left } = outboxOf(bad, order(2), order(3));
   expect(await syncOrders(outbox, 'lahore', send)).toBe('ok');
-  expect(left()).toEqual([{ ...bad, problem: 'This counter is not right. Choose the counter again.' }]);
+  expect(left()).toEqual([{ ...bad, problem: 'This counter is not right. Choose the counter again.', isSaved: false }]);
   expect(await db.order.count()).toBe(2);
 });
 
@@ -196,9 +200,80 @@ test.each([
   ['no time', { placedAt: undefined }],
   ['a time that is not a time', { placedAt: '2026-13-45T99:00:00.000Z' }],
   ['no cashier', { cashierId: undefined }],
+  ['a status that only the kitchen can set', { status: 'READY' }],
 ])('a bad offline order is refused: %s', async (_name, change) => {
   expect((await place({ ...order(1), ...change })).status).toBe(400);
   expect(await db.order.count()).toBe(0);
+});
+
+const kitchenList = async () => {
+  const res = await api('/api/orders', { headers: await loginAs(api, 'imran') });
+  return ((await res.json()) as { orders: { orderNumber: string }[] }).orders.map(({ orderNumber }) => orderNumber);
+};
+
+test('an order that syncs as Collected takes stock but never reaches the kitchen', async () => {
+  const { outbox, left } = outboxOf(order(1, { status: 'COLLECTED' }), order(2));
+  expect(await syncOrders(outbox, 'lahore', send)).toBe('ok');
+  expect(left()).toEqual([]);
+  expect(await kitchenList()).toEqual(['A-002']);
+  expect(await stockOf('bun')).toBe(38);
+});
+
+test('an order that syncs as Cancelled is saved but does not change stock', async () => {
+  const cancelled = order(1, { status: 'CANCELLED' });
+  expect([(await place(cancelled)).status, (await place(cancelled)).status]).toEqual([201, 200]);
+  expect((await db.order.findFirstOrThrow()).status).toBe('CANCELLED');
+  expect(await stockOf('bun')).toBe(40);
+  expect(await kitchenList()).toEqual([]);
+});
+
+test('cancelling an order the server already had puts its stock back once', async () => {
+  const taken = order(1);
+  await place(taken);
+  expect(await stockOf('bun')).toBe(39);
+  await Promise.all([1, 2, 3].map(() => place({ ...taken, status: 'CANCELLED' })));
+  expect((await db.order.findFirstOrThrow()).status).toBe('CANCELLED');
+  expect(await stockOf('bun')).toBe(40);
+});
+
+test('a cancel is refused once the kitchen has started, and the cashier is told', async () => {
+  const taken = order(1);
+  await place(taken);
+  await db.order.updateMany({ data: { status: 'PREPARING' } });
+  const { outbox, left } = outboxOf({ ...taken, status: 'CANCELLED' });
+  expect(await syncOrders(outbox, 'lahore', send)).toBe('ok');
+  expect(left()).toMatchObject([{ problem: 'A-001 is Preparing, so it can’t change to Cancelled.', isSaved: true }]);
+  expect((await db.order.findFirstOrThrow()).status).toBe('PREPARING');
+  expect(await stockOf('bun')).toBe(39);
+});
+
+test.each(['NEW', 'PREPARING', 'READY'] as const)('Collected closes an order the server has as %s', async (status) => {
+  const taken = order(1);
+  await place(taken);
+  await db.order.updateMany({ data: { status } });
+  expect((await place({ ...taken, status: 'COLLECTED' })).status).toBe(200);
+  expect((await db.order.findFirstOrThrow()).status).toBe('COLLECTED');
+  expect(await stockOf('bun')).toBe(39);
+});
+
+test('an order finished while it was being sent keeps that, and sends it next', async () => {
+  const taken = order(1);
+  const { outbox, left } = outboxOf(taken);
+  const finishedMeanwhile = async (one: WaitingOrder) => {
+    await send(one);
+    await outbox.save({ ...one, status: 'COLLECTED' });
+  };
+  await syncOrders(outbox, 'lahore', finishedMeanwhile);
+  expect(left()).toEqual([{ ...taken, status: 'COLLECTED' }]);
+  await syncOrders(outbox, 'lahore', send);
+  expect(left()).toEqual([]);
+  expect((await db.order.findFirstOrThrow()).status).toBe('COLLECTED');
+});
+
+test('an online order can’t choose its own status', async () => {
+  const body = { ...order(1), isOffline: false, status: 'COLLECTED' };
+  expect((await api('/api/orders', post(body, sana))).status).toBe(201);
+  expect((await db.order.findFirstOrThrow()).status).toBe('NEW');
 });
 
 test('the banner counts the waiting orders and says why they wait', () => {
@@ -207,5 +282,5 @@ test('the banner counts the waiting orders and says why they wait', () => {
   expect(bannerText([order(1)], 'offline')).toBe('Offline. 1 order waiting to sync.');
   expect(bannerText([order(1), order(2), order(3)], 'offline')).toBe('Offline. 3 orders waiting to sync.');
   expect(bannerText([order(1), order(2)], 'login')).toBe('Log in to send 2 orders.');
-  expect(bannerText([order(1), refused], 'ok')).toBe('Sending 1 order… 1 order could not be saved.');
+  expect(bannerText([order(1), refused], 'ok')).toBe('Sending 1 order… 1 order refused. See why in Open orders.');
 });

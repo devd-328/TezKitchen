@@ -75,12 +75,12 @@ export function useOutbox(branchId: string) {
         try {
           const saved = await sendOrder(order, false);
           // If this fails, the order is sent once more and the server answers with the same one.
-          await browserOutbox.remove(order.clientOrderId).catch(() => {});
+          await browserOutbox.settle(order).catch(() => {});
           return saved;
         } catch (error) {
           const failure = error as ApiError;
           if (isRefusal(failure)) {
-            await browserOutbox.remove(order.clientOrderId);
+            await browserOutbox.settle(order);
             throw failure;
           }
           setConnection(connectionAfter(failure));
@@ -92,13 +92,22 @@ export function useOutbox(branchId: string) {
     [waiting, sync, refresh],
   );
 
-  const retry = useCallback(
-    async ({ problem, ...order }: WaitingOrder) => {
+  /** Saves the order again, with a new status or without its old problem, and sends it. */
+  const resend = useCallback(
+    async ({ problem, isSaved, ...order }: WaitingOrder) => {
       await browserOutbox.save(order);
       sync();
     },
     [sync],
   );
 
-  return { waiting, connection, place, retry };
+  const dismiss = useCallback(
+    async (order: WaitingOrder) => {
+      await browserOutbox.settle(order);
+      sync();
+    },
+    [sync],
+  );
+
+  return { waiting, connection, place, resend, dismiss };
 }
