@@ -2,14 +2,10 @@
 // so running this twice changes nothing and never overwrites real orders or stock.
 import { hashPassword } from '../src/server/password.ts';
 import { db } from '../src/server/db.ts';
+import { branches, ingredients, menu, SAMPLE_EMAIL, startingMenu, startingStock } from '../src/server/sample-data.ts';
 
 const password = process.env.SEED_PASSWORD ?? '';
 if (password.length < 8) throw new Error('Set SEED_PASSWORD in .env to at least 8 characters.');
-
-const branches = [
-  { id: 'lahore', name: 'Lahore', city: 'Lahore' },
-  { id: 'karachi', name: 'Karachi', city: 'Karachi' },
-];
 
 const staff = [
   { name: 'Sana', role: 'CASHIER', branchId: 'lahore' },
@@ -18,34 +14,6 @@ const staff = [
   { name: 'Hira', role: 'CASHIER', branchId: 'karachi' },
   { name: 'Kamran', role: 'KITCHEN', branchId: 'karachi' },
   { name: 'Ayesha', role: 'MANAGER', branchId: 'karachi' },
-] as const;
-
-const ingredients = [
-  // id, name, unit, stock in each branch, low-stock level
-  ['bun', 'Burger buns', 'PIECE', 40, 15],
-  ['fillet', 'Chicken fillets', 'PIECE', 22, 20],
-  ['chicken-piece', 'Chicken pieces', 'PIECE', 164, 60],
-  ['wing', 'Wings', 'PIECE', 210, 90],
-  ['potato', 'Potatoes', 'GRAM', 5000, 1000],
-  ['lettuce', 'Lettuce', 'GRAM', 1000, 300],
-  ['cabbage', 'Cabbage', 'GRAM', 4000, 1000],
-  ['mayo', 'Mayo', 'GRAM', 2000, 500],
-  ['cola', 'Soft drink', 'MILLILITRE', 40000, 10000],
-  ['cup', 'Drink cups', 'PIECE', 132, 50],
-  ['water-bottle', 'Water bottles', 'PIECE', 48, 24],
-] as const;
-
-const menu = [
-  { id: 'crispy', name: 'Crispy Burger', category: 'BURGERS', price: 550 },
-  { id: 'double', name: 'Double Burger', category: 'BURGERS', price: 750 },
-  { id: 'chicken', name: 'Fried Chicken, 2 pc', category: 'CHICKEN', price: 480 },
-  { id: 'wings', name: 'Hot Wings, 6 pc', category: 'CHICKEN', price: 520 },
-  { id: 'fries', name: 'Fries', category: 'SIDES', price: 250 },
-  { id: 'slaw', name: 'Coleslaw', category: 'SIDES', price: 150 },
-  { id: 'soft', name: 'Soft Drink', category: 'SIDES', price: 120 },
-  { id: 'water', name: 'Water', category: 'SIDES', price: 80 },
-  { id: 'solo', name: 'Solo Deal', category: 'DEALS', price: 850, contents: 'Crispy Burger, Fries, Soft Drink' },
-  { id: 'family', name: 'Family Deal', category: 'DEALS', price: 2450, contents: '8 pc chicken, 2 Fries, 4 Soft Drinks' },
 ] as const;
 
 const recipes: Record<(typeof menu)[number]['id'], Record<string, number>> = {
@@ -64,7 +32,7 @@ const recipes: Record<(typeof menu)[number]['id'], Record<string, number>> = {
 const users = await Promise.all(
   staff.map(async (person) => ({
     ...person,
-    email: `${person.name.toLowerCase()}@tezkitchen.example`,
+    email: person.name.toLowerCase() + SAMPLE_EMAIL,
     passwordHash: await hashPassword(password),
   })),
 );
@@ -85,28 +53,8 @@ await db.$transaction([
       Object.entries(uses).map(([ingredientId, quantityNeeded]) => ({ menuItemId, ingredientId, quantityNeeded })),
     ),
   }),
-  db.branchMenuItem.createMany({
-    skipDuplicates,
-    // Coleslaw starts switched off in Lahore, so the "Unavailable" state is always there to see.
-    data: branches.flatMap((branch) =>
-      menu.map(({ id }) => ({
-        branchId: branch.id,
-        menuItemId: id,
-        isAvailable: !(branch.id === 'lahore' && id === 'slaw'),
-      })),
-    ),
-  }),
-  db.branchStock.createMany({
-    skipDuplicates,
-    data: branches.flatMap((branch) =>
-      ingredients.map(([ingredientId, , , quantity, lowStockLevel]) => ({
-        branchId: branch.id,
-        ingredientId,
-        quantity,
-        lowStockLevel,
-      })),
-    ),
-  }),
+  db.branchMenuItem.createMany({ skipDuplicates, data: startingMenu }),
+  db.branchStock.createMany({ skipDuplicates, data: startingStock }),
 ]);
 
 await db.$disconnect();
