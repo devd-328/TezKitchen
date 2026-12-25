@@ -49,7 +49,7 @@ sequenceDiagram
 | The cashier refreshes the page with no internet | A service worker opens the copy that the counter page saved of itself |
 | A delivery is entered while orders come in | The change is sent as +20, never as a new total |
 
-[How it works](brain/how-it-works.md) explains each of them step by step.
+[How it works](brain/how-it-works.md) explains the stock and offline parts step by step.
 
 ## Built with
 
