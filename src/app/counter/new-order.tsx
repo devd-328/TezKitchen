@@ -26,8 +26,14 @@ const readNumber = (counter: Counter) => JSON.parse(localStorage.getItem(numberK
 const saveNumber = (counter: Counter, last: number) =>
   localStorage.setItem(numberKey(counter), JSON.stringify({ day: salesDay(new Date()), last }));
 
+const RETRY_MS = 10_000;
+const menuKey = (branchId: string) => `menu:${branchId}`;
+const readMenu = (branchId: string): MenuEntry[] | null => JSON.parse(localStorage.getItem(menuKey(branchId)) ?? 'null');
+
 export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
   const [items, setItems] = useState<MenuEntry[]>();
+  /** True while the menu on screen is the copy saved on this device. */
+  const [isOldMenu, setIsOldMenu] = useState(false);
   const [error, setError] = useState('');
   const [lines, setLines] = useState<CartLine[]>([]);
   const [payment, setPayment] = useState<Payment>('CASH');
@@ -45,14 +51,28 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
       ]);
       const serverLast = counters.find(({ id }) => id === counter.id)?.lastCount ?? 0;
       saveNumber(counter, nextCount(readNumber(counter), serverLast, new Date()) - 1);
+      localStorage.setItem(menuKey(branchId), JSON.stringify(menu));
       setItems(menu);
+      setIsOldMenu(false);
     } catch (failure) {
-      setError((failure as Error).message);
+      const saved = readMenu(branchId);
+      if (saved) {
+        setItems((current) => current ?? saved);
+        setIsOldMenu(true);
+      } else {
+        setError((failure as Error).message);
+      }
     }
-  }, [counter]);
+  }, [counter, branchId]);
   useEffect(() => {
     load();
   }, [load]);
+  // Prices may have changed since the copy was saved, so keep asking for the real menu.
+  useEffect(() => {
+    if (!isOldMenu) return;
+    const timer = setInterval(load, RETRY_MS);
+    return () => clearInterval(timer);
+  }, [isOldMenu, load]);
 
   const byId = useMemo(() => new Map(items?.map((item) => [item.id, item])), [items]);
   const total = cartTotal(lines, new Map(items?.map((item) => [item.id, item.price])));
@@ -120,6 +140,11 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
   return (
     <div className={styles.columns}>
       <main className={styles.menu}>
+        {isOldMenu && (
+          <p role="status" className={styles.old}>
+            Can’t reach TezKitchen. This is the last menu saved on this device. You can still take orders.
+          </p>
+        )}
         <Menu
           items={items}
           lines={lines}
