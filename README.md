@@ -1,24 +1,99 @@
 # TezKitchen
-TezKitchen is a web app for fast food restaurants with more than one branch. The cashier enters an order, the kitchen sees it straight away, and the stock goes down on its own.
 
-**Status:** in progress. The counter, the kitchen screen and the manager pages work, also when the internet drops at the counter. It is not online yet. See the [build plan](brain/plan.md).
+TezKitchen is a web app for fast food restaurants with more than one branch. The cashier enters an order, the kitchen sees it, and the stock goes down on its own. If the internet drops, the counter keeps taking orders and sends them later.
+
+It is a portfolio project with an invented restaurant and made-up data.
+
+![The counter screen with a burger order and a note that says "No onions"](docs/counter.png)
+
+| Kitchen | Manager |
+|---|---|
+| ![Kitchen tickets, oldest first, with waiting times and notes in English and Urdu](docs/kitchen.png) | ![Sales today, a chart of sales by hour, low stock, best sellers and flagged orders](docs/manager.png) |
+
+**Status:** every main feature works on a local machine. It is not online yet, so orders reach the kitchen by checking every 5 seconds. Instant messages come with the deployment. See the [build plan](brain/plan.md).
+
+## What it does
+
+- **Counter:** build an order with notes in English or Urdu, take cash or card, cancel an order, and work without internet.
+- **Kitchen:** see orders oldest first with their waiting time, and move them to Preparing and Ready with one tap.
+- **Manager:** see sales by day and hour, best sellers and low stock, enter deliveries, and take an item off the menu.
+- Each person sees only their own branch and the screens for their role.
+
+## How an order travels
+
+```mermaid
+sequenceDiagram
+    participant C as Counter
+    participant S as Storage in the browser
+    participant A as API
+    participant D as PostgreSQL
+    participant K as Kitchen
+    C->>S: Save the order with its own ID
+    C->>A: Send the order
+    A->>D: In one transaction, save the order and reduce the stock
+    A-->>C: Saved, with the same ID
+    C->>S: Remove the copy
+    K->>A: Ask for open orders every 5 seconds
+    A-->>K: The new order
+    Note over C,A: No answer? The copy stays, and is sent again with the same ID.
+    Note over A,D: The database allows each ID once, so nothing is saved twice.
+```
+
+## The hard parts
+
+| Problem | Answer |
+|---|---|
+| Two cashiers sell the last bun at the same moment | The stock check and the change are one database statement, so only one order gets it |
+| The internet drops after an order is sent, before the answer arrives | The order is sent again with the same ID, and the server returns the first one |
+| The cashier cancels while the kitchen taps Start | The update works only if the order is still New, so the first one wins and the other person is told |
+| The cashier refreshes the page with no internet | A service worker opens the copy that the counter page saved of itself |
+| A delivery is entered while orders come in | The change is sent as +20, never as a new total |
+
+[How it works](brain/how-it-works.md) explains each of them step by step.
+
+## Built with
+
+TypeScript, Next.js and React for the screens, Express for the API, PostgreSQL with Prisma, IndexedDB and a service worker for offline orders. Tests use Vitest and Playwright.
 
 ## Run it
 
-You need Node.js 24 and PostgreSQL 17 with two empty databases, `tezkitchen` and `tezkitchen_test`.
+You need [Node.js 24](https://nodejs.org) and [PostgreSQL 17](https://www.postgresql.org/download/).
 
-1. Install the packages: `npm install`
-2. Copy `.env.example` to `.env` and fill it in
-3. Create the tables: `npm run db:deploy`
-4. Add the sample data: `npm run db:seed`
-5. Start the app: `npm run dev`, then open http://localhost:3000
+1. Create two empty databases. The app saves times in UTC, so set that as well:
 
-Log in as `sana@tezkitchen.example` (cashier), `imran@tezkitchen.example` (kitchen) or `bilal@tezkitchen.example` (manager), with the password you put in `SEED_PASSWORD`.
+   ```sql
+   CREATE DATABASE tezkitchen;
+   ALTER DATABASE tezkitchen SET timezone TO 'UTC';
+   CREATE DATABASE tezkitchen_test;
+   ```
 
-Run the tests with `npm test`. The browser tests need Google Chrome and a finished build: `npm run build`, then `npm run test:browser`. Both wipe and rebuild `tezkitchen_test` only.
+2. Install the packages with `npm install`.
+3. Copy `.env.example` to `.env`. Check the user and password in both database links, choose a `SEED_PASSWORD`, and make a `SESSION_SECRET` with the command written above it. The Supabase values can stay empty.
+4. Create the tables with `npm run db:deploy`.
+5. Add the sample data with `npm run db:seed`.
+6. Start the app with `npm run dev` and open http://localhost:3000.
+
+Log in with the password you chose:
+
+| Email | Opens |
+|---|---|
+| `sana@tezkitchen.example` | The counter |
+| `imran@tezkitchen.example` | The kitchen |
+| `bilal@tezkitchen.example` | The manager pages |
+
+Use a separate browser window in private mode for each person, because one browser holds one login. To open the counter without internet, run the finished version: `npm run build`, then `npm start`.
+
+## Run the tests
+
+| Command | What it checks |
+|---|---|
+| `npm test` | Rules and the API, against a real PostgreSQL |
+| `npm run build`, then `npm run test:browser` | The full flows in Google Chrome, including the network going off |
+
+Both wipe and rebuild `tezkitchen_test`, and never touch `tezkitchen`. GitHub runs them on every pull request.
 
 ## More
 
 - [Product requirements](PRD.md)
-- [How the hard parts work](brain/how-it-works.md)
 - [Decisions and why](brain/decisions.md)
+- [Security](brain/security.md)
