@@ -44,11 +44,76 @@ function Card({ orderNumber, minutes, items, total, children }: CardProps) {
   );
 }
 
-type Props = { waiting: WaitingOrder[]; onRetry: (order: WaitingOrder) => void };
+type CancelProps = { orderNumber: string; disabled?: boolean; onCancel: () => void };
 
-export function OpenOrders({ waiting, onRetry }: Props) {
+/** Asks for a second tap, because a cancelled order can't be brought back. */
+function CancelButton({ orderNumber, disabled, onCancel }: CancelProps) {
+  const [asking, setAsking] = useState(false);
+  if (!asking) {
+    return (
+      <button type="button" disabled={disabled} onClick={() => setAsking(true)}>
+        Cancel order
+      </button>
+    );
+  }
+  return (
+    <div className={styles.confirm} role="group" aria-label={`Cancel ${orderNumber}?`}>
+      <button type="button" autoFocus onClick={() => setAsking(false)}>
+        Keep it
+      </button>
+      <button
+        type="button"
+        className={styles.danger}
+        onClick={() => {
+          setAsking(false);
+          onCancel();
+        }}
+      >
+        Yes, cancel
+      </button>
+    </div>
+  );
+}
+
+type Props = {
+  waiting: WaitingOrder[];
+  onResend: (order: WaitingOrder) => void;
+  onDismiss: (order: WaitingOrder) => void;
+};
+
+export function OpenOrders({ waiting, onResend, onDismiss }: Props) {
   const { orders, now, lost, problem, busy, move, reload } = useOpenOrders();
-  const [cancelling, setCancelling] = useState('');
+
+  function waitingActions(order: WaitingOrder) {
+    if (order.problem) {
+      return (
+        <>
+          <p className={styles.problem}>{order.problem}</p>
+          {order.isSaved ? (
+            <button type="button" onClick={() => onDismiss(order)}>
+              Remove from this list
+            </button>
+          ) : (
+            <button type="button" onClick={() => onResend(order)}>
+              Send again
+            </button>
+          )}
+        </>
+      );
+    }
+    if (order.status) return <p className={styles.finished}>{STATUS_NAME[order.status]}. Not sent yet.</p>;
+    return (
+      <>
+        <button type="button" className={styles.main} onClick={() => onResend({ ...order, status: 'COLLECTED' })}>
+          Mark collected
+        </button>
+        <CancelButton
+          orderNumber={order.orderNumber}
+          onCancel={() => onResend({ ...order, status: 'CANCELLED' })}
+        />
+      </>
+    );
+  }
 
   function actions(order: OpenOrder) {
     const waiting = busy.includes(order.id);
@@ -60,30 +125,8 @@ export function OpenOrders({ waiting, onRetry }: Props) {
       );
     }
     if (order.status !== 'NEW') return null;
-    if (cancelling !== order.id) {
-      return (
-        <button type="button" disabled={waiting} onClick={() => setCancelling(order.id)}>
-          Cancel order
-        </button>
-      );
-    }
-    // A second tap, because a cancelled order can't be brought back.
     return (
-      <div className={styles.confirm} role="group" aria-label={`Cancel ${order.orderNumber}?`}>
-        <button type="button" autoFocus onClick={() => setCancelling('')}>
-          Keep it
-        </button>
-        <button
-          type="button"
-          className={styles.danger}
-          onClick={() => {
-            setCancelling('');
-            move(order, 'CANCELLED');
-          }}
-        >
-          Yes, cancel
-        </button>
-      </div>
+      <CancelButton orderNumber={order.orderNumber} disabled={waiting} onCancel={() => move(order, 'CANCELLED')} />
     );
   }
 
@@ -108,19 +151,14 @@ export function OpenOrders({ waiting, onRetry }: Props) {
           <h2>
             Waiting to sync <span>{waiting.length}</span>
           </h2>
-          <p>The kitchen can’t see these yet. Tell them, and don’t type the orders again.</p>
+          {waiting.some((order) => !order.isSaved) && (
+            <p>The kitchen can’t see these yet. Tell them, and don’t type the orders again.</p>
+          )}
           <div className={styles.columns}>
             {waiting.map((order) => (
               // This device set the time, so its own clock measures the wait.
               <Card key={order.clientOrderId} {...order} minutes={minutesWaited(order.placedAt, Date.now())}>
-                {order.problem && (
-                  <>
-                    <p className={styles.problem}>{order.problem}</p>
-                    <button type="button" onClick={() => onRetry(order)}>
-                      Send again
-                    </button>
-                  </>
-                )}
+                {waitingActions(order)}
               </Card>
             ))}
           </div>

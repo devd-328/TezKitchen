@@ -18,7 +18,7 @@ export function CounterScreen({ userId, name, branchId, branchName, isManager }:
   // undefined: not looked up yet. null: this device has no counter.
   const [counter, setCounter] = useState<Counter | null>();
   const [showOpen, setShowOpen] = useState(false);
-  const { waiting, connection, place, retry } = useOutbox(branchId);
+  const { waiting, connection, place, resend, dismiss } = useOutbox(branchId);
   const banner = bannerText(waiting, connection);
 
   useEffect(() => {
@@ -70,7 +70,7 @@ export function CounterScreen({ userId, name, branchId, branchName, isManager }:
       <div className={styles.view} hidden={showOpen}>
         <NewOrder counter={counter} branchId={branchId} userId={userId} onPlace={place} />
       </div>
-      {showOpen && <OpenOrders waiting={waiting} onRetry={retry} />}
+      {showOpen && <OpenOrders waiting={waiting} onResend={resend} onDismiss={dismiss} />}
     </div>
   );
 }

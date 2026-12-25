@@ -11,9 +11,13 @@ export type WaitingOrder = {
   paymentType: PaymentType;
   placedAt: string;
   total: number;
+  /** Set when the cashier finished the order before it was sent. */
+  status?: 'COLLECTED' | 'CANCELLED';
   items: { menuItemId: string; name: string; quantity: number; note: string; unitPrice: number }[];
   /** Why the server refused it. It is kept, but not sent again until someone asks. */
   problem?: string;
+  /** The server has this order but refused the change to it, so this copy is no longer needed. */
+  isSaved?: boolean;
 };
 
 export type Placed = { clientOrderId: string; orderNumber: string; total: number };
@@ -22,7 +26,11 @@ export type Connection = 'ok' | 'offline' | 'login';
 export type Outbox = {
   all(): Promise<WaitingOrder[]>;
   save(order: WaitingOrder): Promise<unknown>;
-  remove(clientOrderId: string): Promise<unknown>;
+  /**
+   * Removes an order that was sent, or replaces it with `next`. Does nothing if the cashier finished the
+   * order while it was being sent, because that still has to reach the server.
+   */
+  settle(sent: WaitingOrder, next?: WaitingOrder): Promise<unknown>;
 };
 
 function openDatabase() {
@@ -52,7 +60,17 @@ async function run<T>(mode: IDBTransactionMode, work: (orders: IDBObjectStore) =
 export const browserOutbox: Outbox = {
   all: () => run('readonly', (orders) => orders.getAll()),
   save: (order) => run('readwrite', (orders) => orders.put(order)),
-  remove: (clientOrderId) => run('readwrite', (orders) => orders.delete(clientOrderId)),
+  // The check and the change are one transaction, so a tap can't slip in between them.
+  settle: (sent, next) =>
+    run('readwrite', (orders) => {
+      const request = orders.get(sent.clientOrderId);
+      request.onsuccess = () => {
+        if (request.result?.status !== sent.status) return;
+        if (next) orders.put(next);
+        else orders.delete(sent.clientOrderId);
+      };
+      return request;
+    }),
 };
 
 export async function sendOrder(order: WaitingOrder, isOffline: boolean) {
@@ -81,14 +99,16 @@ export async function syncOrders(
   send: (order: WaitingOrder) => Promise<unknown>,
 ): Promise<Connection> {
   let connection: Connection = 'ok';
-  for (const order of await waitingFor(outbox, branchId)) {
-    if (order.problem) continue;
+  for (const { clientOrderId } of await waitingFor(outbox, branchId)) {
+    // Read again, because the cashier may have finished it while the ones before it were sent.
+    const order = (await outbox.all()).find((one) => one.clientOrderId === clientOrderId);
+    if (!order || order.problem) continue;
     try {
       await send(order);
     } catch (error) {
       const failure = error as ApiError;
       if (isRefusal(failure)) {
-        await outbox.save({ ...order, problem: failure.message });
+        await outbox.settle(order, { ...order, problem: failure.message, isSaved: failure.status === 409 });
         continue;
       }
       connection = connectionAfter(failure);
@@ -96,7 +116,7 @@ export async function syncOrders(
       if (failure.status === 0 || connection === 'login') return connection;
       continue;
     }
-    await outbox.remove(order.clientOrderId);
+    await outbox.settle(order);
   }
   return connection;
 }
@@ -113,6 +133,6 @@ export function bannerText(waiting: WaitingOrder[], connection: Connection) {
     else if (connection === 'login') parts.push(`Log in to send ${orders(unsent)}.`);
     else parts.push(`Sending ${orders(unsent)}…`);
   }
-  if (refused > 0) parts.push(`${orders(refused)} could not be saved.`);
+  if (refused > 0) parts.push(`${orders(refused)} refused. See why in Open orders.`);
   return parts.join(' ');
 }
