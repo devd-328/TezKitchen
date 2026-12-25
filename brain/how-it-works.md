@@ -6,17 +6,20 @@ The exact rules are in the [PRD](../PRD.md). This file explains the hard parts.
 
 1. The cashier taps Place. The browser creates a unique ID and an order number such as A-087.
 2. The browser saves the order in IndexedDB **before** sending it, so a refresh or crash can't lose it.
-3. The API checks login, role, branch, item availability and price.
+3. The API checks login, role, branch and item availability, and works out the price.
 4. In one transaction, the database saves the order and reduces the stock.
 5. The kitchen screen gets a live message.
-6. The API replies, and the browser removes its waiting copy.
+6. The API replies with the order's ID, and the browser removes its own copy. If the order is refused, nothing was saved, so the copy goes too and the cashier can change the order.
 
 ## Offline sync
 
-1. If a request fails, the order stays in the browser and the banner shows how many are waiting.
-2. When the API responds again, waiting orders are sent one at a time, oldest first.
+1. If no clear answer comes, the order stays in the browser, the banner shows how many are waiting, and the cashier starts the next order.
+2. Every 10 seconds the browser tries again. Waiting orders are sent one at a time, oldest first, marked as offline.
 3. The database allows each unique ID only once. A repeat returns the original order and changes nothing.
 4. One bad order doesn't block the rest. It stays visible with its error.
+5. The server saves the price the customer saw, the time the order was taken and the cashier who took it. It only checks that the cashier belongs to the branch.
+
+The code is `syncOrders` in `src/lib/outbox.ts`. The storage and the request are passed in, so the tests run it against the real API without a browser.
 
 **Never retype a waiting order.** A retyped order gets a new ID, so it is saved twice and stock drops twice.
 
@@ -38,8 +41,8 @@ An order uses several ingredients, so the real code first locks all their rows, 
 
 The counter sends an order, the server saves it, and the internet drops before the reply arrives. The counter can't know whether it worked.
 
-1. It locks the order, so nobody can change it.
-2. "Try again" sends exactly the same order with the same ID.
+1. The order becomes a waiting order. Nobody can change it.
+2. The browser sends exactly the same order again, with the same ID.
 3. If the first one was saved, the server returns it and changes nothing. If not, it saves it now.
 
 Either way there is one order, and stock drops once.

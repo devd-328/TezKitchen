@@ -16,6 +16,7 @@ We don't store customer names, phone numbers or card details, so they can't leak
 |---|---|
 | Change a price in the browser | The server works out online prices. Offline prices are checked and flagged |
 | Pretend to be offline to skip the stock and price checks | We can't fully stop this. The order is marked offline and linked to the cashier, and price differences are flagged |
+| Send an offline order under a colleague's name | We can't fully stop this either. Whoever is logged in sends the waiting orders of everyone, so the server only checks that the named cashier belongs to the branch |
 | Ask for another branch's data | The branch comes from the login, never from the request |
 | Open the manager page as a cashier | The API checks the role on every route |
 | Read tables through Supabase directly | Every table has row level security with no policies, so the public key reads nothing. The Data API should be turned off as well |

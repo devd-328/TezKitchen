@@ -2,6 +2,25 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 25, 2026: step 13
+
+**Done**
+- Orders are saved in the browser before they are sent, and sync by themselves
+- 90 automated tests pass. Breaking the sync and the price flag on purpose made 5 of them fail
+- Checked in a browser on the Supabase database: 10 orders with the connection cut, a lost reply and then a refresh, a Wi-Fi login page answering for the server, an expired login, and two tabs. Each order was saved once. The samples were removed and stock was the same as before
+
+**Learned**
+- A successful answer is not proof on its own. The browser checks that it contains the order's own ID
+- Two tabs share the same waiting orders, so only one may send at a time
+- 10 waiting orders took about 22 seconds to send, because each needs about 2 seconds to reach Ireland
+
+**Not done**
+- Real Wi-Fi was not turned off. The connection was cut inside the page
+- The page itself can't be opened without internet yet. That is step 15
+
+**Next**
+- Step 14: mark a waiting order Collected or Cancelled
+
 ## Dec 25, 2026: steps 10, 11 and 12
 
 **Done**
