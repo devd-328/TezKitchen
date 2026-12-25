@@ -51,7 +51,7 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 | Step | What | Needs | Status | Pull request | Proof |
 |---|---|---|---|---|---|
 | 13 | Save and sync offline orders (C5) | 9 | Done | [41](https://github.com/devd-328/TezKitchen/pull/41) | `tests/offline.test.ts`, which failed as it should when orders were removed before the server confirmed them. Browser storage was checked by hand: 10 orders with the connection cut inside the page, a refresh in the middle, and two tabs. Not checked with real Wi-Fi turned off |
-| 14 | Finish a waiting order (C7) | 13 | To do | | |
+| 14 | Finish a waiting order (C7) | 13 | Done | [43](https://github.com/devd-328/TezKitchen/pull/43) | `tests/offline.test.ts`, which failed as it should when a cancelled order took stock and when a started order could be cancelled. Checked by hand with the connection cut inside the page |
 | 15 | Open the counter with no internet | 13 | To do | | |
 | 16 | Stock page and alerts (S2, S3) | 9 | To do | | |
 | 17 | Sales, best sellers, flagged orders (M1, M2, M5) | 9, 13 | To do | | |
