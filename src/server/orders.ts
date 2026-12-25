@@ -1,6 +1,8 @@
-import { Router } from 'express';
+import { Router, type ErrorRequestHandler } from 'express';
 import { Prisma } from '../generated/prisma/client.ts';
+import type { OrderStatus } from '../generated/prisma/enums.ts';
 import { MAX_NOTE, MAX_QUANTITY } from '../lib/cart.ts';
+import { STATUS_NAME, STEPS } from '../lib/order-status.ts';
 import { allow, currentUser } from './access.ts';
 import { db } from './db.ts';
 import type { SessionUser } from './session.ts';
@@ -8,7 +10,7 @@ import type { SessionUser } from './session.ts';
 const MAX_LINES = 50;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** A reason the cashier can read. The order was not saved. */
+/** A reason the person can read. Nothing was saved. */
 class Refused extends Error {
   status: number;
   constructor(status: number, message: string) {
@@ -91,18 +93,15 @@ export async function placeOrder(user: SessionUser, body: unknown) {
   }
 
   const byId = new Map(menu.map((entry) => [entry.menuItem.id, entry]));
-  const needs = new Map<string, number>();
   let total = 0;
   const items = order.items.map((line) => {
     const entry = byId.get(line.menuItemId);
     if (!entry) throw new Refused(400, 'One of the items is not on the menu.');
     if (!entry.isAvailable) throw new Refused(409, `${entry.menuItem.name} is unavailable. Remove it and try again.`);
-    for (const { ingredientId, quantityNeeded } of entry.menuItem.recipe) {
-      needs.set(ingredientId, (needs.get(ingredientId) ?? 0) + quantityNeeded * line.quantity);
-    }
     total += entry.menuItem.price * line.quantity;
     return { ...line, unitPrice: entry.menuItem.price };
   });
+  const needs = ingredientsOf(order.items.map((line) => ({ ...line, recipe: byId.get(line.menuItemId)?.menuItem.recipe ?? [] })));
 
   try {
     const placed = await db.$transaction(async (tx) => {
@@ -135,19 +134,34 @@ export async function placeOrder(user: SessionUser, body: unknown) {
   }
 }
 
-/** Reduces every ingredient, or refuses the order and names what is short. */
-async function takeStock(tx: Prisma.TransactionClient, branchId: string, needs: Map<string, number>) {
-  const ids = [...needs.keys()];
-  const amounts = [...needs.values()];
+/** Adds up what a list of items uses, by ingredient. */
+function ingredientsOf(lines: { quantity: number; recipe: { ingredientId: string; quantityNeeded: number }[] }[]) {
+  const amounts = new Map<string, number>();
+  for (const { quantity, recipe } of lines) {
+    for (const { ingredientId, quantityNeeded } of recipe) {
+      amounts.set(ingredientId, (amounts.get(ingredientId) ?? 0) + quantityNeeded * quantity);
+    }
+  }
+  return amounts;
+}
 
-  // Locks the rows in the same order every time. Without this, one order could hold the buns and wait
-  // for the fillets while another holds the fillets and waits for the buns.
-  const stock = await tx.$queryRaw<{ ingredientId: string; name: string; quantity: number }[]>`
+/**
+ * Locks the rows in the same order every time. Without this, one order could hold the buns and wait
+ * for the fillets while another holds the fillets and waits for the buns.
+ */
+const lockStock = (tx: Prisma.TransactionClient, branchId: string, ids: string[]) =>
+  tx.$queryRaw<{ ingredientId: string; name: string; quantity: number }[]>`
     SELECT s."ingredientId", i."name", s."quantity"
     FROM "BranchStock" s JOIN "Ingredient" i ON i."id" = s."ingredientId"
     WHERE s."branchId" = ${branchId} AND s."ingredientId" = ANY(${ids})
     ORDER BY s."ingredientId"
     FOR UPDATE OF s`;
+
+/** Reduces every ingredient, or refuses the order and names what is short. */
+async function takeStock(tx: Prisma.TransactionClient, branchId: string, needs: Map<string, number>) {
+  const ids = [...needs.keys()];
+  const amounts = [...needs.values()];
+  const stock = await lockStock(tx, branchId, ids);
 
   // The check and the change are one statement, so two cashiers can't both sell the last bun.
   const changed = await tx.$executeRaw`
@@ -162,14 +176,58 @@ async function takeStock(tx: Prisma.TransactionClient, branchId: string, needs: 
   throw new Refused(409, `Not enough stock: ${details.join(', ') || 'an ingredient'}. Remove something and try again.`);
 }
 
+/** Puts back what a cancelled order took. */
+async function returnStock(tx: Prisma.TransactionClient, branchId: string, orderId: string) {
+  // shortcut: uses today's recipe, so save the amounts with each order if recipes become editable
+  const lines = await tx.orderItem.findMany({
+    where: { orderId },
+    select: { quantity: true, menuItem: { select: { recipe: true } } },
+  });
+  const used = ingredientsOf(lines.map(({ quantity, menuItem }) => ({ quantity, recipe: menuItem.recipe })));
+  const ids = [...used.keys()];
+  await lockStock(tx, branchId, ids);
+  await tx.$executeRaw`
+    UPDATE "BranchStock" s SET "quantity" = s."quantity" + n."amount"
+    FROM unnest(${ids}::text[], ${[...used.values()]}::int[]) AS n("ingredientId", "amount")
+    WHERE s."branchId" = ${branchId} AND s."ingredientId" = n."ingredientId"`;
+}
+
+export async function moveOrder(user: SessionUser, id: string, status: unknown) {
+  const step = typeof status === 'string' && Object.hasOwn(STEPS, status) ? STEPS[status as OrderStatus] : undefined;
+  if (!step) throw new Refused(400, 'An order can’t be moved to that status.');
+  if (!step.roles.includes(user.role)) throw new Refused(403, 'Your role can’t do this.');
+  const to = status as OrderStatus;
+  const { branchId } = user;
+
+  await db.$transaction(async (tx) => {
+    // The old status is part of the update itself. If Cancel and Start preparing arrive together, the
+    // second one waits for the first, then finds the status has changed and updates nothing.
+    const { count } = await tx.order.updateMany({ where: { id, branchId, status: step.from }, data: { status: to } });
+    if (count === 1 && to === 'CANCELLED') await returnStock(tx, branchId, id);
+  });
+
+  const order = await db.order.findFirst({ where: { id, branchId }, select: receipt });
+  if (!order) throw new Refused(404, 'This order was not found.');
+  // Already there, because of a double tap or a lost reply, counts as done.
+  if (order.status !== to) {
+    throw new Refused(409, `${order.orderNumber} is ${STATUS_NAME[order.status]}, so it can’t change to ${STATUS_NAME[to]}.`);
+  }
+  return order;
+}
+
 export const orders = Router();
 
 orders.post('/', allow('CASHIER', 'MANAGER'), async (req, res) => {
-  try {
-    const { order, isNew } = await placeOrder(currentUser(res), req.body);
-    res.status(isNew ? 201 : 200).json(order);
-  } catch (error) {
-    if (!(error instanceof Refused)) throw error;
-    res.status(error.status).json({ error: error.message });
-  }
+  const { order, isNew } = await placeOrder(currentUser(res), req.body);
+  res.status(isNew ? 201 : 200).json(order);
 });
+
+orders.patch('/:id/status', allow('CASHIER', 'KITCHEN', 'MANAGER'), async (req, res) => {
+  res.json(await moveOrder(currentUser(res), String(req.params.id), req.body?.status));
+});
+
+const onRefused: ErrorRequestHandler = (error, _req, res, next) => {
+  if (error instanceof Refused) res.status(error.status).json({ error: error.message });
+  else next(error);
+};
+orders.use(onRefused);
