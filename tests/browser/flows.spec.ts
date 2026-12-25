@@ -1,26 +1,5 @@
-import { expect, test, type Browser, type Page } from '@playwright/test';
-
-/** Opens the app as one person, in a browser of their own. */
-async function logIn(browser: Browser, name: string) {
-  const page = await (await browser.newContext()).newPage();
-  await page.goto('/login');
-  await page.getByLabel('Email').fill(`${name}@tezkitchen.example`);
-  await page.getByLabel('Password').fill('only-for-tests');
-  await page.getByRole('button', { name: 'Log in' }).click();
-  await page.waitForURL((url) => url.pathname !== '/login');
-  return page;
-}
-
-async function openCounter(browser: Browser, counter: 'A' | 'B') {
-  const page = await logIn(browser, 'sana');
-  await page.getByRole('button', { name: `${counter} Orders like` }).click();
-  await expect(tile(page, 'Crispy Burger')).toBeVisible();
-  return page;
-}
-
-const tile = (page: Page, name: string) => page.getByRole('main').getByRole('button', { name: new RegExp(`^${name}`) });
-const ticket = (page: Page, number: string) => page.getByRole('article').filter({ hasText: number });
-const place = (page: Page) => page.getByRole('button', { name: 'Place order' }).click();
+import { expect, test } from '@playwright/test';
+import { logIn, openCounter, place, ticket, tile } from './people.ts';
 
 test('an order goes from the counter to the kitchen and back, until it is collected', async ({ browser }) => {
   const kitchen = await logIn(browser, 'imran');
