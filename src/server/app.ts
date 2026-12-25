@@ -2,6 +2,7 @@ import express, { type ErrorRequestHandler } from 'express';
 import { salesDayStart } from '../lib/sales-day.ts';
 import { allow, currentUser, sameSiteOnly } from './access.ts';
 import { auth } from './auth.ts';
+import { daily } from './daily.ts';
 import { db } from './db.ts';
 import { liveAccess } from './live.ts';
 import { menu } from './menu.ts';
@@ -49,6 +50,7 @@ app.use('/api/menu', menu);
 app.use('/api/orders', orders);
 app.use('/api/stock', stock);
 app.use('/api/reports', reports);
+app.use('/api/daily', daily);
 
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'There is nothing at this address.' });
