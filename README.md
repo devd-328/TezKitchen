@@ -1,7 +1,7 @@
 # TezKitchen
 TezKitchen is a web app for fast food restaurants with more than one branch. The cashier enters an order, the kitchen sees it straight away, and the stock goes down on its own.
 
-**Status:** in progress. An order goes from the counter to the kitchen and back to Collected, and stock follows it. Offline orders are next. See the [build plan](brain/plan.md).
+**Status:** in progress. The counter, the kitchen screen and the manager pages work, also when the internet drops at the counter. It is not online yet. See the [build plan](brain/plan.md).
 
 ## Run it
 
@@ -15,7 +15,7 @@ You need Node.js 24 and PostgreSQL 17 with two empty databases, `tezkitchen` and
 
 Log in as `sana@tezkitchen.example` (cashier), `imran@tezkitchen.example` (kitchen) or `bilal@tezkitchen.example` (manager), with the password you put in `SEED_PASSWORD`.
 
-Run the tests with `npm test`. They wipe and rebuild `tezkitchen_test` only.
+Run the tests with `npm test`. The browser tests need Google Chrome and a finished build: `npm run build`, then `npm run test:browser`. Both wipe and rebuild `tezkitchen_test` only.
 
 ## More
 

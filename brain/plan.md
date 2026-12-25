@@ -62,7 +62,7 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 
 | Step | What | Needs | Status | Pull request | Proof |
 |---|---|---|---|---|---|
-| 20 | Browser tests for the full flows | 12, 13 | To do | | |
+| 20 | Browser tests for the full flows | 12, 13 | Done | [53](https://github.com/devd-328/TezKitchen/pull/53) | `tests/browser/flows.spec.ts` passes here and on GitHub. Both tests failed as they should when the kitchen refresh and the saved page were switched off |
 | 21 | Daily job | 7 | To do | | |
 | 22 | Final deployment and security checklist | all above | To do | | |
 | 23 | README, diagram and demo video | 22 | To do | | |

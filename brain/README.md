@@ -4,9 +4,9 @@ Start here. This folder keeps what you need to remember between work sessions.
 
 ## Status
 
-**Updated:** Dec 25, 2026
+**Updated:** Dec 26, 2026
 **Stage:** weeks 1 to 3 are built, ahead of the dates, except the live-update test. An order goes from the counter to the kitchen and back to Collected, and stock follows it. Managers see sales, stock and the menu. Without internet the counter still opens, takes orders and syncs them later. The app runs on a local machine with the database on Supabase. Nothing is deployed.
-**Next:** step 20 in [plan.md](plan.md). Step 7 waits for the Vercel account.
+**Next:** the README and diagram of step 23 in [plan.md](plan.md). Steps 7, 21 and 22 wait for the Vercel account.
 
 ## Files
 

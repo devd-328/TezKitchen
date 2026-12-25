@@ -4,7 +4,7 @@ What we test and why. Tick each one when it exists and passes.
 
 ## Kinds of test
 
-| Kind | Checks | Tool (planned) |
+| Kind | Checks | Tool |
 |---|---|---|
 | Rule tests | Small calculations, such as totals and the sales day | Vitest |
 | API tests | Real requests against a real test database | Vitest |
@@ -38,7 +38,7 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] **The same order sent twice is saved once, and stock drops once**
 - [x] The same order sent twice at the same moment is still saved once
 - [x] 10 offline orders all sync, with none lost and none repeated
-- [ ] An order survives a page refresh before it syncs. Checked by hand on Dec 25. An automated browser test comes in step 20
+- [x] An order survives a page refresh before it syncs
 - [x] An offline order is accepted without enough stock, and the manager is alerted
 - [x] An order synced as Collected doesn't appear in the kitchen
 - [x] An order synced as Cancelled doesn't change stock
