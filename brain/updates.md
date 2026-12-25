@@ -2,6 +2,12 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 25, 2026: plainer headers
+
+**Done**
+- Replaced the truck-art border under every header and the flower on the login page. The mockup still shows the old look
+- Checked the counter and the counter choice in a browser at 1280 and 390 px. The kitchen and manager pages use the same header and were not opened
+
 ## Dec 25, 2026: step 14
 
 **Done**
