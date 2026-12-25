@@ -2,6 +2,24 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 25, 2026: steps 10, 11 and 12
+
+**Done**
+- Order status steps and cancelling, open orders on the counter, and the kitchen screen
+- 70 automated tests pass. Removing the race check on purpose made 3 of them fail
+- Checked in a browser: an order from another session reached the kitchen without refreshing, went to Ready, and was collected. A cancelled order put its stock back
+
+**Learned**
+- Mumbai answers in about 60 ms from here and Ireland in about 153 ms. Placing an order makes about 11 trips, which is why it feels slow
+- A slow older reload could bring back an old status, so only the newest answer is used
+
+**Not done**
+- Instant messages to the kitchen, which need step 7. Orders can take 5 seconds to appear, and the target is 2
+- Not checked on a real tablet or TV
+
+**Next**
+- Step 13: save orders in the browser first, then sync them
+
 ## Dec 23, 2026: Supabase, steps 8 and 9
 
 **Done**

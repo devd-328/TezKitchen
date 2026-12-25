@@ -5,8 +5,8 @@ Start here. This folder keeps what you need to remember between work sessions.
 ## Status
 
 **Updated:** Dec 23, 2026
-**Stage:** week 2. A cashier can log in, build an order and place it, and stock goes down. The app runs on a local machine with the database on Supabase. Nothing is deployed.
-**Next:** step 10 in [plan.md](plan.md). Step 7 waits for the Vercel account and a choice of region (I-12).
+**Stage:** week 2 is built, ahead of its dates. An order goes from the counter to the kitchen and back to Collected, and stock follows it. The app runs on a local machine with the database on Supabase. Nothing is deployed.
+**Next:** step 13 in [plan.md](plan.md). Step 7 waits for the Vercel account.
 
 ## Files
 
