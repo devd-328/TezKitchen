@@ -17,7 +17,7 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 | I-12 | The Supabase project is in Ireland (`eu-west-1`), but the PRD says Mumbai | Each query takes about 153 ms from Pakistan, and placing an order needs about 11, so it takes 1.7 seconds. The target is 0.5 | Postponed on Dec 25. Before step 22, either make a new project in Mumbai (measured at about 60 ms) or run the Vercel functions in Dublin, next to the database |
 | I-13 | The connection to Supabase is encrypted, but the app does not check the server's certificate | Someone able to intercept the connection could pretend to be the database | Add Supabase's certificate before the final deployment |
 | I-15 | Tests need a local PostgreSQL. Docker needs more memory than this computer has free, so a temporary one is used | It can disappear after a restart, and then tests can't run on this computer. They still run on GitHub | Install PostgreSQL 17 on this computer |
-| I-16 | An order the server refuses for good stays on the counter screen, with no way to remove it | It should only happen if the counter or cashier was moved to another branch, but the banner would never go away | Decide in step 14 who may remove it |
+| I-16 | An order the server refuses for good stays on the counter screen, with no way to remove it | It should only happen if the counter or cashier was moved to another branch, but the banner would never go away | Leave it until it really happens. Then give the manager a way to close it |
 | I-17 | The internet can be off with no banner until the first order is placed | The New order screen sends nothing until then, so it can't know | Add a small regular check if it confuses cashiers |
 
 ## Closed

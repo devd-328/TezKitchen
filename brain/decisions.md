@@ -4,6 +4,8 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 25, 2026 | An offline order marked Collected closes the server's copy even if the kitchen hasn't finished it | The customer already has the food, so cooking it again would be waste | The order skips the usual steps. Only an order that was already cancelled can't be closed this way |
+| Dec 25, 2026 | An order the server never saved can't be deleted from the counter screen | The PRD says an order leaves the browser only after the server confirms it, and a delete button could hide a sale | A rare refused order stays on screen (I-16) |
 | Dec 25, 2026 | An order without an answer becomes a waiting order, and the counter moves on | The next customer doesn't wait for the internet. The same ID makes resending safe | An order whose refusal got lost is accepted as an offline order, even if stock is short |
 | Dec 25, 2026 | Only a 400 or 409 answer counts as a refusal. Anything else means "try again later" | With any other answer we can't be sure what happened, so deleting the order could lose it | An order that always causes a server error is retried until someone looks |
 | Dec 25, 2026 | An order leaves the browser only if the answer contains its own ID | A Wi-Fi login page can answer "OK" in place of our server | Nothing important |

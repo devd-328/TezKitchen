@@ -23,7 +23,7 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 ## Week 3: offline and manager (Jan 6 to 12)
 
 - [x] Offline orders and sync (C5)
-- [ ] Finish a waiting order as Collected or Cancelled (C7)
+- [x] Finish a waiting order as Collected or Cancelled (C7)
 - [ ] Open the counter with no internet
 - [ ] Low-stock alerts and stock updates (S2, S3)
 - [ ] Sales, best sellers, availability and flagged orders (M1, M2, M3, M5)

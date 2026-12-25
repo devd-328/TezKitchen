@@ -19,6 +19,10 @@ The exact rules are in the [PRD](../PRD.md). This file explains the hard parts.
 4. One bad order doesn't block the rest. It stays visible with its error.
 5. The server saves the price the customer saw, the time the order was taken and the cashier who took it. It only checks that the cashier belongs to the branch.
 
+**Finished before it was sent.** The cashier can mark a waiting order Collected or Cancelled, and that syncs with it. The server may already have the order from a lost reply, so the same ID now means "change that one": a cancel works only if it is still New, and puts the stock back.
+
+The tap can also come while the order is being sent. The browser then removes its copy only if nothing changed since sending. Otherwise it keeps the order and sends the new status next.
+
 The code is `syncOrders` in `src/lib/outbox.ts`. The storage and the request are passed in, so the tests run it against the real API without a browser.
 
 **Never retype a waiting order.** A retyped order gets a new ID, so it is saved twice and stock drops twice.

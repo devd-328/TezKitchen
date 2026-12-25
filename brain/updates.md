@@ -2,6 +2,22 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 25, 2026: step 14
+
+**Done**
+- A waiting order can be marked Collected or Cancelled, and that syncs with it
+- 100 automated tests pass. Two mistakes made on purpose were both caught
+- Checked in a browser with the connection cut: collected, cancelled, left as New, and a cancel refused because the kitchen had started. The samples were removed and stock was the same as before
+
+**Learned**
+- The first version said a refused cancel "could not be saved", which was wrong: the order was saved, only the cancel was refused. The browser check showed it, the tests didn't
+
+**Not done**
+- Real Wi-Fi was not turned off
+
+**Next**
+- Step 15: open the counter with no internet
+
 ## Dec 25, 2026: step 13
 
 **Done**
