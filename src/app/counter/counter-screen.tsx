@@ -3,19 +3,23 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Header } from '../../components/header.tsx';
+import { bannerText } from '../../lib/outbox.ts';
+import { useOutbox } from '../../lib/use-outbox.ts';
 import { CounterChoice, type Counter } from './counter-choice.tsx';
 import styles from './counter-screen.module.css';
 import { NewOrder } from './new-order.tsx';
 import { OpenOrders } from './open-orders.tsx';
 
-type Props = { name: string; branchId: string; branchName: string; isManager: boolean };
+type Props = { userId: string; name: string; branchId: string; branchName: string; isManager: boolean };
 
-export function CounterScreen({ name, branchId, branchName, isManager }: Props) {
+export function CounterScreen({ userId, name, branchId, branchName, isManager }: Props) {
   // Saved per branch, so a device that moves to another branch asks again.
   const storageKey = `counter:${branchId}`;
   // undefined: not looked up yet. null: this device has no counter.
   const [counter, setCounter] = useState<Counter | null>();
   const [showOpen, setShowOpen] = useState(false);
+  const { waiting, connection, place, retry } = useOutbox(branchId);
+  const banner = bannerText(waiting, connection);
 
   useEffect(() => {
     try {
@@ -50,11 +54,23 @@ export function CounterScreen({ name, branchId, branchName, isManager }: Props) 
           Change counter
         </button>
       </Header>
+      {banner && (
+        <div className={styles.banner}>
+          <p role="status">{banner}</p>
+          {/* A full page load, because the login page is outside this screen. */}
+          {connection === 'login' && <a href="/login">Log in</a>}
+          {!showOpen && (
+            <button type="button" onClick={() => setShowOpen(true)}>
+              See waiting orders
+            </button>
+          )}
+        </div>
+      )}
       {/* Hidden instead of removed, so a half-built order is still there on the way back. */}
       <div className={styles.view} hidden={showOpen}>
-        <NewOrder counter={counter} />
+        <NewOrder counter={counter} branchId={branchId} userId={userId} onPlace={place} />
       </div>
-      {showOpen && <OpenOrders />}
+      {showOpen && <OpenOrders waiting={waiting} onRetry={retry} />}
     </div>
   );
 }
