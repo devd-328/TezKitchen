@@ -76,7 +76,11 @@ Hiding a button is not security. Anyone can send a request without using the scr
 3. When an order is saved, the API sends a small message: `order:new` and the order ID.
 4. The screen loads the order through our API, which checks role and branch as usual.
 
-The database is the truth. A live message only makes the screen faster. If one is lost, the screen still gets the order when it reloads every 30 seconds or reconnects.
+The database is the truth. A live message only makes the screen faster. If one is lost, the screen still gets the order when it reloads every 30 seconds or reconnects. While there is no live connection, it checks every 5 seconds.
+
+**How the token works.** We made a pair of keys. The private one stays on our server and signs each token. Supabase has the public one and can check the signature, but anyone who changes the branch inside the token breaks it. The rule in the database then compares the branch in the token with the channel's name.
+
+The code is `src/server/live.ts` (signing and sending) and `src/lib/live.ts` (listening).
 
 ## Example order
 

@@ -32,7 +32,7 @@ Status is one of: To do, In progress, Done, Blocked.
 | 4 | Login API (L1) | 3 | Done | [28](https://github.com/devd-328/TezKitchen/pull/28) | `tests/auth.test.ts`. The Secure cookie flag was checked by hand in production mode |
 | 5 | Login screen, counter choice, role screens (L1, L2, L3) | 4 | Done | [29](https://github.com/devd-328/TezKitchen/pull/29) | Checked by hand in a browser with all three roles, including blocked links and logging out. No browser test until step 20 |
 | 6 | Menu by category (C1) | 5 | Done | [30](https://github.com/devd-328/TezKitchen/pull/30) | `tests/menu.test.ts`, and checked by hand at 1280, 800 and 390 px. Tapping items into an order is step 8 |
-| 7 | Live-update test on Vercel | 1, accounts | Blocked: no Vercel account yet. Supabase works in Ireland. Moving it is postponed (I-12) | [33](https://github.com/devd-328/TezKitchen/pull/33) (table lockdown, issue #32) | |
+| 7 | Live-update test on Vercel | 1, accounts | In progress. The code is ready. Waiting for the signing key in Supabase and Vercel | [33](https://github.com/devd-328/TezKitchen/pull/33) (table lockdown), [55](https://github.com/devd-328/TezKitchen/pull/55) (Dublin), [56](https://github.com/devd-328/TezKitchen/pull/56) (live messages) | `tests/live.test.ts` and `tests/browser/live.spec.ts` with a pretend Supabase. The real one accepts messages from our server and refuses a browser's. Two real devices: not tested yet |
 
 ## Week 2: ordering and kitchen
 

@@ -4,6 +4,10 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 26, 2026 | The app runs in Dublin, and the database stays in Ireland | An order needs about 11 trips to the database and one to the user. The many short ones matter most | People in Pakistan are further from the app than with Mumbai |
+| Dec 26, 2026 | About 100 lines of our own for live messages, not Supabase's library | The browser's WebSocket does the work, and we need only "something changed, load again" | We must handle lost connections ourselves. If that goes wrong, screens still check by themselves |
+| Dec 26, 2026 | The message is sent before the API replies, and may take 2 seconds at most | On Vercel, work after the reply may never finish | If Supabase hangs, placing an order takes 2 seconds longer |
+| Dec 26, 2026 | No separate message for low stock | The manager pages load again on every order, so the alert appears with it | A few more requests while a manager page is open |
 | Dec 26, 2026 | Playwright for browser tests, using the Chrome that is already installed | It can cut the network and open one browser per person, which the main flows need. Nothing extra to download | One more package. Only Chrome is tested, not Safari |
 | Dec 26, 2026 | Only two browser tests, for the two full flows | They are slow. The rules themselves are covered by the much faster API tests | A mistake on a smaller screen part may be missed |
 | Dec 25, 2026 | The day's total and its hours come from the same list of orders | The bars can never disagree with the total | All orders of that day are read. That is fine for hundreds, not for a whole chain |

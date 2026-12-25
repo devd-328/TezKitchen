@@ -2,6 +2,23 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 26, 2026: step 7, live messages
+
+**Done**
+- The site is live at tez-kitchen.vercel.app, runs in Dublin and uses the Supabase database
+- Live messages: signing tokens, sending after each change, and listening on every screen. The database rule is on Supabase
+- 145 automated tests and 3 browser tests pass
+
+**Learned**
+- Settings that start with `NEXT_PUBLIC_` are copied into the app while it is built. The tests would then have used the real Supabase, so the names were changed
+- Supabase accepts a signing key made by us, which was the biggest unknown of the project
+
+**Not done**
+- The signing key is not in Supabase and Vercel yet, so the live site still checks every 5 seconds
+
+**Next**
+- Dev adds the key. Then test with two devices, and close step 7
+
 ## Dec 26, 2026: step 20 and the README
 
 **Done**
