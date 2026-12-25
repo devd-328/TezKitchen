@@ -14,7 +14,8 @@ First draft, Dec 23, 2026. The login, counter choice and menu are built and were
 ## Look
 
 - **An order is a paper ticket.** It is a receipt with a torn edge at the counter, a ticket in the kitchen, and a bag on the pickup shelf when it is ready. One idea ties the three screens together.
-- **Plain headers.** One thin turmeric line runs under every header, and the login page shows a burger on a plain circle. The first version had truck-art scallops and a flower. Dev replaced them on Dec 25 for a more professional, minimal look.
+- **Plain headers.** One thin turmeric line runs under every header, with nothing else around it. The first version had truck-art scallops. Dev replaced them on Dec 25 for a more professional, minimal look.
+- **The burger that builds itself.** On the login page its layers float apart. A valid email drops the patty and cheese into place, and a password drops the rest. It is the one playful thing in the app, and only the login and counter choice pages have it. People who ask their device for less motion see it change without movement.
 - **Drawn food.** Each menu item has a simple drawing on a sunburst, so cashiers can find items by picture as well as name.
 
 ## Colours
