@@ -4,9 +4,9 @@ Start here. This folder keeps what you need to remember between work sessions.
 
 ## Status
 
-**Updated:** Dec 23, 2026
-**Stage:** week 2 is built, ahead of its dates. An order goes from the counter to the kitchen and back to Collected, and stock follows it. The app runs on a local machine with the database on Supabase. Nothing is deployed.
-**Next:** step 13 in [plan.md](plan.md). Step 7 waits for the Vercel account.
+**Updated:** Dec 25, 2026
+**Stage:** week 2 is built and week 3 has started, ahead of the dates. An order goes from the counter to the kitchen and back to Collected, and stock follows it. Orders taken while the internet is down sync later. The app runs on a local machine with the database on Supabase. Nothing is deployed.
+**Next:** step 14 in [plan.md](plan.md). Step 7 waits for the Vercel account.
 
 ## Files
 

@@ -18,7 +18,7 @@ Most tests should be API tests, because the most important rules live in the API
 
 - [x] The total is right for several items and quantities
 - [x] Online, a changed price from the browser is ignored
-- [ ] Offline, a different price is kept and the order is flagged
+- [x] Offline, a different price is kept and the order is flagged
 - [x] An unavailable item is refused online
 - [x] A burger with a note and one without stay as separate lines
 - [x] An old order keeps its price after the menu changes
@@ -37,13 +37,13 @@ Most tests should be API tests, because the most important rules live in the API
 
 - [x] **The same order sent twice is saved once, and stock drops once**
 - [x] The same order sent twice at the same moment is still saved once
-- [ ] 10 offline orders all sync, with none lost and none repeated
-- [ ] An order survives a page refresh before it syncs
-- [ ] An offline order is accepted without enough stock, and the manager is alerted
+- [x] 10 offline orders all sync, with none lost and none repeated
+- [ ] An order survives a page refresh before it syncs. Checked by hand on Dec 25. An automated browser test comes in step 20
+- [ ] An offline order is accepted without enough stock, and the manager is alerted. The first half is tested, the alert is step 16
 - [ ] An order synced as Collected doesn't appear in the kitchen
 - [ ] An order synced as Cancelled doesn't change stock
-- [ ] One bad order doesn't block the others
-- [ ] Orders sync after an expired login is renewed, under the original cashier
+- [x] One bad order doesn't block the others
+- [x] Orders sync after an expired login is renewed, under the original cashier
 
 ### Order status
 

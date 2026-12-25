@@ -16,13 +16,15 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 | I-10 | `npm audit` shows 4 high warnings, all from a MySQL driver inside Prisma's command line tool | The app uses PostgreSQL and never loads that driver, but the security checklist asks for a clean audit | Update when Prisma's database client reaches version 8 like its command line tool, and check again in step 22 |
 | I-12 | The Supabase project is in Ireland (`eu-west-1`), but the PRD says Mumbai | Each query takes about 153 ms from Pakistan, and placing an order needs about 11, so it takes 1.7 seconds. The target is 0.5 | Postponed on Dec 25. Before step 22, either make a new project in Mumbai (measured at about 60 ms) or run the Vercel functions in Dublin, next to the database |
 | I-13 | The connection to Supabase is encrypted, but the app does not check the server's certificate | Someone able to intercept the connection could pretend to be the database | Add Supabase's certificate before the final deployment |
-| I-14 | An order that was sent but not answered is lost if the page is refreshed | The cashier can't tell whether it was saved | Step 13 saves every order in the browser before sending it |
 | I-15 | Tests need a local PostgreSQL. Docker needs more memory than this computer has free, so a temporary one is used | It can disappear after a restart, and then tests can't run on this computer. They still run on GitHub | Install PostgreSQL 17 on this computer |
+| I-16 | An order the server refuses for good stays on the counter screen, with no way to remove it | It should only happen if the counter or cashier was moved to another branch, but the banner would never go away | Decide in step 14 who may remove it |
+| I-17 | The internet can be off with no banner until the first order is placed | The New order screen sends nothing until then, so it can't know | Add a small regular check if it confuses cashiers |
 
 ## Closed
 
 | ID | Issue | Result |
 |---|---|---|
+| I-14 | An order that was sent but not answered was lost if the page was refreshed | Every order is saved in the browser before it is sent |
 | I-7 | Limiting failed logins can't rely on server memory | Tries are counted in the database, in one statement. A test sends 8 at once and only 5 get through |
 | I-3 | Order numbers could restart if browser data is cleared | The server sends the last number of each counter for that sales day, and the browser carries on from it |
 | I-11 | The database for development runs outside the project | Development uses Supabase. Tests are now I-15 |

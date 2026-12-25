@@ -4,13 +4,17 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 25, 2026 | An order without an answer becomes a waiting order, and the counter moves on | The next customer doesn't wait for the internet. The same ID makes resending safe | An order whose refusal got lost is accepted as an offline order, even if stock is short |
+| Dec 25, 2026 | Only a 400 or 409 answer counts as a refusal. Anything else means "try again later" | With any other answer we can't be sure what happened, so deleting the order could lose it | An order that always causes a server error is retried until someone looks |
+| Dec 25, 2026 | An order leaves the browser only if the answer contains its own ID | A Wi-Fi login page can answer "OK" in place of our server | Nothing important |
+| Dec 25, 2026 | One sender at a time across all tabs, using the browser's Web Locks | A second tab could resend an order still being placed, and skip its stock check | A second tab may wait a few seconds |
 | Dec 25, 2026 | Finish the features first and settle the database region later | Speed from this computer doesn't stop the work | Moving later means copying or recreating the data |
 | Dec 25, 2026 | The old status is part of the update that sets the new one | If Cancel and Start preparing arrive together, the database lets only one through | The other person sees a message and must look again |
 | Dec 25, 2026 | Asking for a status the order already has counts as success | A double tap or a lost reply is not a mistake | Two people doing the same step both see it work |
 | Dec 25, 2026 | Screens reload every 5 seconds until live messages work | It needs nothing from Vercel or Supabase, and also covers a lost connection | More requests, and up to 5 seconds of delay |
 | Dec 23, 2026 | Row level security on every table, with no policies | Supabase's Data API was on by default and could reach the staff table. This keeps it shut even if that switch is on | Every new table needs one extra line. A test checks it |
 | Dec 23, 2026 | Stock rows are locked in a fixed order before they are reduced | Two orders can't each hold an ingredient the other needs | One extra query per order |
-| Dec 23, 2026 | An order without an answer is locked and sent again with the same ID | It may already be saved. Editing it and sending a new one could charge the customer twice | The cashier must wait for an answer before the next order, until step 13 |
+| Dec 23, 2026 | An order without an answer is locked and sent again with the same ID | It may already be saved. Editing it and sending a new one could charge the customer twice | Replaced on Dec 25 by waiting orders |
 | Dec 23, 2026 | The sales day is the UTC date | Pakistan is 5 hours ahead all year, so 5 am there is midnight UTC | It would need changing for a country with clock changes |
 | Dec 23, 2026 | Express runs inside the Next.js project, behind one `/api` route | One address and one deployment, so there is no CORS and the login cookie just works | Scaling or deploying the API separately |
 | Dec 23, 2026 | Role and branch are read from the database on every request, not from the cookie | Removing someone or changing their role works straight away | One small extra query per request |
