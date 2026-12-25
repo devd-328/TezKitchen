@@ -9,7 +9,6 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 | I-1 | Supabase Realtime is untested with our own login tokens | Live kitchen updates depend on it | Test in week 1. Backup: check for orders every 2 seconds |
 | I-2 | Supabase may still pause the project despite the daily job | The portfolio link would break | Watch for the warning email, and test the link before sharing it |
 | I-4 | Clearing browser data deletes orders that haven't synced | Those orders are lost | Warn before logging out with waiting orders. Clearing data by hand can't be prevented |
-| I-5 | Opening the counter screen with no internet is untested in Next.js | The cashier must be able to refresh the page while offline | Test early in week 3 |
 | I-6 | Vercel and Supabase accounts are not created | Blocks the live-update test | Dev creates them |
 | I-8 | If demo logins are public, any visitor can change the data or type rude notes | The next visitor, maybe a recruiter, sees a mess | Decide before going live. Suggested: the daily job also resets the sample data |
 | I-9 | Nothing stops two devices from choosing the same counter. The mockup shows "In use on another device" | Two orders could get the same number that day | Decide before the final deployment. No order is lost, because the unique ID tells them apart |
@@ -18,12 +17,13 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 | I-13 | The connection to Supabase is encrypted, but the app does not check the server's certificate | Someone able to intercept the connection could pretend to be the database | Add Supabase's certificate before the final deployment |
 | I-15 | Tests need a local PostgreSQL. Docker needs more memory than this computer has free, so a temporary one is used | It can disappear after a restart, and then tests can't run on this computer. They still run on GitHub | Install PostgreSQL 17 on this computer |
 | I-16 | An order the server refuses for good stays on the counter screen, with no way to remove it | It should only happen if the counter or cashier was moved to another branch, but the banner would never go away | Leave it until it really happens. Then give the manager a way to close it |
-| I-17 | The internet can be off with no banner until the first order is placed | The New order screen sends nothing until then, so it can't know | Add a small regular check if it confuses cashiers |
+| I-17 | If the internet drops while the page is already open, no message shows until the first order is placed | The New order screen sends nothing until then, so it can't know. After a refresh it does show a message | Add a small regular check if it confuses cashiers |
 
 ## Closed
 
 | ID | Issue | Result |
 |---|---|---|
+| I-5 | Opening the counter screen with no internet was untested in Next.js | It works. Checked with the server switched off |
 | I-14 | An order that was sent but not answered was lost if the page was refreshed | Every order is saved in the browser before it is sent |
 | I-7 | Limiting failed logins can't rely on server memory | Tries are counted in the database, in one statement. A test sends 8 at once and only 5 get through |
 | I-3 | Order numbers could restart if browser data is cleared | The server sends the last number of each counter for that sales day, and the browser carries on from it |

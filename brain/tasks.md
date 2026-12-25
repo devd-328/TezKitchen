@@ -24,7 +24,7 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 
 - [x] Offline orders and sync (C5)
 - [x] Finish a waiting order as Collected or Cancelled (C7)
-- [ ] Open the counter with no internet
+- [x] Open the counter with no internet
 - [ ] Low-stock alerts and stock updates (S2, S3)
 - [ ] Sales, best sellers, availability and flagged orders (M1, M2, M3, M5)
 - [ ] Sales by hour (M4). Drop this first if time is short

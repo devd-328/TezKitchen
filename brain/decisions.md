@@ -4,6 +4,9 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 25, 2026 | A hand-written service worker of about 40 lines, without a package | It handles one page. Reading it is quicker than learning a library | More work if other pages must open offline later |
+| Dec 25, 2026 | The page saves itself, and the service worker only reads | The worker can't save a manager page by mistake. The page and its files also always come from the same version | The counter page is loaded twice each time it opens |
+| Dec 25, 2026 | The saved page is used after waiting 5 seconds for the server | A cashier can't wait for a connection that hangs | On a very slow connection the page may be slightly old |
 | Dec 25, 2026 | Truck-art scallops and flower replaced by a thin line and a plain circle | Dev wants a more professional, minimal look | Some local character. The drawn food, paper ticket and Urdu name stay |
 | Dec 25, 2026 | An offline order marked Collected closes the server's copy even if the kitchen hasn't finished it | The customer already has the food, so cooking it again would be waste | The order skips the usual steps. Only an order that was already cancelled can't be closed this way |
 | Dec 25, 2026 | An order the server never saved can't be deleted from the counter screen | The PRD says an order leaves the browser only after the server confirms it, and a delete button could hide a sale | A rare refused order stays on screen (I-16) |

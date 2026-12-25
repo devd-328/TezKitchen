@@ -42,6 +42,8 @@ Most tests should be API tests, because the most important rules live in the API
 - [ ] An offline order is accepted without enough stock, and the manager is alerted. The first half is tested, the alert is step 16
 - [x] An order synced as Collected doesn't appear in the kitchen
 - [x] An order synced as Cancelled doesn't change stock
+- [x] The counter page opens when the server is down, broken or too slow
+- [x] Manager pages, the kitchen and the API are never saved for offline use
 - [x] One bad order doesn't block the others
 - [x] Orders sync after an expired login is renewed, under the original cashier
 
