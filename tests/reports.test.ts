@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeAll, expect, test } from 'vitest';
-import { dayText, timeText, type DailyReport } from '../src/lib/report.ts';
+import { dayText, hourBars, hourName, timeText, type DailyReport } from '../src/lib/report.ts';
 import { db } from '../src/server/db.ts';
 import { loginAs, post, useApi } from './server.ts';
 
@@ -80,6 +80,28 @@ test('offline orders at another price are listed on the day they were taken and 
     expect((await report(date)).flagged).toMatchObject([{ orderNumber: 'A-058', total: 1000, menuTotal: 1100 }]);
   }
   expect((await report('2026-12-19')).flagged).toEqual([]);
+});
+
+test('sales by hour add up to the day, run from 12 pm to 3 am, and leave out cancelled orders', async () => {
+  await taken('2026-12-20T12:00:00', [['water', 1, 80]]);
+  await taken('2026-12-20T12:59:59', [['water', 1, 80]]);
+  await taken('2026-12-21T00:10:00', [['fries', 1, 250]]);
+  await taken('2026-12-21T02:59:59', [['soft', 1, 120]]);
+  await taken('2026-12-20T18:00:00', [['family', 1, 2450]], { status: 'CANCELLED' });
+  const { hours, sales } = await report('2026-12-20');
+  const bars = hourBars(hours);
+  expect(bars.map(({ hour }) => hourName(hour))).toEqual([
+    '12 pm', '1 pm', '2 pm', '3 pm', '4 pm', '5 pm', '6 pm', '7 pm', '8 pm', '9 pm', '10 pm', '11 pm', '12 am', '1 am', '2 am',
+  ]);
+  expect(bars.filter((bar) => bar.sales > 0).map((bar) => [hourName(bar.hour), bar.sales])).toEqual([
+    ['12 pm', 160], ['12 am', 250], ['2 am', 120],
+  ]);
+  expect(bars.reduce((sum, bar) => sum + bar.sales, 0)).toBe(sales);
+});
+
+test('an order outside opening hours gets its own bar, in the right place', () => {
+  const names = hourBars([{ hour: 6, sales: 80 }, { hour: 23, sales: 50 }]).map(({ hour }) => hourName(hour));
+  expect([names[0], names[1], names.at(-2), names.at(-1)]).toEqual(['11 am', '12 pm', '2 am', '4 am']);
 });
 
 test('a manager sees only their own branch, and nobody else sees a report', async () => {

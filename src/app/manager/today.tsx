@@ -7,6 +7,7 @@ import { rupees } from '../../lib/menu.ts';
 import { dayText, timeText, type DailyReport } from '../../lib/report.ts';
 import { amount, isLow, type StockRow } from '../../lib/stock.ts';
 import { useLoaded } from '../../lib/use-loaded.ts';
+import { HourChart } from './hour-chart.tsx';
 import shared from './manager.module.css';
 import styles from './today.module.css';
 
@@ -48,21 +49,22 @@ export function Today() {
       {!data && !error && <p role="status">Loading sales…</p>}
       {data && (
         <section className={styles.hero}>
-          <div>
+          <div className={styles.numbers}>
             <h1>{data.isToday ? 'Sales today' : 'Sales'}</h1>
             <strong className={styles.sales}>{rupees(data.sales)}</strong>
             <span>{dayText(data.date)}, 5 am to 5 am. Cancelled orders are left out.</span>
-          </div>
-          <div className={styles.tiles}>
-            <div>
-              <strong>{data.orderCount.toLocaleString('en-US')}</strong>
-              {data.orderCount === 1 ? 'order' : 'orders'}
+            <div className={styles.tiles}>
+              <div>
+                <strong>{data.orderCount.toLocaleString('en-US')}</strong>
+                {data.orderCount === 1 ? 'order' : 'orders'}
+              </div>
+              <div>
+                <strong>{low?.length ?? '…'}</strong>
+                low on stock now
+              </div>
             </div>
-            <div>
-              <strong>{low?.length ?? '…'}</strong>
-              low on stock now
-            </div>
           </div>
+          <HourChart hours={data.hours} />
         </section>
       )}
       <div className={styles.cards}>

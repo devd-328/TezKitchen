@@ -12,6 +12,8 @@ export default async function setup() {
   const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
   await db.$executeRawUnsafe('DROP SCHEMA public CASCADE');
   await db.$executeRawUnsafe('CREATE SCHEMA public');
+  // Supabase runs on UTC. A database installed in Pakistan doesn't, and would save times 5 hours off.
+  await db.$executeRawUnsafe(`ALTER DATABASE "${new URL(url).pathname.slice(1)}" SET timezone TO 'UTC'`);
   await db.$disconnect();
 
   const env = { ...process.env, DATABASE_URL: url, DIRECT_URL: url, SEED_PASSWORD: 'only-for-tests' };
