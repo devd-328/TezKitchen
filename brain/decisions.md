@@ -4,6 +4,8 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 26, 2026 | Playwright for browser tests, using the Chrome that is already installed | It can cut the network and open one browser per person, which the main flows need. Nothing extra to download | One more package. Only Chrome is tested, not Safari |
+| Dec 26, 2026 | Only two browser tests, for the two full flows | They are slow. The rules themselves are covered by the much faster API tests | A mistake on a smaller screen part may be missed |
 | Dec 25, 2026 | The day's total and its hours come from the same list of orders | The bars can never disagree with the total | All orders of that day are read. That is fine for hundreds, not for a whole chain |
 | Dec 25, 2026 | A flagged order is listed on the day it was taken and the day it arrived | An order from late last night can arrive after the manager has looked at that day | The same order can appear on two days |
 | Dec 25, 2026 | One date control changes the whole Today page, not only best sellers | The PRD asks for it only there, but one date that means the same everywhere is easier to understand | Nothing important |

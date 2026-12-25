@@ -2,6 +2,21 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 26, 2026: step 20
+
+**Done**
+- Two browser tests cover the full flows, and run on every pull request
+- Breaking the kitchen refresh and the saved page on purpose made them fail
+
+**Learned**
+- The first page after starting the server took 13 seconds on this computer, and about 2 after that. The tests now wait until a real page answers
+
+**Not done**
+- Safari and a real tablet are still not checked
+
+**Next**
+- Steps 7, 21 and 22 wait for the Vercel account. Step 23, the README and diagram, can start without it
+
 ## Dec 25, 2026: steps 16 to 19
 
 **Done**
