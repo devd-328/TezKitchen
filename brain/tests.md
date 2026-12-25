@@ -62,10 +62,10 @@ Most tests should be API tests, because the most important rules live in the API
 
 ### Reports
 
-- [ ] Sales leave out cancelled orders
-- [ ] An order at 1:30 am counts toward the previous day. The date rule is tested, the report is not built
-- [ ] Orders at 4:59 am and 5:00 am land on different sales days
-- [ ] A late offline order counts on the day it was placed
+- [x] Sales leave out cancelled orders
+- [x] An order at 1:30 am counts toward the previous day
+- [x] Orders at 4:59 am and 5:00 am land on different sales days
+- [x] A late offline order counts on the day it was placed
 
 ## Check by hand before a demo
 

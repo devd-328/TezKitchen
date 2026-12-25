@@ -18,6 +18,7 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 | I-15 | Tests need a local PostgreSQL. Docker needs more memory than this computer has free, so a temporary one is used | It can disappear after a restart, and then tests can't run on this computer. They still run on GitHub | Install PostgreSQL 17 on this computer |
 | I-16 | An order the server refuses for good stays on the counter screen, with no way to remove it | It should only happen if the counter or cashier was moved to another branch, but the banner would never go away | Leave it until it really happens. Then give the manager a way to close it |
 | I-17 | If the internet drops while the page is already open, no message shows until the first order is placed | The New order screen sends nothing until then, so it can't know. After a refresh it does show a message | Add a small regular check if it confuses cashiers |
+| I-18 | A flagged order shows the menu price now, not the price when the order arrived | After another price change the difference shown is not the original one | Save the menu total with the order if managers need the exact difference |
 
 ## Closed
 

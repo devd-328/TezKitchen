@@ -6,6 +6,7 @@ import { auth } from './auth.ts';
 import { db } from './db.ts';
 import { orders } from './orders.ts';
 import { Refused } from './refused.ts';
+import { reports } from './reports.ts';
 import { stock } from './stock.ts';
 
 export const app = express();
@@ -52,6 +53,7 @@ app.get('/api/menu', allow('CASHIER', 'MANAGER'), async (_req, res) => {
 
 app.use('/api/orders', orders);
 app.use('/api/stock', stock);
+app.use('/api/reports', reports);
 
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'There is nothing at this address.' });
