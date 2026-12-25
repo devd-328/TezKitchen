@@ -36,5 +36,5 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [ ] Fill any gaps in the tests
 - [ ] Daily job that keeps Supabase awake
 - [ ] Final deployment and a full run-through on two devices
-- [ ] README with setup steps and a diagram
+- [x] README with setup steps and a diagram
 - [ ] 2-minute demo video
