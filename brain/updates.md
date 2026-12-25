@@ -2,6 +2,22 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 25, 2026: step 15
+
+**Done**
+- The counter page and the last menu open with no internet
+- 105 automated tests pass. The finished build was also checked in a headless browser with the server switched off: open, refresh, take an order, and sync it when the server came back
+- Logging out removes the saved page
+
+**Learned**
+- A service worker only sees files loaded after it starts, so on a first visit it would miss the ones already loaded. Letting the page save itself avoids that
+
+**Not done**
+- Not checked on a real tablet or in Safari
+
+**Next**
+- Step 16: stock page and low-stock alerts
+
 ## Dec 25, 2026: plainer headers and the login page
 
 **Done**

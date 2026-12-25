@@ -27,6 +27,16 @@ The code is `syncOrders` in `src/lib/outbox.ts`. The storage and the request are
 
 **Never retype a waiting order.** A retyped order gets a new ID, so it is saved twice and stock drops twice.
 
+## Opening the counter without internet
+
+Saving orders is not enough. If the cashier refreshes the page, the browser needs the page itself.
+
+1. While online, the counter page loads its own HTML once more, finds every script, style and font named in it, and saves them all. The HTML is saved last, so a dropped connection never leaves half a page.
+2. A **service worker** (`public/sw.js`) is a small script that sits between the page and the network. When someone opens `/counter`, it asks the server first. It uses the saved page only if the server is down, broken or takes over 5 seconds.
+3. The page then loads the last menu from the browser's storage, and orders wait as usual.
+
+The page must have been opened once with internet on that device. It only works in the finished build, not with `npm run dev`, because files change without changing their names while developing.
+
 ## Selling the last item
 
 Checking stock first and reducing it afterwards is unsafe, because two cashiers can both pass the check. The check and the change must be one statement:

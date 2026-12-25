@@ -25,6 +25,7 @@ We don't store customer names, phone numbers or card details, so they can't leak
 | Send harmful database commands | Prisma and parameters only. Never build SQL by joining text |
 | Steal the login from the page | The session cookie can't be read by page scripts and is only sent over HTTPS |
 | Trick a logged-in user's browser into sending a request | `SameSite` cookie, and the API refuses requests from other sites |
+| Read the counter page saved on a shared tablet | It holds only the cashier's name, ID and branch, and logging out removes it. If nobody logs out, it stays, so that orders can still be taken |
 | Guess passwords | 5 tries per email, then a 15-minute wait. Counted in the database |
 
 ## Checklist
@@ -56,7 +57,7 @@ We don't store customer names, phone numbers or card details, so they can't leak
 - [ ] `.env` is not in Git, and never was
 - [ ] Live keys are different from the ones used while building
 - [ ] `npm audit` shows no serious problems
-- [ ] Manager pages and reports aren't saved in the offline cache
+- [x] Manager pages and reports aren't saved in the offline cache. A test checks the list of pages the service worker must not touch
 
 ## Secrets
 
