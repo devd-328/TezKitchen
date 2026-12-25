@@ -69,6 +69,8 @@ We don't store customer names, phone numbers or card details, so they can't leak
 | Session signing key | `.env` and Vercel settings | Never |
 | Supabase URL and publishable key | `.env` and Vercel settings | Yes, they are made to be public |
 
+The browser gets the Supabase URL and publishable key from our API after login, together with its token.
+
 In Next.js, any setting whose name starts with `NEXT_PUBLIC_` is sent to the browser. Never use that prefix for a secret.
 
 **If a secret leaks:** replace it in Supabase or Vercel straight away. Deleting it from Git is not enough, because the old version stays in the history.

@@ -83,6 +83,20 @@ Log in with the password you chose:
 
 Use a separate browser window in private mode for each person, because one browser holds one login. To open the counter without internet, run the finished version: `npm run build`, then `npm start`.
 
+### Instant updates (optional)
+
+Without this, screens check for changes every few seconds. With a free [Supabase](https://supabase.com) project they update at once:
+
+1. Use the Supabase database links in `.env`, and run `npm run db:deploy` again. It adds the rule for live channels.
+2. Fill in `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` from **Project Settings > API Keys**.
+3. Make a signing key. This command adds it to `.env` and shows it once:
+
+   ```sh
+   node -e "const c=require('crypto'),k=JSON.stringify({...c.generateKeyPairSync('ec',{namedCurve:'P-256'}).privateKey.export({format:'jwk'}),kid:c.randomUUID()});require('fs').appendFileSync('.env','\nSUPABASE_SIGNING_KEY=\''+k+'\'\n');console.log(k)"
+   ```
+
+4. In **Project Settings > JWT Keys**, create a standby key by importing it, then rotate to it.
+
 ## Run the tests
 
 | Command | What it checks |

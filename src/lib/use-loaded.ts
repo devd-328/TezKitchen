@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { callApi } from './api.ts';
+import { listen } from './live.ts';
 
 const RELOAD_MS = 30_000;
 
@@ -31,7 +32,10 @@ export function useLoaded<T>(path: string) {
     reload();
     const timer = setInterval(follow, RELOAD_MS);
     document.addEventListener('visibilitychange', follow);
+    // Any change may matter: an order moves sales and stock, and the menu has a page of its own.
+    const unlisten = listen(follow);
     return () => {
+      unlisten();
       newest.current++;
       clearInterval(timer);
       document.removeEventListener('visibilitychange', follow);

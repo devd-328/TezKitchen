@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { OrderStatus } from '../generated/prisma/enums.ts';
 import { ApiError, callApi } from './api.ts';
+import { isLive, listen } from './live.ts';
 import type { OpenOrder, OpenOrders } from './open-orders.ts';
 
-// shortcut: asks every 5 seconds. Once live messages work (step 7), they start a reload and this becomes 30.
+/** Live messages start a reload at once. The timer only catches one that got lost. */
+const LIVE_RELOAD_MS = 30_000;
 const RELOAD_MS = 5_000;
 
 /** Keeps the list of open orders fresh, and moves orders to their next status. */
@@ -40,7 +42,7 @@ export function useOpenOrders() {
       setLost(failure as ApiError);
     }
     setNow(Date.now() + clockGap.current);
-    timer.current = setTimeout(load, RELOAD_MS);
+    timer.current = setTimeout(load, isLive() ? LIVE_RELOAD_MS : RELOAD_MS);
   }, [stop]);
 
   // A hidden tab stops asking, and catches up as soon as someone looks at it again.
@@ -53,6 +55,14 @@ export function useOpenOrders() {
       stop();
     };
   }, [load, stop]);
+
+  useEffect(
+    () =>
+      listen((event) => {
+        if (event !== 'menu:updated' && !document.hidden) load();
+      }),
+    [load],
+  );
 
   const move = useCallback(
     async (order: OpenOrder, status: OrderStatus) => {

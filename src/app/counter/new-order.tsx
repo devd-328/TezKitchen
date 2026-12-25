@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ApiError, callApi } from '../../lib/api.ts';
 import { addToCart, cartTotal, countPieces, type CartLine } from '../../lib/cart.ts';
+import { listen } from '../../lib/live.ts';
 import { rupees, type MenuEntry } from '../../lib/menu.ts';
 import { nextCount, orderNumber } from '../../lib/order-number.ts';
 import type { Placed, WaitingOrder } from '../../lib/outbox.ts';
@@ -73,6 +74,13 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
     const timer = setInterval(() => !document.hidden && load(), isOldMenu ? RETRY_MS : RELOAD_MS);
     return () => clearInterval(timer);
   }, [isOldMenu, load]);
+  useEffect(
+    () =>
+      listen((event) => {
+        if (event === 'menu:updated' || event === 'connected') load();
+      }),
+    [load],
+  );
 
   const byId = useMemo(() => new Map(items?.map((item) => [item.id, item])), [items]);
   const total = cartTotal(lines, new Map(items?.map((item) => [item.id, item.price])));

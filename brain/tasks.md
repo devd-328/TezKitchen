@@ -4,8 +4,8 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 
 ## Week 1: foundation (Dec 23 to 29)
 
-- [ ] Create the Supabase account and project in Mumbai (Dev). Created on Dec 23, but in Ireland. See I-12 in [issues.md](issues.md)
-- [ ] Create the Vercel account (Dev)
+- [x] Create the Supabase account and project (Dev). It is in Ireland, not Mumbai, so the app runs in Dublin next to it
+- [x] Create the Vercel account (Dev)
 - [x] Set up the project and Git
 - [ ] Live-update test on a real Vercel link
 - [x] Database tables, including the unique order ID

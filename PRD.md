@@ -230,7 +230,7 @@ Open kitchen screens call the API every 30 seconds, so close them after a demo. 
 | GET /reports/daily | Sales, best sellers and sales by hour | Manager |
 | GET /realtime/token | Get a token for the branch's live channel | All roles |
 
-Live events are `order:new`, `order:updated`, `menu:updated` and `stock:low`.
+Live events are `order:new`, `order:updated` and `menu:updated`. The manager pages reload on each of them, so a low-stock alert needs no event of its own.
 
 ## Four-week plan
 

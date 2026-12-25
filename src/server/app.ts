@@ -3,6 +3,7 @@ import { salesDayStart } from '../lib/sales-day.ts';
 import { allow, currentUser, sameSiteOnly } from './access.ts';
 import { auth } from './auth.ts';
 import { db } from './db.ts';
+import { liveAccess } from './live.ts';
 import { menu } from './menu.ts';
 import { orders } from './orders.ts';
 import { Refused } from './refused.ts';
@@ -36,6 +37,12 @@ app.get('/api/counters', allow('CASHIER', 'MANAGER'), async (_req, res) => {
       WHERE c."branchId" = ${branchId}
       GROUP BY c."id" ORDER BY c."code"`,
   );
+});
+
+app.get('/api/realtime/token', allow('CASHIER', 'KITCHEN', 'MANAGER'), (_req, res) => {
+  const access = liveAccess(currentUser(res).branchId);
+  if (access) res.json(access);
+  else res.status(204).end();
 });
 
 app.use('/api/menu', menu);
