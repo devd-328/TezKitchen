@@ -48,9 +48,9 @@ We don't store customer names, phone numbers or card details, so they can't leak
 
 ### Supabase
 
-- [ ] Data API turned off
-- [ ] Public Realtime channels turned off
-- [ ] The database rule allows listening only, and only to the user's own branch
+- [x] Data API turned off (Dec 26, checked from outside)
+- [x] Public Realtime channels turned off (Dec 26, checked from outside)
+- [x] The database rule allows listening only, and only to the user's own branch
 - [ ] The secret key is used only on the server
 
 ### Before going live

@@ -2,6 +2,16 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 26, 2026: step 7 finished
+
+**Done**
+- Dev added the signing key, the settings and the daily job's secret, and turned off the Data API and public channels
+- Checked against the real Supabase: only the own branch can be heard. On the live site an order reached a phone in under 1 second
+- The daily job answered on the live site and deleted nothing
+
+**Next**
+- Step 22: the security checklist and the last risks
+
 ## Dec 26, 2026: step 21, the daily job
 
 **Done**

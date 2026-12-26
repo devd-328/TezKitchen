@@ -10,7 +10,7 @@ It is a portfolio project with an invented restaurant and made-up data.
 |---|---|
 | ![Kitchen tickets, oldest first, with waiting times and notes in English and Urdu](docs/kitchen.png) | ![Sales today, a chart of sales by hour, low stock, best sellers and flagged orders](docs/manager.png) |
 
-**Status:** every main feature works on a local machine. It is not online yet, so orders reach the kitchen by checking every 5 seconds. Instant messages come with the deployment. See the [build plan](brain/plan.md).
+**Status:** all features work, and the app is live at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app). The last checks are in progress. See the [build plan](brain/plan.md).
 
 ## What it does
 
@@ -33,7 +33,8 @@ sequenceDiagram
     A->>D: In one transaction, save the order and reduce the stock
     A-->>C: Saved, with the same ID
     C->>S: Remove the copy
-    K->>A: Ask for open orders every 5 seconds
+    A-->>K: Live message: there is a new order
+    K->>A: Load the open orders
     A-->>K: The new order
     Note over C,A: No answer? The copy stays, and is sent again with the same ID.
     Note over A,D: The database allows each ID once, so nothing is saved twice.

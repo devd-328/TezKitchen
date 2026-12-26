@@ -6,7 +6,7 @@ Start here. This folder keeps what you need to remember between work sessions.
 
 **Updated:** Dec 26, 2026
 **Stage:** weeks 1 to 3 are built, ahead of the dates, except the live-update test. An order goes from the counter to the kitchen and back to Collected, and stock follows it. Managers see sales, stock and the menu. Without internet the counter still opens, takes orders and syncs them later. The app runs on a local machine with the database on Supabase. It is live at tez-kitchen.vercel.app, in Dublin.
-**Next:** finish step 7 in [plan.md](plan.md): the signing key has to be added to Supabase and Vercel. Step 21 needs `CRON_SECRET` in Vercel. Then step 22.
+**Next:** step 22 in [plan.md](plan.md), the final checks. Step 21 closes when Vercel has started the daily job by itself.
 
 ## Files
 

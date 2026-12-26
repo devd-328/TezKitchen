@@ -6,7 +6,6 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 
 | ID | Issue | Why it matters | Next step |
 |---|---|---|---|
-| I-1 | Supabase Realtime is untested with our own login tokens | Live kitchen updates depend on it | Its documentation says our key can be imported. Test when Dev has done that. Backup: screens check every 5 seconds |
 | I-2 | Supabase may still pause the project despite the daily job | The portfolio link would break | Watch for the warning email, and test the link before sharing it |
 | I-4 | Clearing browser data deletes orders that haven't synced | Those orders are lost | Warn before logging out with waiting orders. Clearing data by hand can't be prevented |
 | I-8 | If demo logins are public, any visitor can change the data or type rude notes | The next visitor, maybe a recruiter, sees a mess until the next morning | The nightly reset is built. Switch it on before sharing the link |
@@ -24,6 +23,7 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 
 | ID | Issue | Result |
 |---|---|---|
+| I-1 | Supabase Realtime was untested with our own login tokens | It works. Dev saw an order on a phone in under 1 second on the live site |
 | I-12 | The database is in Ireland, not Mumbai, which made orders slow from Pakistan | The app now runs in Dublin next to it. A login check on the live site takes about 0.5 seconds |
 | I-6 | Vercel and Supabase accounts were not created | Both exist. The site is live at tez-kitchen.vercel.app |
 | I-17 | If the internet dropped while the page was open, no message showed until the first order | The counter now asks for the menu every 30 seconds, and shows a message when that fails |
