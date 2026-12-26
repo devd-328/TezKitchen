@@ -9,7 +9,6 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 | I-2 | Supabase may still pause the project despite the daily job | The portfolio link would break | Watch for the warning email, and test the link before sharing it |
 | I-4 | Clearing browser data deletes orders that haven't synced | Those orders are lost | Warn before logging out with waiting orders. Clearing data by hand can't be prevented |
 | I-8 | If demo logins are public, any visitor can change the data or type rude notes | The next visitor, maybe a recruiter, sees a mess until the next morning | The nightly reset is built. Switch it on before sharing the link |
-| I-21 | After a reset the manager's sales page is empty until someone places an order | A visitor sees Rs 0 and no chart | Decide in step 22 whether the reset should add some sample orders |
 | I-9 | Nothing stops two devices from choosing the same counter. The mockup shows "In use on another device" | Two orders could get the same number that day | Decide before the final deployment. No order is lost, because the unique ID tells them apart |
 | I-10 | `npm audit` shows 4 high warnings, all from a MySQL driver inside Prisma's command line tool | The app uses PostgreSQL and never loads that driver, but the security checklist asks for a clean audit | Checked in step 22: the code is not in the deployed app. Update when Prisma's database client reaches version 8 like its command line tool |
 | I-22 | The live site and Dev's computer use the same login key | Someone with the computer's `.env` could make a valid login for the live site | Dev puts a new `SESSION_SECRET` in Vercel |
@@ -24,6 +23,7 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 
 | ID | Issue | Result |
 |---|---|---|
+| I-21 | After a reset the sales page is empty until someone places an order | Dev decided on Dec 26 to keep it that way |
 | I-1 | Supabase Realtime was untested with our own login tokens | It works. Dev saw an order on a phone in under 1 second on the live site |
 | I-12 | The database is in Ireland, not Mumbai, which made orders slow from Pakistan | The app now runs in Dublin next to it. A login check on the live site takes about 0.5 seconds |
 | I-6 | Vercel and Supabase accounts were not created | Both exist. The site is live at tez-kitchen.vercel.app |

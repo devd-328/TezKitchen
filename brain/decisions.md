@@ -4,6 +4,7 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 26, 2026 | The nightly reset does not add sample orders | Dev wants the demo to start empty | The sales page shows Rs 0 until someone places an order |
 | Dec 26, 2026 | The nightly job can reset the demo, but only if `RESET_DEMO` is exactly `on` | Visitors may leave a mess, and Dev may want to keep real data later. Off is the safe default | Until it is switched on, someone has to clean up by hand |
 | Dec 26, 2026 | The reset refuses to run if any staff email is not a sample one | A real account means real data, whatever the switch says | Nothing important |
 | Dec 26, 2026 | Vercel's cron jobs, not its newer Schedules | Schedules is still in beta | It may have to be moved later |
