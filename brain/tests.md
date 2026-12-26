@@ -64,7 +64,7 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] Requests without a login are refused
 - [ ] Every route refuses the roles that shouldn't use it
 - [ ] **A Lahore manager can't read or change Karachi's data**
-- [x] A live-update token can't join another branch's channel. Tested with a copy of the rule's surroundings, not yet on Supabase itself
+- [x] A live-update token can't join another branch's channel. Also checked on Supabase itself on Dec 26
 - [x] The Supabase Data API can't read any table. Checked by hand on Dec 23, and a test checks that every table is locked
 
 ### Reports
@@ -76,7 +76,7 @@ Most tests should be API tests, because the most important rules live in the API
 
 ## Check by hand before a demo
 
-- [ ] An order reaches the kitchen within 2 seconds on two real devices
+- [x] An order reaches the kitchen within 2 seconds on two real devices. Under 1 second on Dec 26, laptop to phone
 - [ ] Turn Wi-Fi off, take orders, turn it on and watch them sync
 - [ ] Someone new places a 3-item order in under 30 seconds
 - [ ] The kitchen screen is readable from 2 metres

@@ -23,6 +23,6 @@ Group changes under Added, Changed, Fixed or Removed. Newest version first.
 - Managers can turn a menu item off, and the counters stop selling it within 30 seconds.
 - Managers have a stock page. They enter deliveries and waste, and see which ingredients are low.
 - An order that is still waiting can be marked collected or cancelled. The kitchen never gets it, and a cancelled one doesn't change stock.
-- Screens can update at once through live messages, when Supabase is set up for them.
+- New orders and menu changes appear on every screen at once. If the live connection drops, screens check every 5 seconds.
 - The kitchen screen shows orders oldest first, with notes, waiting time and a Late warning. One tap starts an order, the next marks it ready.
 - Open orders on the counter lets the cashier hand over a Ready order or cancel a New one, which puts its stock back.

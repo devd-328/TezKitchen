@@ -32,7 +32,7 @@ Status is one of: To do, In progress, Done, Blocked.
 | 4 | Login API (L1) | 3 | Done | [28](https://github.com/devd-328/TezKitchen/pull/28) | `tests/auth.test.ts`. The Secure cookie flag was checked by hand in production mode |
 | 5 | Login screen, counter choice, role screens (L1, L2, L3) | 4 | Done | [29](https://github.com/devd-328/TezKitchen/pull/29) | Checked by hand in a browser with all three roles, including blocked links and logging out. No browser test until step 20 |
 | 6 | Menu by category (C1) | 5 | Done | [30](https://github.com/devd-328/TezKitchen/pull/30) | `tests/menu.test.ts`, and checked by hand at 1280, 800 and 390 px. Tapping items into an order is step 8 |
-| 7 | Live-update test on Vercel | 1, accounts | In progress. The code is ready. Waiting for the signing key in Supabase and Vercel | [33](https://github.com/devd-328/TezKitchen/pull/33) (table lockdown), [55](https://github.com/devd-328/TezKitchen/pull/55) (Dublin), [56](https://github.com/devd-328/TezKitchen/pull/56) (live messages) | `tests/live.test.ts` and `tests/browser/live.spec.ts` with a pretend Supabase. The real one accepts messages from our server and refuses a browser's. Two real devices: not tested yet |
+| 7 | Live-update test on Vercel | 1, accounts | Done | [33](https://github.com/devd-328/TezKitchen/pull/33) (table lockdown), [55](https://github.com/devd-328/TezKitchen/pull/55) (Dublin), [56](https://github.com/devd-328/TezKitchen/pull/56) (live messages) | `tests/live.test.ts` and `tests/browser/live.spec.ts` with a pretend Supabase. On the real Supabase: own branch heard in about 0.3 seconds, another branch, a forged token, no token and public channels refused, Data API closed. On the live site Dev saw an order on a phone in under 1 second |
 
 ## Week 2: ordering and kitchen
 
@@ -42,7 +42,7 @@ Status is one of: To do, In progress, Done, Blocked.
 | 9 | Place an order and reduce stock (C3, S1) | 8 | Done | [35](https://github.com/devd-328/TezKitchen/pull/35) | `tests/orders.test.ts`, which failed as it should when the safety code was removed. One order placed by hand on Supabase |
 | 10 | Status steps and cancelling (C4, K3) | 9 | Done | [37](https://github.com/devd-328/TezKitchen/pull/37) | `tests/order-status.test.ts`, which failed as it should when the race check was removed |
 | 11 | Open orders view (C4) | 10 | Done | [38](https://github.com/devd-328/TezKitchen/pull/38) | `tests/order-status.test.ts` for the list, and the screen checked by hand at 1280 and 390 px |
-| 12 | Live kitchen screen (K1 to K4) | 7, 10 | Done with reloading every 5 seconds. Live messages are part of step 7 | [39](https://github.com/devd-328/TezKitchen/pull/39) | Checked by hand at 1280 and 390 px, with an order from another session and a cut connection. Not checked on a real tablet or TV |
+| 12 | Live kitchen screen (K1 to K4) | 7, 10 | Done | [39](https://github.com/devd-328/TezKitchen/pull/39) | Checked by hand at 1280 and 390 px, with an order from another session and a cut connection. Live messages were added in step 7. Checked on a phone, not on a real tablet or TV |
 
 If step 7 is still blocked, build step 12 with reloading only. Live messages are added on top later, because the database is the truth and messages only make it faster.
 
@@ -63,6 +63,6 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 | Step | What | Needs | Status | Pull request | Proof |
 |---|---|---|---|---|---|
 | 20 | Browser tests for the full flows | 12, 13 | Done | [53](https://github.com/devd-328/TezKitchen/pull/53) | `tests/browser/flows.spec.ts` passes here and on GitHub. Both tests failed as they should when the kitchen refresh and the saved page were switched off |
-| 21 | Daily job | 7 | In progress. The code is ready. Waiting for `CRON_SECRET` in Vercel and the first real run | [57](https://github.com/devd-328/TezKitchen/pull/57) | `tests/daily.test.ts`, which failed as it should when the switch and the staff check were weakened |
+| 21 | Daily job | 7 | In progress. It works on the live site when called with the secret. Waiting for the first run that Vercel starts by itself, on Dec 27 | [57](https://github.com/devd-328/TezKitchen/pull/57) | `tests/daily.test.ts`, which failed as it should when the switch and the staff check were weakened. Dev called it on the live site: 1 order counted, nothing reset |
 | 22 | Final deployment and security checklist | all above | To do | | |
 | 23 | README, diagram and demo video | 22 | In progress. The video waits for the deployment | [54](https://github.com/devd-328/TezKitchen/pull/54) (README and diagram) | The setup steps were followed in a fresh copy with a new database, and all three logins opened |

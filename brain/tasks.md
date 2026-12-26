@@ -7,7 +7,7 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [x] Create the Supabase account and project (Dev). It is in Ireland, not Mumbai, so the app runs in Dublin next to it
 - [x] Create the Vercel account (Dev)
 - [x] Set up the project and Git
-- [ ] Live-update test on a real Vercel link
+- [x] Live-update test on a real Vercel link
 - [x] Database tables, including the unique order ID
 - [x] Sample data
 - [x] Login, roles and counter choice (L1, L2, L3)
@@ -18,7 +18,7 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [x] Build an order, with notes and deals (C2, C6, C8)
 - [x] Place an order and reduce stock in one transaction (C3, S1)
 - [x] Cancel an order (C4)
-- [x] Kitchen screen and status buttons (K1, K2, K3, K4). It reloads every 5 seconds until live messages work
+- [x] Kitchen screen and status buttons (K1, K2, K3, K4). Live messages came in step 7
 
 ## Week 3: offline and manager (Jan 6 to 12)
 
