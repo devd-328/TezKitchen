@@ -62,8 +62,8 @@ Most tests should be API tests, because the most important rules live in the API
 ### Access
 
 - [x] Requests without a login are refused
-- [ ] Every route refuses the roles that shouldn't use it
-- [ ] **A Lahore manager can't read or change Karachi's data**
+- [x] Every route refuses the roles that shouldn't use it
+- [x] **A Lahore manager can't read or change Karachi's data**
 - [x] A live-update token can't join another branch's channel. Also checked on Supabase itself on Dec 26
 - [x] The Supabase Data API can't read any table. Checked by hand on Dec 23, and a test checks that every table is locked
 

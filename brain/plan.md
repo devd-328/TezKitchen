@@ -64,5 +64,5 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 |---|---|---|---|---|---|
 | 20 | Browser tests for the full flows | 12, 13 | Done | [53](https://github.com/devd-328/TezKitchen/pull/53) | `tests/browser/flows.spec.ts` passes here and on GitHub. Both tests failed as they should when the kitchen refresh and the saved page were switched off |
 | 21 | Daily job | 7 | In progress. It works on the live site when called with the secret. Waiting for the first run that Vercel starts by itself, on Dec 27 | [57](https://github.com/devd-328/TezKitchen/pull/57) | `tests/daily.test.ts`, which failed as it should when the switch and the staff check were weakened. Dev called it on the live site: 1 order counted, nothing reset |
-| 22 | Final deployment and security checklist | all above | To do | | |
+| 22 | Final deployment and security checklist | all above | In progress. Left: a separate login key for the live site, the database certificate, and the sample orders after a reset | [59](https://github.com/devd-328/TezKitchen/pull/59) | `tests/access.test.ts` |
 | 23 | README, diagram and demo video | 22 | In progress. The video waits for the deployment | [54](https://github.com/devd-328/TezKitchen/pull/54) (README and diagram) | The setup steps were followed in a fresh copy with a new database, and all three logins opened |

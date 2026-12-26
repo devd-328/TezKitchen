@@ -41,9 +41,9 @@ We don't store customer names, phone numbers or card details, so they can't leak
 
 ### API
 
-- [ ] Every route checks login, role and branch
-- [ ] All input is checked for type, length and range
-- [ ] Error messages don't show database details
+- [x] Every route checks login, role and branch. A test reads the addresses out of Express, so a new one can't be forgotten
+- [x] All input is checked for type, length and range. A test sends 23 kinds of nasty input to every field
+- [x] Error messages don't show database details
 - [x] The daily job's route needs a secret. Without one in the settings it is closed
 
 ### Supabase
@@ -51,13 +51,13 @@ We don't store customer names, phone numbers or card details, so they can't leak
 - [x] Data API turned off (Dec 26, checked from outside)
 - [x] Public Realtime channels turned off (Dec 26, checked from outside)
 - [x] The database rule allows listening only, and only to the user's own branch
-- [ ] The secret key is used only on the server
+- [x] The secret key is used only on the server. None of our secrets is in the browser's files (checked on Dec 26)
 
 ### Before going live
 
-- [ ] `.env` is not in Git, and never was
-- [ ] Live keys are different from the ones used while building
-- [ ] `npm audit` shows no serious problems
+- [x] `.env` is not in Git, and never was. No secret value is anywhere in the history (checked on Dec 26)
+- [ ] Live keys are different from the ones used while building. The login key is still the same. The Supabase keys are shared on purpose, because there is one project
+- [x] `npm audit` shows no serious problems in the live app. Its 4 warnings are about Prisma's command line tool, and none of that code is in the deployed files (checked on Dec 26). See I-10
 - [x] Manager pages and reports aren't saved in the offline cache. A test checks the list of pages the service worker must not touch
 
 ## Secrets
