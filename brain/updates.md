@@ -9,8 +9,14 @@ A short note for each work session: what was done, what was learned and what is 
 - Checked against the real Supabase: only the own branch can be heard. On the live site an order reached a phone in under 1 second
 - The daily job answered on the live site and deleted nothing
 
+- First part of step 22: tests for every address, role and branch, and for nasty input. They found one bug, which is fixed
+
+**Learned**
+- A list of routes in a test goes out of date. Reading them from Express doesn't
+- The live site accepted a login signed on this computer, because both have the same key. Only trying it showed that
+
 **Next**
-- Step 22: the security checklist and the last risks
+- The rest of step 22
 
 ## Dec 26, 2026: step 21, the daily job
 
