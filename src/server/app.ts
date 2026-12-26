@@ -19,7 +19,10 @@ app.use('/api', sameSiteOnly, (_req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
-app.use(express.json({ limit: '100kb' }));
+// PostgreSQL can't store the invisible "null" character, so it is taken out of every text we receive.
+const withoutNull = (_key: string, value: unknown) => (typeof value === 'string' ? value.replaceAll('\0', '') : value);
+app.use(express.json({ limit: '100kb', reviver: withoutNull }));
+app.use('/api', (req, _res, next) => next(req.url.includes('%00') ? new Refused(400, 'This address is not right.') : undefined));
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
