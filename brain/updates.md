@@ -11,8 +11,10 @@ A short note for each work session: what was done, what was learned and what is 
 **Learned**
 - A setting changed in Vercel does nothing until the next deployment. A check in between gave a wrong "all fine": the key was refused only because the live site still had the older one. Checking again after the deployment showed it
 
+- The daily job moved from Vercel's cron jobs, which are deprecated, to Schedules
+
 **Next**
-- Step 21: look at the log of the daily job's first runs
+- Step 21: start the job once from Vercel's Schedules page and look at its history
 - Step 23: the demo video
 
 ## Dec 26, 2026: step 7 finished
