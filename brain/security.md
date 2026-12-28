@@ -27,6 +27,7 @@ We don't store customer names, phone numbers or card details, so they can't leak
 | Trick a logged-in user's browser into sending a request | `SameSite` cookie, and the API refuses requests from other sites |
 | Read the counter page saved on a shared tablet | It holds only the cashier's name, ID and branch, and logging out removes it. If nobody logs out, it stays, so that orders can still be taken |
 | Call the daily job to delete the orders | It needs a secret that only Vercel sends, a switch that is off by default, and no real staff accounts |
+| Pretend to be the database, to catch its password | The app checks Supabase's certificate before it sends the password |
 | Guess passwords | 5 tries per email, then a 15-minute wait. Counted in the database |
 
 ## Checklist
@@ -56,7 +57,7 @@ We don't store customer names, phone numbers or card details, so they can't leak
 ### Before going live
 
 - [x] `.env` is not in Git, and never was. No secret value is anywhere in the history (checked on Dec 26)
-- [ ] Live keys are different from the ones used while building. The login key is still the same. The Supabase keys are shared on purpose, because there is one project
+- [x] Live keys are different from the ones used while building. The live site refuses a login made with this computer's key (checked on Dec 28). The Supabase keys are shared on purpose, because there is one project
 - [x] `npm audit` shows no serious problems in the live app. Its 4 warnings are about Prisma's command line tool, and none of that code is in the deployed files (checked on Dec 26). See I-10
 - [x] Manager pages and reports aren't saved in the offline cache. A test checks the list of pages the service worker must not touch
 

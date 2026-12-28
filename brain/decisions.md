@@ -4,6 +4,7 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 28, 2026 | Supabase's root certificate is kept as text in the code | It is public, and this way it can't be missing from a deployment. A test warns a year before it runs out in 2031 | It must be replaced by hand when Supabase changes it |
 | Dec 26, 2026 | The nightly reset does not add sample orders | Dev wants the demo to start empty | The sales page shows Rs 0 until someone places an order |
 | Dec 26, 2026 | The nightly job can reset the demo, but only if `RESET_DEMO` is exactly `on` | Visitors may leave a mess, and Dev may want to keep real data later. Off is the safe default | Until it is switched on, someone has to clean up by hand |
 | Dec 26, 2026 | The reset refuses to run if any staff email is not a sample one | A real account means real data, whatever the switch says | Nothing important |
