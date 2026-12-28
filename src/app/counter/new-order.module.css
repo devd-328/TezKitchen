@@ -76,6 +76,37 @@
   color: var(--white);
 }
 
+.cash {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  font-weight: 600;
+}
+
+.cash input {
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Always takes its line, so the main button doesn't move while the cashier types. */
+.cash output {
+  grid-column: 1 / -1;
+  min-height: 31px;
+  text-align: right;
+}
+
+.cash output strong {
+  font-size: 22px;
+}
+
 .place {
   min-height: 72px;
   border: 0;

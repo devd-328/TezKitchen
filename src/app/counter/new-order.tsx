@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ApiError, callApi } from '../../lib/api.ts';
-import { addToCart, cartTotal, countPieces, type CartLine } from '../../lib/cart.ts';
+import { addToCart, cartTotal, cashChange, countPieces, type CartLine } from '../../lib/cart.ts';
 import { listen } from '../../lib/live.ts';
 import { rupees, type MenuEntry } from '../../lib/menu.ts';
 import { nextCount, orderNumber } from '../../lib/order-number.ts';
@@ -39,10 +39,12 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
   const [error, setError] = useState('');
   const [lines, setLines] = useState<CartLine[]>([]);
   const [payment, setPayment] = useState<Payment>('CASH');
+  /** What the cashier typed. Empty means they did not need help with the change. */
+  const [cash, setCash] = useState('');
   /** The number of the order being sent */
   const [sending, setSending] = useState('');
   const [refusal, setRefusal] = useState('');
-  const [placed, setPlaced] = useState<{ orderNumber: string; total: number; isWaiting: boolean }>();
+  const [placed, setPlaced] = useState<{ orderNumber: string; total: number; isWaiting: boolean; cash?: number }>();
 
   const load = useCallback(async () => {
     setError('');
@@ -85,6 +87,10 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
   const byId = useMemo(() => new Map(items?.map((item) => [item.id, item])), [items]);
   const total = cartTotal(lines, new Map(items?.map((item) => [item.id, item.price])));
   const pieces = countPieces(lines);
+  const received = payment === 'CASH' && cash !== '' ? Number(cash) : undefined;
+  const change = received === undefined ? undefined : cashChange(received, total);
+  // The server may have used a newer price, so the change is worked out again from the saved total.
+  const placedChange = placed?.cash === undefined ? undefined : cashChange(placed.cash, placed.total);
 
   if (error) {
     return (
@@ -123,8 +129,9 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
     saveNumber(counter, count);
     try {
       const saved = await onPlace(order);
-      setPlaced({ orderNumber: order.orderNumber, total: saved?.total ?? total, isWaiting: !saved });
+      setPlaced({ orderNumber: order.orderNumber, total: saved?.total ?? total, isWaiting: !saved, cash: received });
       setLines([]);
+      setCash('');
       setPayment('CASH');
     } catch (failure) {
       saveNumber(counter, count - 1);
@@ -139,8 +146,10 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
     }
   }
 
-  function change(next: CartLine[]) {
+  function changeLines(next: CartLine[]) {
     setLines(next);
+    // An order that was cleared must not leave its cash to the next customer.
+    if (next.length === 0) setCash('');
     setRefusal('');
     setPlaced(undefined);
   }
@@ -157,7 +166,7 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
           items={items}
           lines={lines}
           locked={locked}
-          onAdd={(itemId) => change(addToCart(lines, { itemId, note: '', quantity: 1 }))}
+          onAdd={(itemId) => changeLines(addToCart(lines, { itemId, note: '', quantity: 1 }))}
         />
       </main>
       <OrderPanel
@@ -166,13 +175,18 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
         lines={lines}
         total={total}
         locked={locked}
-        onChange={change}
+        onChange={changeLines}
         empty={
           placed ? (
             <>
               <strong>
                 {placed.orderNumber} {placed.isWaiting ? 'saved on this device' : 'placed'}
               </strong>
+              {placedChange && (
+                <strong>
+                  {placedChange.label} {rupees(placedChange.amount)}
+                </strong>
+              )}
               <span>
                 {rupees(placed.total)}. {placed.isWaiting && 'It is sent by itself later, so don’t type it again. '}
                 Tap an item to start the next order.
@@ -201,7 +215,34 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
               </button>
             ))}
           </div>
-          <button type="button" className={styles.place} disabled={locked || pieces === 0} onClick={place}>
+          {payment === 'CASH' && pieces > 0 && (
+            <div className={styles.cash}>
+              <label htmlFor="cash">Cash received</label>
+              <input
+                id="cash"
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={7}
+                placeholder="Optional"
+                value={cash}
+                disabled={locked}
+                onChange={(event) => setCash(event.target.value.replace(/\D/g, ''))}
+              />
+              <output htmlFor="cash">
+                {change && (
+                  <>
+                    {change.label} <strong>{rupees(change.amount)}</strong>
+                  </>
+                )}
+              </output>
+            </div>
+          )}
+          <button
+            type="button"
+            className={styles.place}
+            disabled={locked || pieces === 0 || (received !== undefined && received < total)}
+            onClick={place}
+          >
             {sending ? 'Placing order…' : 'Place order'}
           </button>
         </div>

@@ -34,3 +34,7 @@ export const countPieces = (lines: CartLine[]) => lines.reduce((sum, line) => su
 
 export const cartTotal = (lines: CartLine[], prices: Map<string, number>) =>
   lines.reduce((sum, line) => sum + (prices.get(line.itemId) ?? 0) * line.quantity, 0);
+
+/** What the customer gets back, or still has to pay. */
+export const cashChange = (cash: number, total: number) =>
+  cash < total ? { label: 'Still to pay', amount: total - cash } : { label: 'Change', amount: cash - total };

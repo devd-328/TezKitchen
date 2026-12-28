@@ -11,8 +11,14 @@ test('an order goes from the counter to the kitchen and back, until it is collec
   await counter.getByRole('button', { name: 'Add note for Crispy Burger' }).click();
   await counter.getByLabel('Note for the kitchen').fill('پیاز نہیں');
   await counter.getByRole('button', { name: 'Save' }).click();
+  await counter.getByLabel('Cash received').fill('500');
+  await expect(counter.getByText('Still to pay Rs 300')).toBeVisible();
+  await expect(counter.getByRole('button', { name: 'Place order' })).toBeDisabled();
+  await counter.getByLabel('Cash received').fill('1000');
+  await expect(counter.getByText('Change Rs 200')).toBeVisible();
   await place(counter);
   await expect(counter.getByText('A-001 placed')).toBeVisible();
+  await expect(counter.getByText('Change Rs 200')).toBeVisible();
 
   // Nobody refreshes the kitchen screen.
   const cooking = ticket(kitchen, 'A-001');
