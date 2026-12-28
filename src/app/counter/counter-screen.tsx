@@ -75,7 +75,14 @@ export function CounterScreen({ userId, name, branchId, branchName, isManager }:
       )}
       {/* Hidden instead of removed, so a half-built order is still there on the way back. */}
       <div className={styles.view} hidden={showOpen}>
-        <NewOrder counter={counter} branchId={branchId} userId={userId} onPlace={place} />
+        <NewOrder
+          counter={counter}
+          branchId={branchId}
+          branchName={branchName}
+          userId={userId}
+          cashierName={name}
+          onPlace={place}
+        />
       </div>
       {showOpen && <OpenOrders waiting={waiting} onResend={resend} onDismiss={dismiss} />}
     </div>

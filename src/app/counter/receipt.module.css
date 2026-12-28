@@ -1,0 +1,61 @@
+.receipt {
+  display: none;
+}
+
+@page receipt {
+  margin: 4mm;
+}
+
+@media print {
+  body:has(> .receipt) > *:not(.receipt) {
+    display: none;
+  }
+
+  /* Fits the 80 mm paper of a receipt printer. The printer's own setting decides the length. */
+  .receipt {
+    page: receipt;
+    display: block;
+    max-width: 72mm;
+    color: #000;
+    font-size: 12px;
+  }
+
+  .receipt h1,
+  .receipt h2,
+  .receipt p {
+    margin: 0;
+    text-align: center;
+  }
+
+  .receipt h1 {
+    font-size: 18px;
+  }
+
+  .receipt h2 {
+    margin-top: 8px;
+    font-size: 26px;
+  }
+
+  .block,
+  .total {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #000;
+  }
+
+  .total {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    break-inside: avoid;
+  }
+
+  .row span:last-child {
+    white-space: nowrap;
+  }
+}

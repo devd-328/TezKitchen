@@ -12,12 +12,15 @@ import type { Counter } from './counter-choice.tsx';
 import { Menu } from './menu.tsx';
 import styles from './new-order.module.css';
 import { OrderPanel } from './order-panel.tsx';
+import { Receipt } from './receipt.tsx';
 
 type Payment = 'CASH' | 'CARD';
 type Props = {
   counter: Counter;
   branchId: string;
+  branchName: string;
   userId: string;
+  cashierName: string;
   /** Returns nothing if the order was kept on this device to be sent later. */
   onPlace: (order: WaitingOrder) => Promise<Placed | undefined>;
 };
@@ -32,7 +35,7 @@ const RETRY_MS = 10_000;
 const menuKey = (branchId: string) => `menu:${branchId}`;
 const readMenu = (branchId: string): MenuEntry[] | null => JSON.parse(localStorage.getItem(menuKey(branchId)) ?? 'null');
 
-export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
+export function NewOrder({ counter, branchId, branchName, userId, cashierName, onPlace }: Props) {
   const [items, setItems] = useState<MenuEntry[]>();
   /** True while the menu on screen is the copy saved on this device. */
   const [isOldMenu, setIsOldMenu] = useState(false);
@@ -44,7 +47,7 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
   /** The number of the order being sent */
   const [sending, setSending] = useState('');
   const [refusal, setRefusal] = useState('');
-  const [placed, setPlaced] = useState<{ orderNumber: string; total: number; isWaiting: boolean; cash?: number }>();
+  const [placed, setPlaced] = useState<{ order: WaitingOrder; isWaiting: boolean; cash?: number }>();
 
   const load = useCallback(async () => {
     setError('');
@@ -89,8 +92,7 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
   const pieces = countPieces(lines);
   const received = payment === 'CASH' && cash !== '' ? Number(cash) : undefined;
   const change = received === undefined ? undefined : cashChange(received, total);
-  // The server may have used a newer price, so the change is worked out again from the saved total.
-  const placedChange = placed?.cash === undefined ? undefined : cashChange(placed.cash, placed.total);
+  const placedChange = placed?.cash === undefined ? undefined : cashChange(placed.cash, placed.order.total);
 
   if (error) {
     return (
@@ -129,7 +131,10 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
     saveNumber(counter, count);
     try {
       const saved = await onPlace(order);
-      setPlaced({ orderNumber: order.orderNumber, total: saved?.total ?? total, isWaiting: !saved, cash: received });
+      // The server may have used a newer price, so the change and the receipt follow what it saved.
+      const prices = new Map(saved?.items.map((item) => [item.menuItemId, item.unitPrice]));
+      const items = order.items.map((item) => ({ ...item, unitPrice: prices.get(item.menuItemId) ?? item.unitPrice }));
+      setPlaced({ order: { ...order, items, total: saved?.total ?? total }, isWaiting: !saved, cash: received });
       setLines([]);
       setCash('');
       setPayment('CASH');
@@ -180,7 +185,7 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
           placed ? (
             <>
               <strong>
-                {placed.orderNumber} {placed.isWaiting ? 'saved on this device' : 'placed'}
+                {placed.order.orderNumber} {placed.isWaiting ? 'saved on this device' : 'placed'}
               </strong>
               {placedChange && (
                 <strong>
@@ -188,9 +193,13 @@ export function NewOrder({ counter, branchId, userId, onPlace }: Props) {
                 </strong>
               )}
               <span>
-                {rupees(placed.total)}. {placed.isWaiting && 'It is sent by itself later, so don’t type it again. '}
+                {rupees(placed.order.total)}. {placed.isWaiting && 'It is sent by itself later, so don’t type it again. '}
                 Tap an item to start the next order.
               </span>
+              <button type="button" className={styles.print} onClick={() => window.print()}>
+                Print receipt
+              </button>
+              <Receipt order={placed.order} branchName={branchName} cashierName={cashierName} cash={placed.cash} />
             </>
           ) : (
             <>

@@ -1,5 +1,17 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { logIn, openCounter, place, ticket, tile } from './people.ts';
+
+/** Taps Print and returns what would be on the paper. */
+async function printReceipt(page: Page) {
+  await page.evaluate(() => (window.print = () => document.body.setAttribute('data-printed', '')));
+  await page.getByRole('button', { name: 'Print receipt' }).click();
+  await expect(page.locator('body[data-printed]')).toHaveCount(1);
+  await page.emulateMedia({ media: 'print' });
+  // Only what is visible, so this fails if the rest of the screen would be printed too.
+  const paper = await page.locator('body').innerText();
+  await page.emulateMedia({ media: null });
+  return paper.replace(/\s+/g, ' ').trim();
+}
 
 test('an order goes from the counter to the kitchen and back, until it is collected', async ({ browser }) => {
   const kitchen = await logIn(browser, 'imran');
@@ -19,6 +31,9 @@ test('an order goes from the counter to the kitchen and back, until it is collec
   await place(counter);
   await expect(counter.getByText('A-001 placed')).toBeVisible();
   await expect(counter.getByText('Change Rs 200')).toBeVisible();
+  expect(await printReceipt(counter)).toMatch(
+    /^TezKitchen Lahore.* A-001 .+ Cashier: Sana.* 1 × Crispy Burger Rs 550 1 × Fries Rs 250 Total Rs 800 Paid by Cash Cash received Rs 1,000 Change Rs 200$/,
+  );
 
   // Nobody refreshes the kitchen screen.
   const cooking = ticket(kitchen, 'A-001');
@@ -46,6 +61,7 @@ test('orders taken with the network off survive a refresh and sync once', async 
     await place(counter);
     await expect(counter.getByText(`B-00${index + 1} saved on this device`)).toBeVisible();
   }
+  expect(await printReceipt(counter)).toContain('B-003');
   await expect(counter.getByText('Offline. 3 orders waiting to sync.')).toBeVisible();
 
   await counter.reload();
