@@ -2,7 +2,7 @@
 
 The order we build in, and the proof that each step works. [tasks.md](tasks.md) is the short weekly checklist; this file is the detailed record.
 
-Step numbers match the [GitHub issues](https://github.com/devd-328/TezKitchen/issues): step 9 is issue #9.
+Up to step 23, step numbers match the [GitHub issues](https://github.com/devd-328/TezKitchen/issues): step 9 is issue #9. Later steps link their issue.
 
 ## How to use this file
 
@@ -66,3 +66,11 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 | 21 | Daily job | 7 | Done | [57](https://github.com/devd-328/TezKitchen/pull/57), [63](https://github.com/devd-328/TezKitchen/pull/63) | `tests/daily.test.ts`, which failed as it should when the switch and the staff check were weakened. Started from Vercel's Schedules page on Dec 28, it answered 200. The first run at 6 am by the clock has not been looked at yet |
 | 22 | Final deployment and security checklist | all above | Done | [59](https://github.com/devd-328/TezKitchen/pull/59), [61](https://github.com/devd-328/TezKitchen/pull/61) | `tests/access.test.ts`, `tests/certificate.test.ts`. On the live site: an order from laptop to phone, the database is reached with the certificate check, and a login made with this computer's key is refused |
 | 23 | README, diagram and demo video | 22 | Done | [54](https://github.com/devd-328/TezKitchen/pull/54), [65](https://github.com/devd-328/TezKitchen/pull/65) | The setup steps were followed in a fresh copy with a new database. The video is `public/demo.mp4`, played from the live site because GitHub does not play it, 84 seconds, recorded from the finished build with made-up data |
+
+## Version 1.1: point of sale
+
+| Step | What | Needs | Status | Pull request | Proof |
+|---|---|---|---|---|---|
+| 24 | Cash received and change (C9), [issue 67](https://github.com/devd-328/TezKitchen/issues/67) | 9 | To do | | |
+| 25 | Print a receipt (C10), [issue 68](https://github.com/devd-328/TezKitchen/issues/68) | 24 | To do | | |
+| 26 | Cash and card totals (M6), [issue 69](https://github.com/devd-328/TezKitchen/issues/69) | 17 | To do | | |
