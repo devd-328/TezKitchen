@@ -2,6 +2,23 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 29, 2026: version 1.1, steps 24 to 26
+
+**Done**
+- Cash received and change, a printed receipt, and cash and card totals. The database did not change
+- 179 automated tests and 3 browser tests pass
+
+**Learned**
+- The server works out online prices, so the change must follow the total it saved, not the one on the screen. The receipt does the same
+- A receipt placed next to the app in the page can be printed alone with a few lines of CSS
+
+**Not done**
+- The receipt is not tested on a real receipt printer
+- The demo video and the pictures in the README still show version 1
+
+**Next**
+- Shifts and counting the cash drawer would be the next step for the point of sale
+
 ## Dec 29, 2026: step 23, the last one
 
 **Done**

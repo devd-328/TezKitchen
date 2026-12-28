@@ -18,9 +18,9 @@ It is a portfolio project with an invented restaurant and made-up data.
 
 ## What it does
 
-- **Counter:** build an order with notes in English or Urdu, take cash or card, cancel an order, and work without internet.
+- **Counter:** build an order with notes in English or Urdu, take cash or card, see the change, print a receipt, cancel an order, and work without internet.
 - **Kitchen:** see orders oldest first with their waiting time, and move them to Preparing and Ready with one tap.
-- **Manager:** see sales by day and hour, best sellers and low stock, enter deliveries, and take an item off the menu.
+- **Manager:** see sales by day and hour, cash and card totals, best sellers and low stock, enter deliveries, and take an item off the menu.
 - Each person sees only their own branch and the screens for their role.
 
 ## How an order travels

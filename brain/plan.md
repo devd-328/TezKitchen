@@ -71,6 +71,6 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 
 | Step | What | Needs | Status | Pull request | Proof |
 |---|---|---|---|---|---|
-| 24 | Cash received and change (C9), [issue 67](https://github.com/devd-328/TezKitchen/issues/67) | 9 | To do | | |
-| 25 | Print a receipt (C10), [issue 68](https://github.com/devd-328/TezKitchen/issues/68) | 24 | To do | | |
-| 26 | Cash and card totals (M6), [issue 69](https://github.com/devd-328/TezKitchen/issues/69) | 17 | To do | | |
+| 24 | Cash received and change (C9), [issue 67](https://github.com/devd-328/TezKitchen/issues/67) | 9 | Done | [71](https://github.com/devd-328/TezKitchen/pull/71) | `tests/cart.test.ts` and `tests/browser/flows.spec.ts`. The screen was checked in a headless browser at 1280, 800 and 390 px |
+| 25 | Print a receipt (C10), [issue 68](https://github.com/devd-328/TezKitchen/issues/68) | 24 | Done | [72](https://github.com/devd-328/TezKitchen/pull/72) | `tests/browser/flows.spec.ts` reads what would be on the paper, online and offline, and `tests/orders.test.ts` checks the saved prices. Saved as a PDF at 80 mm and looked at. Not tested on a real receipt printer |
+| 26 | Cash and card totals (M6), [issue 69](https://github.com/devd-328/TezKitchen/issues/69) | 17 | Done | [73](https://github.com/devd-328/TezKitchen/pull/73) | `tests/reports.test.ts`, and the page checked in a headless browser at 1280 and 390 px |
