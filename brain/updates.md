@@ -2,6 +2,19 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 29, 2026: step 23, the last one
+
+**Done**
+- An 84-second demo video, recorded from the finished build on the test database. The live message in it is passed on by a small local stand-in for Supabase. On the live site it takes under 1 second as well (Dec 26)
+- All 23 steps of the plan are done
+
+**Not done**
+- Safari and a real tablet are still not checked. Safari's engine doesn't start on Dev's computer
+- Three checks need a person: real Wi-Fi turned off, someone new placing an order in 30 seconds, and reading the kitchen screen from 2 metres
+
+**Next**
+- Before sharing the link: decide how visitors get the password, and switch on the nightly reset
+
 ## Dec 28, 2026: step 22 finished
 
 **Done**
