@@ -2,6 +2,19 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 28, 2026: step 22 finished
+
+**Done**
+- The app checks Supabase's certificate. The live site and this computer have different login keys
+- 177 automated tests and 3 browser tests pass
+
+**Learned**
+- A setting changed in Vercel does nothing until the next deployment. A check in between gave a wrong "all fine": the key was refused only because the live site still had the older one. Checking again after the deployment showed it
+
+**Next**
+- Step 21: look at the log of the daily job's first runs
+- Step 23: the demo video
+
 ## Dec 26, 2026: step 7 finished
 
 **Done**

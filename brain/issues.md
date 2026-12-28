@@ -11,8 +11,6 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 | I-8 | If demo logins are public, any visitor can change the data or type rude notes | The next visitor, maybe a recruiter, sees a mess until the next morning | The nightly reset is built. Switch it on before sharing the link |
 | I-9 | Nothing stops two devices from choosing the same counter. The mockup shows "In use on another device" | Two orders could get the same number that day | Decide before the final deployment. No order is lost, because the unique ID tells them apart |
 | I-10 | `npm audit` shows 4 high warnings, all from a MySQL driver inside Prisma's command line tool | The app uses PostgreSQL and never loads that driver, but the security checklist asks for a clean audit | Checked in step 22: the code is not in the deployed app. Update when Prisma's database client reaches version 8 like its command line tool |
-| I-22 | The live site and Dev's computer use the same login key | Someone with the computer's `.env` could make a valid login for the live site | Dev puts a new `SESSION_SECRET` in Vercel |
-| I-13 | The connection to Supabase is encrypted, but the app does not check the server's certificate | Someone able to intercept the connection could pretend to be the database | Add Supabase's certificate before the final deployment |
 | I-15 | Tests need a local PostgreSQL. Docker needs more memory than this computer has free, so a temporary one is used | It can disappear after a restart, and then tests can't run on this computer. They still run on GitHub | Install PostgreSQL 17 on this computer |
 | I-16 | An order the server refuses for good stays on the counter screen, with no way to remove it | It should only happen if the counter or cashier was moved to another branch, but the banner would never go away | Leave it until it really happens. Then give the manager a way to close it |
 | I-18 | A flagged order shows the menu price now, not the price when the order arrived | After another price change the difference shown is not the original one | Save the menu total with the order if managers need the exact difference |
@@ -23,6 +21,8 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 
 | ID | Issue | Result |
 |---|---|---|
+| I-13 | The app did not check the database's certificate | It does now. A server signed by someone else, or for another address, is refused before the password is sent. Prisma's command line tool, used only for migrations from Dev's computer, still doesn't check |
+| I-22 | The live site and Dev's computer used the same login key | Each has its own since Dec 28 |
 | I-21 | After a reset the sales page is empty until someone places an order | Dev decided on Dec 26 to keep it that way |
 | I-1 | Supabase Realtime was untested with our own login tokens | It works. Dev saw an order on a phone in under 1 second on the live site |
 | I-12 | The database is in Ireland, not Mumbai, which made orders slow from Pakistan | The app now runs in Dublin next to it. A login check on the live site takes about 0.5 seconds |

@@ -10,7 +10,7 @@ It is a portfolio project with an invented restaurant and made-up data.
 |---|---|
 | ![Kitchen tickets, oldest first, with waiting times and notes in English and Urdu](docs/kitchen.png) | ![Sales today, a chart of sales by hour, low stock, best sellers and flagged orders](docs/manager.png) |
 
-**Status:** all features work, and the app is live at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app). The last checks are in progress. See the [build plan](brain/plan.md).
+**Status:** all features work, and the app is live at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app). See the [build plan](brain/plan.md).
 
 ## What it does
 
