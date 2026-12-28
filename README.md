@@ -4,6 +4,10 @@ TezKitchen is a web app for fast food restaurants with more than one branch. The
 
 It is a portfolio project with an invented restaurant and made-up data.
 
+[![Watch the demo: an order placed at the counter appears on the kitchen phone](docs/demo.png)](https://tez-kitchen.vercel.app/demo.mp4)
+
+**[Watch the demo](https://tez-kitchen.vercel.app/demo.mp4)** (84 seconds, no sound). It shows an order going from the counter to the kitchen, orders taken without internet, and the manager pages. Try the app at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app).
+
 ![The counter screen with a burger order and a note that says "No onions"](docs/counter.png)
 
 | Kitchen | Manager |
