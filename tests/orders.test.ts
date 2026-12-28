@@ -55,7 +55,8 @@ test('an order is saved with the right total, lines and cashier', async () => {
 
 test('a price sent by the browser is ignored', async () => {
   const res = await place(order([{ ...one('crispy'), unitPrice: 1 }], { total: 1 }));
-  expect(await res.json()).toMatchObject({ total: 550 });
+  // The receipt is printed from this answer, so it has the saved prices too.
+  expect(await res.json()).toMatchObject({ total: 550, items: [{ menuItemId: 'crispy', unitPrice: 550 }] });
 });
 
 test('3 burgers using 1 bun each remove 3 buns, and a note changes nothing', async () => {

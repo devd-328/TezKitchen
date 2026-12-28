@@ -76,7 +76,14 @@ function readOrder(body: unknown): NewOrder {
   };
 }
 
-const receipt = { id: true, clientOrderId: true, orderNumber: true, status: true, total: true } as const;
+const receipt = {
+  id: true,
+  clientOrderId: true,
+  orderNumber: true,
+  status: true,
+  total: true,
+  items: { select: { menuItemId: true, unitPrice: true } },
+} as const;
 
 /**
  * Finds an order that was already saved, so sending it twice returns the first one. If the cashier
