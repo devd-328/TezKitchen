@@ -13,8 +13,9 @@ A short note for each work session: what was done, what was learned and what is 
 
 - The daily job moved from Vercel's cron jobs, which are deprecated, to Schedules
 
+- Dev started the job from Vercel's Schedules page, and it answered 200
+
 **Next**
-- Step 21: start the job once from Vercel's Schedules page and look at its history
 - Step 23: the demo video
 
 ## Dec 26, 2026: step 7 finished
