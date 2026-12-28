@@ -6,7 +6,7 @@ Start here. This folder keeps what you need to remember between work sessions.
 
 **Updated:** Dec 28, 2026
 **Stage:** weeks 1 to 3 are built, ahead of the dates, except the live-update test. An order goes from the counter to the kitchen and back to Collected, and stock follows it. Managers see sales, stock and the menu. Without internet the counter still opens, takes orders and syncs them later. The app runs on a local machine with the database on Supabase. It is live at tez-kitchen.vercel.app, in Dublin.
-**Next:** the demo video of step 23 in [plan.md](plan.md). Step 21 closes when the log shows that Vercel started the daily job by itself.
+**Next:** the demo video of step 23 in [plan.md](plan.md). It is the last open step.
 
 ## Files
 
