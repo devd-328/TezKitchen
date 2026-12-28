@@ -8,7 +8,6 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 |---|---|---|---|
 | I-2 | Supabase may still pause the project despite the daily job | The portfolio link would break | Watch for the warning email, and test the link before sharing it |
 | I-4 | Clearing browser data deletes orders that haven't synced | Those orders are lost | Warn before logging out with waiting orders. Clearing data by hand can't be prevented |
-| I-8 | If demo logins are public, any visitor can change the data or type rude notes | The next visitor, maybe a recruiter, sees a mess until the next morning | The nightly reset is built. Switch it on before sharing the link |
 | I-9 | Nothing stops two devices from choosing the same counter. The mockup shows "In use on another device" | Two orders could get the same number that day | Decide before the final deployment. No order is lost, because the unique ID tells them apart |
 | I-10 | `npm audit` shows 4 high warnings, all from a MySQL driver inside Prisma's command line tool | The app uses PostgreSQL and never loads that driver, but the security checklist asks for a clean audit | Checked in step 22: the code is not in the deployed app. Update when Prisma's database client reaches version 8 like its command line tool |
 | I-15 | Tests need a local PostgreSQL. Docker needs more memory than this computer has free, so a temporary one is used | It can disappear after a restart, and then tests can't run on this computer. They still run on GitHub | Install PostgreSQL 17 on this computer |
@@ -23,6 +22,7 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 |---|---|---|
 | I-13 | The app did not check the database's certificate | It does now. A server signed by someone else, or for another address, is refused before the password is sent. Prisma's command line tool, used only for migrations from Dev's computer, still doesn't check |
 | I-22 | The live site and Dev's computer used the same login key | Each has its own since Dec 28 |
+| I-8 | Public demo logins would let any visitor change the data | The password is not public. Dev sends it to people. The nightly reset can be switched on if visitors leave a mess |
 | I-21 | After a reset the sales page is empty until someone places an order | Dev decided on Dec 26 to keep it that way |
 | I-1 | Supabase Realtime was untested with our own login tokens | It works. Dev saw an order on a phone in under 1 second on the live site |
 | I-12 | The database is in Ireland, not Mumbai, which made orders slow from Pakistan | The app now runs in Dublin next to it. A login check on the live site takes about 0.5 seconds |

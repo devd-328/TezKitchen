@@ -6,7 +6,7 @@ Start here. This folder keeps what you need to remember between work sessions.
 
 **Updated:** Dec 29, 2026
 **Stage:** version 1 is finished and live at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app). All 23 steps in [plan.md](plan.md) are done.
-**Next:** before sharing the link, decide how visitors get the password and switch on the nightly reset (I-8). Three checks in [tests.md](tests.md) need a person.
+**Next:** nothing is left to build. Three checks in [tests.md](tests.md) need a person.
 
 ## Files
 
