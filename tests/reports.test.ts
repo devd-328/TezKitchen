@@ -42,6 +42,15 @@ test('sales and the order count match the saved orders, without cancelled ones',
   expect(await report('2026-12-20')).toMatchObject({ date: '2026-12-20', isToday: false, sales: 1430, orderCount: 2 });
 });
 
+test('cash and card add up to the sales, without cancelled orders', async () => {
+  await taken('2026-12-20T13:00:00', [['crispy', 2, 550]]);
+  await taken('2026-12-20T14:00:00', [['fries', 1, 250]], { paymentType: 'CARD' });
+  await taken('2026-12-20T15:00:00', [['water', 1, 80]], { paymentType: 'CARD', status: 'COLLECTED' });
+  await taken('2026-12-20T16:00:00', [['family', 1, 2450]], { paymentType: 'CARD', status: 'CANCELLED' });
+  expect(await report('2026-12-20')).toMatchObject({ sales: 1430, cash: 1100, card: 330 });
+  expect(await report('2026-12-19')).toMatchObject({ sales: 0, cash: 0, card: 0 });
+});
+
 test('an order at 1:30 am counts toward the previous day, and the day changes at 5 am', async () => {
   await taken('2026-12-21T01:30:00', [['water', 1, 80]]);
   await taken('2026-12-21T04:59:59', [['soft', 1, 120]]);
