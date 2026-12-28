@@ -1,6 +1,6 @@
 # TezKitchen PRD
 
-Version 2 · Updated Dec 23, 2026 · Dev Das
+Version 3 · Updated Dec 29, 2026 · Dev Das
 
 ## Overview
 
@@ -25,6 +25,8 @@ Version 1 is successful when all of these work in a live demo:
 
 **Not in version 1:** online card payments, a customer app, home delivery, supplier orders, staff attendance, tax reports, paid add-ons (such as extra cheese), deals where the customer can swap items, stock change history. Payment is only recorded, not processed.
 
+**Version 1.1** makes the counter a complete point of sale: cash change (C9), a printed receipt (C10), and cash and card totals (M6). It needs no database change. Still left out: shifts and counting the cash drawer, refunds, discounts, and official tax invoices.
+
 ## Users and roles
 
 Each user belongs to one branch and only sees that branch's data.
@@ -37,7 +39,7 @@ Each user belongs to one branch and only sees that branch's data.
 
 ## Features
 
-All features are needed for version 1, except M4, which can wait if time runs short.
+All features are needed for version 1, except M4, which can wait if time runs short. C9, C10 and M6 belong to version 1.1.
 
 ### Login
 
@@ -59,6 +61,8 @@ All features are needed for version 1, except M4, which can wait if time runs sh
 | C6 | Add a note to an item | "No onions" is saved with that item, and one plain burger and one with a note stay as separate lines |
 | C7 | Finish an offline order | Cashier can mark a waiting order Collected or Cancelled, and that status syncs with it |
 | C8 | Sell simple deals | A deal is one menu item with one price, and selling it reduces the stock for everything in it |
+| C9 | Work out the change | Cashier can type the cash received and sees the change. An amount below the total can't be placed. The field can stay empty |
+| C10 | Print a receipt | After an order is placed, one button prints it with the branch, order number, time, cashier, items, total, payment and change. It works offline |
 
 ### Kitchen screen
 
@@ -86,6 +90,7 @@ All features are needed for version 1, except M4, which can wait if time runs sh
 | M3 | Change item availability | The counter screen updates for that branch |
 | M4 | Show sales by hour | A simple bar chart shows the busy hours, in order from 12 pm to 3 am |
 | M5 | Show flagged orders | Offline orders whose price didn't match the menu are listed |
+| M6 | Split sales by payment | Cash and card sales for the chosen day add up to the total sales |
 
 ## Order flow and rules
 
@@ -115,6 +120,12 @@ Offline:  Waiting in the browser → syncs as New, Collected or Cancelled
 
 - For online orders, the server works out the price. It ignores any price sent by the browser.
 - An offline order keeps the price the customer was shown. If it differs from the current menu, the order is saved and flagged for the manager.
+
+### Payment rules
+
+- The cash received is only a help for the cashier. It is not saved with the order.
+- After an online order, the change and the receipt use the server's prices, because those are what was saved.
+- The receipt is not a tax invoice.
 
 ### Offline rules
 
