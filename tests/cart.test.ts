@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { addToCart, cartTotal, changeQuantity, countPieces, setNote, type CartLine } from '../src/lib/cart.ts';
+import { addToCart, cartTotal, cashChange, changeQuantity, countPieces, setNote, type CartLine } from '../src/lib/cart.ts';
 
 const line = (itemId: string, quantity = 1, note = ''): CartLine => ({ itemId, note, quantity });
 const prices = new Map([['crispy', 550], ['fries', 250], ['solo', 850]]);
@@ -33,4 +33,10 @@ test('the total is right for several items and quantities, and a deal has one pr
   const lines = [line('crispy', 2), line('crispy', 1, 'No mayo'), line('fries', 3), line('solo')];
   expect(countPieces(lines)).toBe(7);
   expect(cartTotal(lines, prices)).toBe(2 * 550 + 550 + 3 * 250 + 850);
+});
+
+test('the change is what is left of the cash, and too little cash is never shown as change', () => {
+  expect(cashChange(1000, 800)).toEqual({ label: 'Change', amount: 200 });
+  expect(cashChange(800, 800)).toEqual({ label: 'Change', amount: 0 });
+  expect(cashChange(500, 800)).toEqual({ label: 'Still to pay', amount: 300 });
 });
