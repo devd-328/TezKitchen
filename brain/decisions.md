@@ -4,6 +4,9 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 29, 2026 | The browser prints the receipt, not a printer package | It works with any printer the device knows, and without internet | The cashier sees the browser's print window each time, and the cash drawer can't be opened |
+| Dec 29, 2026 | The cash received is not saved | The total and the payment type are enough for the reports, and the database stays the same | A dispute about the change can't be looked up later |
+| Dec 29, 2026 | A receipt can be printed only until the next order starts | It covers the normal case without a new screen | No reprint later. That would be a button in Open orders |
 | Dec 29, 2026 | The demo password is not shown on the site. Dev sends it to people | Only invited people can change the data, so the nightly reset is less urgent | A recruiter who finds the link alone can watch the video but not log in |
 | Dec 29, 2026 | The demo video has captions and no voice | It is understood without sound, which is how most people see it on GitHub and LinkedIn | It doesn't show Dev explaining the project. A version with Dev's own voice would be stronger for interviews |
 | Dec 28, 2026 | The daily job uses Vercel's Schedules | Vercel now calls cron jobs deprecated. Schedules keeps a history of every run and can be started by hand | It is still in beta |

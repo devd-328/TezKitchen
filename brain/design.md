@@ -88,11 +88,15 @@ White text on a coloured label.
 │ └────────┘ └────────┘ └──────┘ │                  │
 │                                │ Total   Rs 1,350 │
 │                                │ [Cash|Card]      │
+│                                │ Cash [    1500 ] │
+│                                │   Change Rs 150  │
 │                                │ [ Place order  ] │
 └────────────────────────────────┴──────────────────┘
 ```
 
 - The header switches between "New order" and "Open orders". Open orders is where the cashier cancels a New order or marks a Ready one collected. While offline it lists the orders waiting to sync.
+- The change appears while the cashier types the cash, and again after the order is placed, next to "Print receipt".
+- The printed receipt is black on white, 72 mm wide, with the order number as the largest text.
 - Open orders are in three columns: Ready, Preparing and New.
 - An "All" category comes first, because the 10 items fit on one screen. Deals are twice as wide, so the grid has no gaps.
 - Choosing a category makes its items large and keeps the rest of the menu below in small buttons, so adding fries to a burger never needs a second category tap.
@@ -112,7 +116,7 @@ White text on a coloured label.
 
 ### Manager (laptop or tablet)
 
-- The top row shows today's sales, order count and low-stock count.
+- The top row shows today's sales, the cash and card parts, order count and low-stock count.
 - Below it: low stock, best sellers, flagged orders and sales by hour.
 - Stock and Menu are separate pages in the header, for stock changes (S3) and item availability (M3).
 

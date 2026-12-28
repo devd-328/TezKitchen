@@ -22,6 +22,8 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] An unavailable item is refused online
 - [x] A burger with a note and one without stay as separate lines
 - [x] An old order keeps its price after the menu changes
+- [x] The change is right, and too little cash can't be placed
+- [x] The receipt shows the saved prices, and nothing else on the screen is printed
 
 ### Stock
 
@@ -70,6 +72,7 @@ Most tests should be API tests, because the most important rules live in the API
 ### Reports
 
 - [x] Sales leave out cancelled orders
+- [x] Cash and card add up to the sales
 - [x] An order at 1:30 am counts toward the previous day
 - [x] Orders at 4:59 am and 5:00 am land on different sales days
 - [x] A late offline order counts on the day it was placed
@@ -80,3 +83,4 @@ Most tests should be API tests, because the most important rules live in the API
 - [ ] Turn Wi-Fi off, take orders, turn it on and watch them sync
 - [ ] Someone new places a 3-item order in under 30 seconds
 - [ ] The kitchen screen is readable from 2 metres
+- [ ] A receipt comes out right on a real 80 mm printer

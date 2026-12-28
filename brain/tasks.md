@@ -38,3 +38,9 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [x] Final deployment and a run-through on two devices
 - [x] README with setup steps and a diagram
 - [x] Demo video (84 seconds)
+
+## Version 1.1: point of sale
+
+- [x] Cash received and change (C9)
+- [x] Print a receipt (C10)
+- [x] Cash and card totals (M6)

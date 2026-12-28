@@ -15,10 +15,13 @@ Group changes under Added, Changed, Fixed or Removed. Newest version first.
 - The counter screen shows the branch's menu by category, with unavailable items greyed out.
 - Tap items to build an order, change quantities and add a note for the kitchen in English or Urdu.
 - Place an order with cash or card. It gets a number such as A-014, and stock goes down.
+- Type the cash received to see the change. An order can't be placed while the cash is too little.
+- Print a receipt after an order, with or without internet.
 - If there isn't enough stock, the order is refused and the cashier sees which ingredient is short.
 - If the internet drops, orders are saved on the device and sent by themselves later, never twice. A banner shows how many are waiting, and Open orders lists them.
 - The counter page opens and refreshes without internet, with the last saved menu.
 - Managers see the day's sales, order count, best sellers and offline orders with a wrong price, for today or any earlier day.
+- Managers see how much of the day's sales was cash and how much was card.
 - A chart shows the day's sales by hour, from 12 pm to 3 am.
 - Managers can turn a menu item off, and the counters stop selling it within 30 seconds.
 - Managers have a stock page. They enter deliveries and waste, and see which ingredients are low.
