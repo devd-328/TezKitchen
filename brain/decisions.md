@@ -4,6 +4,7 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 29, 2026 | The demo password is not shown on the site. Dev sends it to people | Only invited people can change the data, so the nightly reset is less urgent | A recruiter who finds the link alone can watch the video but not log in |
 | Dec 29, 2026 | The demo video has captions and no voice | It is understood without sound, which is how most people see it on GitHub and LinkedIn | It doesn't show Dev explaining the project. A version with Dev's own voice would be stronger for interviews |
 | Dec 28, 2026 | The daily job uses Vercel's Schedules | Vercel now calls cron jobs deprecated. Schedules keeps a history of every run and can be started by hand | It is still in beta |
 | Dec 28, 2026 | Supabase's root certificate is kept as text in the code | It is public, and this way it can't be missing from a deployment. A test warns a year before it runs out in 2031 | It must be replaced by hand when Supabase changes it |
