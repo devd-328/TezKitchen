@@ -92,8 +92,12 @@ test('orders placed during a reset never leave the stock wrong', async () => {
 });
 
 test('Vercel calls the address that exists, once a day, while the restaurant is closed', async () => {
-  const { crons } = JSON.parse(readFileSync('vercel.json', 'utf8'));
-  // 1 am UTC is 6 am in Pakistan: after 3 am, and after the sales day changed at 5.
-  expect(crons).toEqual([{ path: '/api/daily', schedule: '0 1 * * *' }]);
-  expect((await api(crons[0].path, { headers: { authorization: `Bearer ${SECRET}` } })).status).toBe(200);
+  const { schedules, crons } = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  // After closing at 3 am, and after the sales day changed at 5. Our address answers GET, but Vercel's default is POST.
+  expect(schedules).toEqual({
+    daily: { schedule: '0 6 * * *', timezone: 'Asia/Karachi', path: '/api/daily', requestMethod: 'GET' },
+  });
+  // With an old cron job as well, everything would run twice.
+  expect(crons).toBeUndefined();
+  expect((await api(schedules.daily.path, { headers: { authorization: `Bearer ${SECRET}` } })).status).toBe(200);
 });
