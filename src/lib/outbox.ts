@@ -20,7 +20,12 @@ export type WaitingOrder = {
   isSaved?: boolean;
 };
 
-export type Placed = { clientOrderId: string; orderNumber: string; total: number };
+export type Placed = {
+  clientOrderId: string;
+  orderNumber: string;
+  total: number;
+  items: { menuItemId: string; unitPrice: number }[];
+};
 export type Connection = 'ok' | 'offline' | 'login';
 
 export type Outbox = {
