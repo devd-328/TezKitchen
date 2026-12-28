@@ -55,6 +55,14 @@ export function Today() {
             <span>{dayText(data.date)}, 5 am to 5 am. Cancelled orders are left out.</span>
             <div className={styles.tiles}>
               <div>
+                <strong className={styles.money}>{rupees(data.cash)}</strong>
+                cash
+              </div>
+              <div>
+                <strong className={styles.money}>{rupees(data.card)}</strong>
+                card
+              </div>
+              <div>
                 <strong>{data.orderCount.toLocaleString('en-US')}</strong>
                 {data.orderCount === 1 ? 'order' : 'orders'}
               </div>

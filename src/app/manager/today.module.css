@@ -73,6 +73,11 @@
   line-height: 1.2;
 }
 
+/* Smaller than the counts, so a long amount still fits. */
+.tiles .money {
+  font-size: 26px;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

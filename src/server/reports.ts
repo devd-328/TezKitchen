@@ -27,7 +27,7 @@ reports.get('/daily', allow('MANAGER'), async (req, res) => {
   const sold = { branchId, placedAt: within, status: { not: 'CANCELLED' as const } };
 
   const [orders, best, flagged] = await Promise.all([
-    db.order.findMany({ where: sold, select: { placedAt: true, total: true } }),
+    db.order.findMany({ where: sold, select: { placedAt: true, total: true, paymentType: true } }),
     db.orderItem.groupBy({
       by: ['menuItemId'],
       where: { order: sold },
@@ -54,9 +54,11 @@ reports.get('/daily', allow('MANAGER'), async (req, res) => {
     select: { id: true, name: true },
   });
 
-  // The total and the hours come from the same orders, so the bars always add up to the total.
+  // The total, the hours and the payments come from the same orders, so the parts always add up to the total.
   const hours = new Map<number, number>();
-  for (const { placedAt, total } of orders) {
+  const paid = { CASH: 0, CARD: 0 };
+  for (const { placedAt, total, paymentType } of orders) {
+    paid[paymentType] += total;
     const hour = Math.floor((placedAt.getTime() - day.getTime()) / HOUR_MS);
     hours.set(hour, (hours.get(hour) ?? 0) + total);
   }
@@ -65,6 +67,8 @@ reports.get('/daily', allow('MANAGER'), async (req, res) => {
     date: salesDay(day),
     isToday: salesDay(day) === salesDay(new Date()),
     sales: orders.reduce((sum, { total }) => sum + total, 0),
+    cash: paid.CASH,
+    card: paid.CARD,
     orderCount: orders.length,
     hours: [...hours].map(([hour, sales]) => ({ hour, sales })),
     best: best.map(({ menuItemId, _sum }) => ({

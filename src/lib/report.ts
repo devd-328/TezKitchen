@@ -8,6 +8,9 @@ export type DailyReport = {
   date: string;
   isToday: boolean;
   sales: number;
+  /** The two parts of `sales` */
+  cash: number;
+  card: number;
   orderCount: number;
   /** Sales by hour since the sales day began at 5 am. Hours without sales are left out. */
   hours: HourSales[];
