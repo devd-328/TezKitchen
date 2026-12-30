@@ -7,12 +7,13 @@ A short note for each work session: what was done, what was learned and what is 
 **Done**
 - A new 102-second demo video and new counter and manager pictures. They show the change, the receipt, and cash and card totals. The kitchen picture stayed, because that screen did not change
 - The GitHub page has topics, so people can find the project
+- The nightly reset is switched on in the Vercel settings, so every visitor finds a clean demo
 
 **Learned**
 - The receipt in the video is the app's own print layout, captured in Chrome and placed over the counter. It is not a photo of paper
 
 **Not done**
-- The nightly reset is not on yet. It needs `RESET_DEMO` set to `on` in the Vercel settings, and a new deployment
+- The first nightly reset has not run yet. Check on Dec 31 after 6 am that the old orders are gone
 - The four checks in [tests.md](tests.md) still need a person
 
 ## Dec 29, 2026: version 1.1, steps 24 to 26

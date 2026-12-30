@@ -22,7 +22,7 @@ Risks, untested ideas and things blocking us. Broken features go in [bugs.md](bu
 |---|---|---|
 | I-13 | The app did not check the database's certificate | It does now. A server signed by someone else, or for another address, is refused before the password is sent. Prisma's command line tool, used only for migrations from Dev's computer, still doesn't check |
 | I-22 | The live site and Dev's computer used the same login key | Each has its own since Dec 28 |
-| I-8 | Public demo logins would let any visitor change the data | The password is not public. Dev sends it to people. The nightly reset can be switched on if visitors leave a mess |
+| I-8 | Public demo logins would let any visitor change the data | The password is not public. Dev sends it to people. The nightly reset is on since Dec 30 |
 | I-21 | After a reset the sales page is empty until someone places an order | Dev decided on Dec 26 to keep it that way |
 | I-1 | Supabase Realtime was untested with our own login tokens | It works. Dev saw an order on a phone in under 1 second on the live site |
 | I-12 | The database is in Ireland, not Mumbai, which made orders slow from Pakistan | The app now runs in Dublin next to it. A login check on the live site takes about 0.5 seconds |
