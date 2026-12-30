@@ -44,3 +44,4 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [x] Cash received and change (C9)
 - [x] Print a receipt (C10)
 - [x] Cash and card totals (M6)
+- [x] New demo video and pictures that show version 1.1
