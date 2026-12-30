@@ -6,13 +6,13 @@ It is a portfolio project with an invented restaurant and made-up data.
 
 [![Watch the demo: an order placed at the counter appears on the kitchen phone](docs/demo.png)](https://tez-kitchen.vercel.app/demo.mp4)
 
-**[Watch the demo](https://tez-kitchen.vercel.app/demo.mp4)** (84 seconds, no sound). It shows an order going from the counter to the kitchen, orders taken without internet, and the manager pages. Try the app at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app).
+**[Watch the demo](https://tez-kitchen.vercel.app/demo.mp4)** (102 seconds, no sound). It shows an order going from the counter to the kitchen, the change and receipt, orders taken without internet, and the manager pages. Try the app at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app).
 
-![The counter screen with a burger order and a note that says "No onions"](docs/counter.png)
+![The counter screen with a burger order, a note that says "No onions", and the change from Rs 2,000](docs/counter.png)
 
 | Kitchen | Manager |
 |---|---|
-| ![Kitchen tickets, oldest first, with waiting times and notes in English and Urdu](docs/kitchen.png) | ![Sales today, a chart of sales by hour, low stock, best sellers and flagged orders](docs/manager.png) |
+| ![Kitchen tickets, oldest first, with waiting times and notes in English and Urdu](docs/kitchen.png) | ![Sales today with cash and card totals, a chart of sales by hour, low stock, best sellers and flagged orders](docs/manager.png) |
 
 **Status:** all features work, and the app is live at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app). See the [build plan](brain/plan.md).
 
