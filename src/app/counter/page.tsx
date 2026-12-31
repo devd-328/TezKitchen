@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { requireRole } from '../../server/page.ts';
+import { requireBranchRole } from '../../server/page.ts';
 import { CounterScreen } from './counter-screen.tsx';
 
 export const metadata: Metadata = { title: 'Counter · TezKitchen' };
 
 export default async function CounterPage() {
-  const user = await requireRole('CASHIER', 'MANAGER');
+  const user = await requireBranchRole('CASHIER', 'MANAGER');
   return (
     <CounterScreen
       userId={user.id}

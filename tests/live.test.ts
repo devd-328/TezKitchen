@@ -57,6 +57,11 @@ const patch = (path: string, body: unknown, name: string) => api(path, { ...post
 const access = async (name: string) => (await api('/api/realtime/token', { headers: who[name] })).json();
 const claims = (token: string) => JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString());
 
+test('head office gets no channel, so its page never tries to connect', async () => {
+  const res = await api('/api/realtime/token', { headers: await loginAs(api, 'zara') });
+  expect([res.status, await res.text()]).toEqual([204, '']);
+});
+
 test('every role gets a 1-hour token for its own branch, signed with our key', async () => {
   for (const [name, branch] of [['sana', 'lahore'], ['imran', 'lahore'], ['bilal', 'lahore'], ['ayesha', 'karachi']] as const) {
     const { token, topic, seconds } = await access(name);

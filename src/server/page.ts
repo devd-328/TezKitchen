@@ -13,3 +13,11 @@ export async function requireRole(...roles: Role[]) {
   if (!roles.includes(user.role)) redirect(HOME[user.role]);
   return user;
 }
+
+/** The same, for the screens of one branch. */
+export async function requireBranchRole(...roles: Role[]) {
+  const user = await requireRole(...roles);
+  const { branchId, branch } = user;
+  if (branchId === null || branch === null) redirect(HOME[user.role]);
+  return { ...user, branchId, branch };
+}

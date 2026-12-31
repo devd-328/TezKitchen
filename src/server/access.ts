@@ -1,5 +1,6 @@
 import type { Request, RequestHandler, Response } from 'express';
 import type { Role } from '../generated/prisma/enums.ts';
+import { Refused } from './refused.ts';
 import { findUser, SESSION_COOKIE, type SessionUser } from './session.ts';
 
 /** Refuses changes sent from another website, as a second layer behind the SameSite cookie. */
@@ -31,5 +32,18 @@ export const allow =
     }
   };
 
-/** The branch always comes from here, never from the request. */
-export const currentUser = (res: Response) => res.locals.user as SessionUser;
+/** Whoever is logged in, with or without a branch. */
+export const anyUser = (res: Response) => res.locals.user as SessionUser;
+
+export type BranchUser = SessionUser & { branchId: string };
+const hasBranch = (user: SessionUser): user is BranchUser => user.branchId !== null;
+
+/**
+ * The branch always comes from here, never from the request. Head office has none and is refused, because
+ * Prisma skips a filter without a value, and the answer would then hold every branch's data.
+ */
+export function currentUser(res: Response) {
+  const user = anyUser(res);
+  if (!hasBranch(user)) throw new Refused(403, 'Your role can’t do this.');
+  return user;
+}

@@ -1,6 +1,6 @@
 # TezKitchen PRD
 
-Version 3 · Updated Dec 29, 2026 · Dev Das
+Version 4 · Updated Dec 31, 2026 · Dev Das
 
 ## Overview
 
@@ -27,19 +27,22 @@ Version 1 is successful when all of these work in a live demo:
 
 **Version 1.1** makes the counter a complete point of sale: cash change (C9), a printed receipt (C10), and cash and card totals (M6). It needs no database change. Still left out: shifts and counting the cash drawer, refunds, discounts, and official tax invoices.
 
+**Version 1.2** adds a head office page that compares all branches (H1 to H3). It is view only. Still left out: opening one branch's full day, changing stock or the menu from head office, date ranges, exports, and adding branches.
+
 ## Users and roles
 
-Each user belongs to one branch and only sees that branch's data.
+Each user belongs to one branch and only sees that branch's data. Head office is the one exception: it belongs to no branch and sees a summary of all of them.
 
 | Role | What they need | What they can do |
 |---|---|---|
 | Cashier | Take orders quickly without mistakes | Place orders, cancel new orders, mark orders collected |
 | Kitchen staff | Know what to cook next | See live orders, mark them Preparing or Ready |
 | Manager | Know how the branch is doing | See reports, edit stock, change item availability, do everything a cashier can |
+| Head office | Know which branch needs attention | Compare all branches for a day. Can't change anything |
 
 ## Features
 
-All features are needed for version 1, except M4, which can wait if time runs short. C9, C10 and M6 belong to version 1.1.
+All features are needed for version 1, except M4, which can wait if time runs short. C9, C10 and M6 belong to version 1.1, and H1 to H3 to version 1.2.
 
 ### Login
 
@@ -91,6 +94,14 @@ All features are needed for version 1, except M4, which can wait if time runs sh
 | M4 | Show sales by hour | A simple bar chart shows the busy hours, in order from 12 pm to 3 am |
 | M5 | Show flagged orders | Offline orders whose price didn't match the menu are listed |
 | M6 | Split sales by payment | Cash and card sales for the chosen day add up to the total sales |
+
+### Head office page
+
+| ID | Requirement | Done when |
+|---|---|---|
+| H1 | Compare all branches | Sales, cash, card, orders and flagged orders of each branch match its own manager page for the same sales day |
+| H2 | See low stock everywhere | Each branch lists what is low now, whichever day is chosen |
+| H3 | Look only | Head office is refused at every address that belongs to one branch, and can't change anything |
 
 ## Order flow and rules
 
@@ -211,7 +222,7 @@ Open kitchen screens call the API every 30 seconds, so close them after a demo. 
 |---|---|
 | Branch | id, name, city |
 | Counter | id, branchId, code |
-| User | id, name, email, passwordHash, role, branchId |
+| User | id, name, email, passwordHash, role, branchId (empty only for head office) |
 | MenuItem | id, name, category, price, position, contents |
 | BranchMenuItem | branchId, menuItemId, isAvailable |
 | Order | id, clientOrderId (unique), orderNumber, branchId, counterId, cashierId, status, paymentType, total, isOffline, priceFlagged, placedAt, syncedAt |
@@ -239,9 +250,10 @@ Open kitchen screens call the API every 30 seconds, so close them after a demo. 
 | GET /stock | See stock and alerts | Manager |
 | PATCH /stock/:ingredientId | Add or remove stock | Manager |
 | GET /reports/daily | Sales, best sellers and sales by hour | Manager |
+| GET /reports/branches | Compare all branches for a day | Head office |
 | GET /realtime/token | Get a token for the branch's live channel | All roles |
 
-Live events are `order:new`, `order:updated` and `menu:updated`. The manager pages reload on each of them, so a low-stock alert needs no event of its own.
+Live events are `order:new`, `order:updated` and `menu:updated`. The manager pages reload on each of them, so a low-stock alert needs no event of its own. Head office gets no live channel, because each one belongs to a branch. Its page reloads every 30 seconds.
 
 ## Four-week plan
 
@@ -252,7 +264,7 @@ Live events are `order:new`, `order:updated` and `menu:updated`. The manager pag
 | 3 | Offline orders, stock page, manager page | 10 offline orders sync without duplicates |
 | 4 | Testing, final deployment, README, demo video | The live link works and a 2-minute video shows the full flow |
 
-Sample data: 2 branches in Pakistan, 2 counters per branch, 10 menu items (2 of them deals), and one cashier, kitchen and manager login for each branch.
+Sample data: 2 branches in Pakistan, 2 counters per branch, 10 menu items (2 of them deals), one cashier, kitchen and manager login for each branch, and one head office login.
 
 If week 3 runs late, drop M4 first. Keep offline orders, because they make the project stand out.
 

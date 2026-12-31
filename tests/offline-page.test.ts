@@ -47,7 +47,7 @@ test('a working server always wins over the saved copy, also when it asks for a 
 
 test('manager pages, the kitchen, the login and the API are never touched', async () => {
   const open = worker(down);
-  for (const path of ['/manager', '/manager/stock', '/kitchen', '/login', '/', '/counter/x']) {
+  for (const path of ['/manager', '/manager/stock', '/head-office', '/kitchen', '/login', '/', '/counter/x']) {
     expect(await open(path), path).toBe('untouched');
   }
   for (const path of ['/api/menu', '/api/orders', '/api/reports/daily', '/counter']) {

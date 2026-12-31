@@ -4,11 +4,10 @@ import type { OrderStatus } from '../generated/prisma/enums.ts';
 import { MAX_NOTE, MAX_QUANTITY } from '../lib/cart.ts';
 import type { OpenOrders } from '../lib/open-orders.ts';
 import { STATUS_NAME, STEPS } from '../lib/order-status.ts';
-import { allow, currentUser } from './access.ts';
+import { allow, currentUser, type BranchUser } from './access.ts';
 import { db } from './db.ts';
 import { announce } from './live.ts';
 import { Refused } from './refused.ts';
-import type { SessionUser } from './session.ts';
 
 const MAX_LINES = 50;
 /** Far above any menu price, and low enough that a total always fits in the database. */
@@ -89,7 +88,7 @@ const receipt = {
  * Finds an order that was already saved, so sending it twice returns the first one. If the cashier
  * finished it in the meantime, that is applied to the saved one.
  */
-async function findSaved(user: SessionUser, { clientOrderId, offline }: NewOrder) {
+async function findSaved(user: BranchUser, { clientOrderId, offline }: NewOrder) {
   const saved = await db.order.findUnique({
     where: { clientOrderId },
     select: { ...receipt, branchId: true },
@@ -107,7 +106,7 @@ async function findSaved(user: SessionUser, { clientOrderId, offline }: NewOrder
  * An offline order is accepted without checking stock or availability, because the customer has already
  * paid. It keeps the price the customer saw, and is flagged if that is not today's price.
  */
-export async function placeOrder(user: SessionUser, body: unknown) {
+export async function placeOrder(user: BranchUser, body: unknown) {
   const order = readOrder(body);
   const { offline } = order;
   const { branchId } = user;
@@ -248,7 +247,7 @@ async function returnStock(tx: Prisma.TransactionClient, branchId: string, order
     WHERE s."branchId" = ${branchId} AND s."ingredientId" = n."ingredientId"`;
 }
 
-export async function moveOrder(user: SessionUser, id: string, status: unknown) {
+export async function moveOrder(user: BranchUser, id: string, status: unknown) {
   const step = typeof status === 'string' && Object.hasOwn(STEPS, status) ? STEPS[status as OrderStatus] : undefined;
   if (!step) throw new Refused(400, 'An order can’t be moved to that status.');
   if (!step.roles.includes(user.role)) throw new Refused(403, 'Your role can’t do this.');
