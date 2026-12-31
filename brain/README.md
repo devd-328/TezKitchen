@@ -6,7 +6,7 @@ Start here. This folder keeps what you need to remember between work sessions.
 
 **Updated:** Dec 31, 2026
 **Stage:** versions 1, 1.1 and 1.2 are finished and live at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app). All 30 steps in [plan.md](plan.md) are done.
-**Next:** nothing is left to build. Three checks in [tests.md](tests.md) need a person.
+**Next:** nothing is left to build. Four checks in [tests.md](tests.md) need a person.
 
 ## Files
 
