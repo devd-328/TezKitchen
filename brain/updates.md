@@ -6,6 +6,7 @@ A short note for each work session: what was done, what was learned and what is 
 
 **Done**
 - A head office role, a report that compares all branches, and its page
+- It is live: the migrations ran, and Dev logged in as head office on the live site
 - 185 automated tests and 4 browser tests pass
 - The first nightly reset ran on the live site at 6 am. The three old orders are gone
 
@@ -14,7 +15,6 @@ A short note for each work session: what was done, what was learned and what is 
 - PostgreSQL can't use a new role in the same transaction that adds it, so the rule about it has its own migration
 
 **Not done**
-- The live database doesn't have the migrations or the head office login yet
 - Only tried with two branches, not with 150
 
 ## Dec 30, 2026: ready to share
