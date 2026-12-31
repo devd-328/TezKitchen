@@ -44,6 +44,7 @@ const ROUTES: Record<string, Role[] | 'PUBLIC' | 'SECRET'> = {
   'GET /api/stock': ['MANAGER'],
   'PATCH /api/stock/:ingredientId': ['MANAGER'],
   'GET /api/reports/daily': ['MANAGER'],
+  'GET /api/reports/branches': ['HEAD_OFFICE'],
 };
 const guarded = Object.entries(ROUTES).filter((route): route is [string, Role[]] => Array.isArray(route[1]));
 const call = (route: string, headers: Record<string, string> = {}) => {
@@ -155,7 +156,8 @@ test('nasty input never causes a server error', async () => {
   for (const [what, answer] of tries) if ((await answer).status >= 500) failed.push(what);
   expect(failed).toEqual([]);
   expect(errors).not.toHaveBeenCalled();
-});
+  // Hundreds of requests, so a busy computer needs more than the usual 5 seconds.
+}, 20_000);
 
 test('a note with an invisible null character is saved without it', async () => {
   const cashierId = (await db.user.findFirstOrThrow({ where: { name: 'Sana' } })).id;

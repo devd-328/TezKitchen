@@ -1,4 +1,5 @@
 import type { OrderStatus } from '../generated/prisma/enums.ts';
+import type { StockRow } from './stock.ts';
 
 export type HourSales = { hour: number; sales: number };
 
@@ -25,6 +26,23 @@ export type DailyReport = {
     menuTotal: number;
   }[];
 };
+
+/** One branch in the head office report. */
+export type BranchDay = {
+  id: string;
+  name: string;
+  sales: number;
+  /** The two parts of `sales` */
+  cash: number;
+  card: number;
+  orderCount: number;
+  flaggedCount: number;
+  /** What is low now, whichever day was asked for */
+  low: StockRow[];
+};
+
+/** One sales day of every branch, best sales first. */
+export type BranchesReport = { date: string; isToday: boolean; branches: BranchDay[] };
 
 /** "2026-12-25" becomes "Fri, Dec 25". */
 export const dayText = (date: string) =>

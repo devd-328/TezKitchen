@@ -1,18 +1,21 @@
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeAll, expect, test } from 'vitest';
-import { dayText, hourBars, hourName, timeText, type DailyReport } from '../src/lib/report.ts';
+import { dayText, hourBars, hourName, timeText, type BranchesReport, type DailyReport } from '../src/lib/report.ts';
+import { isLow, type StockRow } from '../src/lib/stock.ts';
 import { db } from '../src/server/db.ts';
 import { loginAs, post, useApi } from './server.ts';
 
 const api = useApi();
 const who: Record<string, { cookie: string }> = {};
 let sanaId: string;
+let hiraId: string;
 let startingStock: Awaited<ReturnType<typeof db.branchStock.findMany>>;
 
 beforeAll(async () => {
   await db.loginLimit.deleteMany();
   startingStock = await db.branchStock.findMany();
-  for (const name of ['sana', 'imran', 'bilal', 'ayesha', 'hira']) who[name] = await loginAs(api, name);
+  for (const name of ['sana', 'imran', 'bilal', 'ayesha', 'hira', 'zara']) who[name] = await loginAs(api, name);
+  hiraId = (await db.user.findUniqueOrThrow({ where: { email: 'hira@tezkitchen.example' } })).id;
   sanaId = (await db.user.findUniqueOrThrow({ where: { email: 'sana@tezkitchen.example' } })).id;
 });
 afterEach(async () => {
@@ -23,15 +26,17 @@ afterEach(async () => {
 
 type Line = [menuItemId: string, quantity: number, unitPrice: number];
 /** Sends an order that was taken offline at a chosen time in Pakistan. */
-async function taken(time: string, lines: Line[] = [['crispy', 1, 550]], more = {}) {
+async function taken(time: string, lines: Line[] = [['crispy', 1, 550]], more = {}, name = 'sana') {
   const res = await api('/api/orders', post({
     clientOrderId: randomUUID(), counterId: 'lahore-A', orderNumber: 'A-001', paymentType: 'CASH', isOffline: true,
     cashierId: sanaId, placedAt: new Date(`${time}+05:00`).toISOString(),
     items: lines.map(([menuItemId, quantity, unitPrice]) => ({ menuItemId, quantity, unitPrice })),
     ...more,
-  }, who.sana));
+  }, who[name]));
   expect(res.status).toBe(201);
 }
+const takenInKarachi = (time: string, lines: Line[], more = {}) =>
+  taken(time, lines, { counterId: 'karachi-A', cashierId: hiraId, ...more }, 'hira');
 const report = async (date = '', name = 'bilal') =>
   (await (await api(`/api/reports/daily${date && `?date=${date}`}`, { headers: who[name] })).json()) as DailyReport;
 
@@ -124,6 +129,41 @@ test('a manager sees only their own branch, and nobody else sees a report', asyn
 
 test.each(['yesterday', '2026-02-30', '2026-13-01', '2026-12-20T00:00:00Z', ''])('the date "%s" is refused', async (date) => {
   expect((await api(`/api/reports/daily?date=${date}`, { headers: who.bilal })).status).toBe(400);
+});
+
+const branches = async (date = '') =>
+  (await (await api(`/api/reports/branches${date && `?date=${date}`}`, { headers: who.zara })).json()) as BranchesReport;
+
+test('head office sees the same numbers as each branch’s own manager, best sales first', async () => {
+  await taken('2026-12-20T05:00:00', [['water', 1, 80]]);
+  await taken('2026-12-20T13:00:00', [['crispy', 1, 500]], { paymentType: 'CARD' });
+  await taken('2026-12-20T14:00:00', [['family', 1, 2450]], { status: 'CANCELLED' });
+  await taken('2026-12-21T05:00:00', [['family', 1, 2450]]);
+  await takenInKarachi('2026-12-21T04:59:59', [['double', 2, 750]]);
+  await takenInKarachi('2026-12-20T15:00:00', [['fries', 1, 250]], { paymentType: 'CARD' });
+
+  const { date, isToday, branches: rows } = await branches('2026-12-20');
+  expect({ date, isToday }).toEqual({ date: '2026-12-20', isToday: false });
+  expect(rows.map(({ name, sales }) => [name, sales])).toEqual([['Karachi', 1750], ['Lahore', 580]]);
+  for (const [id, manager] of [['lahore', 'bilal'], ['karachi', 'ayesha']] as const) {
+    const { sales, cash, card, orderCount, flagged } = await report('2026-12-20', manager);
+    const stock = (await (await api('/api/stock', { headers: who[manager] })).json()) as StockRow[];
+    const { name: _, ...row } = rows.find((branch) => branch.id === id) ?? { name: '' };
+    expect(row).toEqual({ id, sales, cash, card, orderCount, flaggedCount: flagged.length, low: stock.filter(isLow) });
+  }
+  expect(rows.map((row) => row.flaggedCount)).toEqual([0, 1]);
+});
+
+test('a branch without orders is listed, and low stock is what is low now', async () => {
+  const at = (branchId: string, quantity: number) => ({ where: { branchId, ingredientId: 'bun' }, data: { quantity } });
+  await db.branchStock.updateMany(at('karachi', 15));
+  await db.branchStock.updateMany(at('lahore', 16));
+  const { branches: rows } = await branches('2026-12-19');
+  expect(rows.map(({ name, sales, orderCount, low }) => [name, sales, orderCount, low.map((item) => item.name)])).toEqual([
+    ['Karachi', 0, 0, ['Burger buns']], ['Lahore', 0, 0, []],
+  ]);
+  expect((await branches()).isToday).toBe(true);
+  expect((await api('/api/reports/branches?date=2026-02-30', { headers: who.zara })).status).toBe(400);
 });
 
 test('days and times are written for Pakistan', () => {

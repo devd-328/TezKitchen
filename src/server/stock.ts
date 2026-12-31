@@ -4,9 +4,9 @@ import { allow, currentUser } from './access.ts';
 import { db } from './db.ts';
 import { Refused } from './refused.ts';
 
-const row = { ingredientId: true, quantity: true, lowStockLevel: true, ingredient: { select: { name: true, unit: true } } } as const;
+export const row = { ingredientId: true, quantity: true, lowStockLevel: true, ingredient: { select: { name: true, unit: true } } } as const;
 
-const toRow = ({ ingredient, ...rest }: Omit<StockRow, 'name' | 'unit'> & { ingredient: Pick<StockRow, 'name' | 'unit'> }): StockRow => ({
+export const toRow = ({ ingredient, ...rest }: Omit<StockRow, 'name' | 'unit'> & { ingredient: Pick<StockRow, 'name' | 'unit'> }): StockRow => ({
   ...rest,
   ...ingredient,
 });
