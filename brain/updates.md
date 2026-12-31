@@ -7,6 +7,7 @@ A short note for each work session: what was done, what was learned and what is 
 **Done**
 - A head office role, a report that compares all branches, and its page
 - 185 automated tests and 4 browser tests pass
+- The first nightly reset ran on the live site at 6 am. The three old orders are gone
 
 **Learned**
 - Prisma leaves out a filter whose value is undefined. For a user without a branch, a branch filter could then return every branch. The check sits in one place, so a new address can't forget it
