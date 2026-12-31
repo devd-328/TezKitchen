@@ -14,7 +14,7 @@ A short note for each work session: what was done, what was learned and what is 
 - PostgreSQL can't use a new role in the same transaction that adds it, so the rule about it has its own migration
 
 **Not done**
-- The live database doesn't have the migrations or the head office login yet
+- The migrations and the head office login are on the live database, but nobody has logged in there as head office yet
 - Only tried with two branches, not with 150
 
 ## Dec 30, 2026: ready to share

@@ -6,7 +6,7 @@ Start here. This folder keeps what you need to remember between work sessions.
 
 **Updated:** Dec 31, 2026
 **Stage:** versions 1 and 1.1 are finished and live at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app). Version 1.2, the head office page, is built. All 30 steps in [plan.md](plan.md) are done.
-**Next:** run the version 1.2 migrations on the live database and add the head office login there. Three checks in [tests.md](tests.md) need a person.
+**Next:** log in as head office on the live site once, to see that it works there. Three checks in [tests.md](tests.md) need a person.
 
 ## Files
 
