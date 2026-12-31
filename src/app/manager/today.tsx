@@ -8,6 +8,7 @@ import { dayText, timeText, type DailyReport } from '../../lib/report.ts';
 import { amount, isLow, type StockRow } from '../../lib/stock.ts';
 import { useLoaded } from '../../lib/use-loaded.ts';
 import { HourChart } from './hour-chart.tsx';
+import { SalesDayPicker } from './sales-day-picker.tsx';
 import shared from './manager.module.css';
 import styles from './today.module.css';
 
@@ -37,15 +38,7 @@ export function Today() {
           </button>
         </p>
       )}
-      <label className={styles.date}>
-        Sales day
-        <input type="date" value={date || data?.date || ''} onChange={(event) => setDate(event.target.value)} />
-        {date && (
-          <button type="button" onClick={() => setDate('')}>
-            Back to today
-          </button>
-        )}
-      </label>
+      <SalesDayPicker date={date} shown={data?.date} onChange={setDate} />
       {!data && !error && <p role="status">Loading sales…</p>}
       {data && (
         <section className={styles.hero}>

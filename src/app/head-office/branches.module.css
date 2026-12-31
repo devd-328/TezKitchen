@@ -1,0 +1,133 @@
+/* These tiles sit beside the total, not below it. */
+div.tiles {
+  margin-top: 0;
+}
+
+.card {
+  padding: 20px 24px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.card p {
+  margin: 4px 0 12px;
+  color: var(--muted);
+}
+
+.card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.card th,
+.card td {
+  padding: 12px 24px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+}
+
+.card thead th {
+  border-color: var(--border);
+  font-size: 14px;
+}
+
+.card tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.card tbody th {
+  font-size: 18px;
+}
+
+.card th:first-child,
+.card th:nth-child(2),
+.card td:nth-child(2),
+.card th:last-child,
+.card td:last-child {
+  text-align: left;
+}
+
+.card td:nth-child(2) {
+  width: 24%;
+}
+
+.bar {
+  display: block;
+  margin-top: 6px;
+}
+
+.bar > span {
+  display: block;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+  background: var(--green);
+}
+
+.card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card li strong {
+  color: var(--error);
+  white-space: nowrap;
+}
+
+/* On a smaller screen each branch becomes a block, with a name beside every number. */
+@media (max-width: 999px) {
+  .card thead {
+    display: none;
+  }
+
+  .card table,
+  .card tbody {
+    display: block;
+  }
+
+  .card tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .card tbody tr > * {
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .card tbody th,
+  .card td:nth-child(2),
+  .card td:last-child {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .card td::before {
+    content: attr(data-name);
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 719px) {
+  .card {
+    padding: 16px;
+  }
+}
