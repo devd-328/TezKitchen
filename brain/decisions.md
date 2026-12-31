@@ -4,6 +4,8 @@ Newest first. When a decision is reversed, mark the old one "Replaced" instead o
 
 | Date | Decision | Why | What we gave up |
 |---|---|---|---|
+| Dec 31, 2026 | Head office has no branch, instead of a pretend branch called "Head office" | A pretend branch would show up in reports, stock and counters | The branch of a user can now be empty, so the server and the database both check it |
+| Dec 31, 2026 | The head office page reloads every 30 seconds and has no live messages | Each live channel is locked to one branch, and a summary doesn't need that rule loosened | A new order can take 30 seconds to appear there |
 | Dec 29, 2026 | The browser prints the receipt, not a printer package | It works with any printer the device knows, and without internet | The cashier sees the browser's print window each time, and the cash drawer can't be opened |
 | Dec 29, 2026 | The cash received is not saved | The total and the payment type are enough for the reports, and the database stays the same | A dispute about the change can't be looked up later |
 | Dec 29, 2026 | A receipt can be printed only until the next order starts | It covers the normal case without a new screen | No reprint later. That would be a button in Open orders |

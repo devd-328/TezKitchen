@@ -2,6 +2,20 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Dec 31, 2026: version 1.2, steps 28 to 30
+
+**Done**
+- A head office role, a report that compares all branches, and its page
+- 185 automated tests and 4 browser tests pass
+
+**Learned**
+- Prisma leaves out a filter whose value is undefined. For a user without a branch, a branch filter could then return every branch. The check sits in one place, so a new address can't forget it
+- PostgreSQL can't use a new role in the same transaction that adds it, so the rule about it has its own migration
+
+**Not done**
+- The live database doesn't have the migrations or the head office login yet
+- Only tried with two branches, not with 150
+
 ## Dec 30, 2026: ready to share
 
 **Done**

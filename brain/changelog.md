@@ -22,6 +22,7 @@ Group changes under Added, Changed, Fixed or Removed. Newest version first.
 - The counter page opens and refreshes without internet, with the last saved menu.
 - Managers see the day's sales, order count, best sellers and offline orders with a wrong price, for today or any earlier day.
 - Managers see how much of the day's sales was cash and how much was card.
+- Head office staff compare the sales, payments, orders and low stock of all branches on one page. They can't change anything.
 - A chart shows the day's sales by hour, from 12 pm to 3 am.
 - Managers can turn a menu item off, and the counters stop selling it within 30 seconds.
 - Managers have a stock page. They enter deliveries and waste, and see which ingredients are low.

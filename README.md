@@ -21,7 +21,8 @@ It is a portfolio project with an invented restaurant and made-up data.
 - **Counter:** build an order with notes in English or Urdu, take cash or card, see the change, print a receipt, cancel an order, and work without internet.
 - **Kitchen:** see orders oldest first with their waiting time, and move them to Preparing and Ready with one tap.
 - **Manager:** see sales by day and hour, cash and card totals, best sellers and low stock, enter deliveries, and take an item off the menu.
-- Each person sees only their own branch and the screens for their role.
+- **Head office:** compare sales, payments, orders and low stock of all branches on one page.
+- Everyone else sees only their own branch and the screens for their role.
 
 ## How an order travels
 
@@ -85,6 +86,7 @@ Log in with the password you chose:
 | `sana@tezkitchen.example` | The counter |
 | `imran@tezkitchen.example` | The kitchen |
 | `bilal@tezkitchen.example` | The manager pages |
+| `zara@tezkitchen.example` | The head office page |
 
 Use a separate browser window in private mode for each person, because one browser holds one login. To open the counter without internet, run the finished version: `npm run build`, then `npm start`.
 

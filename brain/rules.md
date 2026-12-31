@@ -6,7 +6,7 @@ How we work on the code. Business rules, such as when an order can be cancelled,
 
 1. An order and its stock change are saved in one transaction.
 2. The server works out online prices. It never trusts a price from the browser, except for flagged offline orders.
-3. The branch comes from the logged-in user, never from the request.
+3. The branch comes from the logged-in user, never from the request. Only `GET /reports/branches` reads across branches, and it changes nothing.
 4. Every API route checks login, role and branch.
 5. A waiting order is deleted from the browser only after the server confirms it.
 6. Passwords are hashed. Passwords, keys and database links never go into the code, Git, logs or this folder.

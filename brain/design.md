@@ -120,6 +120,12 @@ White text on a coloured label.
 - Below it: low stock, best sellers, flagged orders and sales by hour.
 - Stock and Menu are separate pages in the header, for stock changes (S3) and item availability (M3).
 
+### Head office (laptop or tablet)
+
+- The top shows the sales of all branches, with cash, card, orders and flagged orders.
+- Below it is one row for each branch, best sales first, with a bar to compare sales and a list of what is low now.
+- Below 1000 px each branch becomes a block, with a name beside every number.
+
 ### Screen sizes
 
 Checked in the mockup at 1920, 1280, 1024, 800 and 390 px wide.

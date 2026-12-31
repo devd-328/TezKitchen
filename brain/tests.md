@@ -66,6 +66,8 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] Requests without a login are refused
 - [x] Every route refuses the roles that shouldn't use it
 - [x] **A Lahore manager can't read or change Karachi's data**
+- [x] Head office, which has no branch, is refused at every branch address
+- [x] The database refuses a head office user with a branch, and anyone else without one
 - [x] A live-update token can't join another branch's channel. Also checked on Supabase itself on Dec 26
 - [x] The Supabase Data API can't read any table. Checked by hand on Dec 23, and a test checks that every table is locked
 
@@ -76,6 +78,8 @@ Most tests should be API tests, because the most important rules live in the API
 - [x] An order at 1:30 am counts toward the previous day
 - [x] Orders at 4:59 am and 5:00 am land on different sales days
 - [x] A late offline order counts on the day it was placed
+- [x] Head office sees the same numbers as each branch's own manager
+- [x] A branch without orders is still listed
 
 ## Check by hand before a demo
 
