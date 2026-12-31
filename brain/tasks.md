@@ -45,3 +45,9 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [x] Print a receipt (C10)
 - [x] Cash and card totals (M6)
 - [x] New demo video and pictures that show version 1.1
+
+## Version 1.2: head office
+
+- [x] A role that belongs to no branch (H3)
+- [x] Compare all branches, with low stock (H1, H2)
+- [ ] Add the migrations and the head office login to the live database

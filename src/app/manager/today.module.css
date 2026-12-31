@@ -201,4 +201,8 @@
   .sales {
     font-size: 42px;
   }
+
+  .tiles .money {
+    font-size: 21px;
+  }
 }
