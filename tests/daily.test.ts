@@ -64,7 +64,7 @@ test.each([undefined, '', 'off', 'ON', 'On', 'on ', 'true', '1', 'yes'])('with t
 });
 
 test('one real staff account stops the reset, even when it is switched on', async () => {
-  const { branchId, passwordHash } = await db.user.findFirstOrThrow();
+  const { branchId, passwordHash } = await db.user.findFirstOrThrow({ where: { role: 'MANAGER' } });
   await db.user.create({ data: { name: 'Owner', email: 'owner@real-restaurant.pk', role: 'MANAGER', branchId, passwordHash } });
   await place();
   expect((await run()).status).toBe(409);

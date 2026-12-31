@@ -14,6 +14,7 @@ const staff = [
   { name: 'Hira', role: 'CASHIER', branchId: 'karachi' },
   { name: 'Kamran', role: 'KITCHEN', branchId: 'karachi' },
   { name: 'Ayesha', role: 'MANAGER', branchId: 'karachi' },
+  { name: 'Zara', role: 'HEAD_OFFICE', branchId: null },
 ] as const;
 
 const recipes: Record<(typeof menu)[number]['id'], Record<string, number>> = {

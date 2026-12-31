@@ -1,13 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import type { Role } from '../src/generated/prisma/enums.ts';
+import { currentUser } from '../src/server/access.ts';
 import { app } from '../src/server/app.ts';
 import { db } from '../src/server/db.ts';
 import { startingMenu, startingStock } from '../src/server/sample-data.ts';
 import { loginAs, post, useApi } from './server.ts';
 
 const api = useApi();
-const PEOPLE: Record<Role, string> = { CASHIER: 'sana', KITCHEN: 'imran', MANAGER: 'bilal' };
+const PEOPLE: Record<Role, string> = { CASHIER: 'sana', KITCHEN: 'imran', MANAGER: 'bilal', HEAD_OFFICE: 'zara' };
 const ROLES = Object.keys(PEOPLE) as Role[];
 const who: Record<string, { cookie: string }> = {};
 
@@ -34,7 +35,7 @@ const ROUTES: Record<string, Role[] | 'PUBLIC' | 'SECRET'> = {
   'POST /api/auth/logout': 'PUBLIC',
   'GET /api/daily': 'SECRET',
   'GET /api/counters': ['CASHIER', 'MANAGER'],
-  'GET /api/realtime/token': ['CASHIER', 'KITCHEN', 'MANAGER'],
+  'GET /api/realtime/token': ['CASHIER', 'KITCHEN', 'MANAGER', 'HEAD_OFFICE'],
   'GET /api/menu': ['CASHIER', 'MANAGER'],
   'PATCH /api/menu/:id/availability': ['MANAGER'],
   'GET /api/orders': ['CASHIER', 'KITCHEN', 'MANAGER'],
@@ -79,6 +80,12 @@ test.each(guarded)('%s needs a login and one of: %s', async (route, roles) => {
     // An order step has its own rules per status, tested in order-status.test.ts.
     if (!route.includes('/status')) expect([role, status === 403]).toEqual([role, !roles.includes(role)]);
   }
+});
+
+test('a branch address refuses head office, even if someone allows the role there by mistake', () => {
+  const as = (branchId: string | null) => ({ locals: { user: { branchId } } }) as unknown as Parameters<typeof currentUser>[0];
+  expect(() => currentUser(as(null))).toThrow('Your role can’t do this.');
+  expect(currentUser(as('lahore')).branchId).toBe('lahore');
 });
 
 test('nobody in Lahore can read or change anything of Karachi’s', async () => {

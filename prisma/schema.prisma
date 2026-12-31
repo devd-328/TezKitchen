@@ -13,6 +13,7 @@ enum Role {
   CASHIER
   KITCHEN
   MANAGER
+  HEAD_OFFICE
 }
 
 enum Category {
@@ -68,8 +69,9 @@ model User {
   email        String  @unique
   passwordHash String
   role         Role
-  branchId     String
-  branch       Branch  @relation(fields: [branchId], references: [id])
+  /// Empty for head office, and only for head office. The database checks this.
+  branchId     String?
+  branch       Branch? @relation(fields: [branchId], references: [id], onDelete: Restrict)
   orders       Order[]
 }
 

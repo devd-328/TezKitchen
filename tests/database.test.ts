@@ -15,7 +15,7 @@ const counts = async () => ({
 
 test('the sample data has everything the PRD asks for, and running it twice changes nothing', async () => {
   const before = await counts();
-  expect(before).toMatchObject({ branches: 2, counters: 4, users: 6, menu: 10, deals: 2 });
+  expect(before).toMatchObject({ branches: 2, counters: 4, users: 7, menu: 10, deals: 2 });
 
   const bun = { branchId_ingredientId: { branchId: 'lahore', ingredientId: 'bun' } };
   await db.branchStock.update({ where: bun, data: { quantity: 7 } });
@@ -58,6 +58,14 @@ test('the database refuses a second order with the same browser ID', async () =>
   const saved = await db.order.create({ data: order });
   await expect(db.order.create({ data: order })).rejects.toMatchObject({ code: 'P2002' });
   await db.order.delete({ where: { id: saved.id } });
+});
+
+test('only head office has no branch', async () => {
+  const change = (name: string, data: { role?: 'MANAGER'; branchId?: string | null }) =>
+    db.user.update({ where: { email: `${name}@tezkitchen.example` }, data });
+  await expect(change('bilal', { branchId: null })).rejects.toThrow('User_only_head_office_has_no_branch');
+  await expect(change('zara', { branchId: 'lahore' })).rejects.toThrow('User_only_head_office_has_no_branch');
+  await expect(change('zara', { role: 'MANAGER' })).rejects.toThrow('User_only_head_office_has_no_branch');
 });
 
 test('every table refuses direct access through Supabase', async () => {

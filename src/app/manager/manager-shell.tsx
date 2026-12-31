@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Header } from '../../components/header.tsx';
-import { requireRole } from '../../server/page.ts';
+import { requireBranchRole } from '../../server/page.ts';
 import styles from './manager.module.css';
 
 const PAGES = [
@@ -12,7 +12,7 @@ const PAGES = [
 
 /** The header around every manager page. It also checks the role, so no page can forget to. */
 export async function ManagerShell({ page, children }: { page: (typeof PAGES)[number][0]; children: ReactNode }) {
-  const user = await requireRole('MANAGER');
+  const user = await requireBranchRole('MANAGER');
   return (
     <>
       <Header place={user.branch.name} name={user.name}>

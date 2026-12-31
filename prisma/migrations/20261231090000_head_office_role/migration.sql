@@ -1,0 +1,5 @@
+-- AlterEnum
+ALTER TYPE "Role" ADD VALUE 'HEAD_OFFICE';
+
+-- AlterTable
+ALTER TABLE "User" ALTER COLUMN "branchId" DROP NOT NULL;

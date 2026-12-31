@@ -1,6 +1,6 @@
 import express, { type ErrorRequestHandler } from 'express';
 import { salesDayStart } from '../lib/sales-day.ts';
-import { allow, currentUser, sameSiteOnly } from './access.ts';
+import { allow, anyUser, currentUser, sameSiteOnly } from './access.ts';
 import { auth } from './auth.ts';
 import { daily } from './daily.ts';
 import { db } from './db.ts';
@@ -43,8 +43,10 @@ app.get('/api/counters', allow('CASHIER', 'MANAGER'), async (_req, res) => {
   );
 });
 
-app.get('/api/realtime/token', allow('CASHIER', 'KITCHEN', 'MANAGER'), (_req, res) => {
-  const access = liveAccess(currentUser(res).branchId);
+app.get('/api/realtime/token', allow('CASHIER', 'KITCHEN', 'MANAGER', 'HEAD_OFFICE'), (_req, res) => {
+  // A channel belongs to one branch, so head office gets none. Its page reloads by itself.
+  const { branchId } = anyUser(res);
+  const access = branchId && liveAccess(branchId);
   if (access) res.json(access);
   else res.status(204).end();
 });
