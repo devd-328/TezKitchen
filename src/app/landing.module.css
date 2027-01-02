@@ -1,5 +1,6 @@
-/* Each band looks like the place the order is in: green counter, dark kitchen, light office. */
 .band,
+.try,
+.trouble,
 .demo,
 .roles,
 .footer {
@@ -7,7 +8,6 @@
   padding-inline: max(20px, calc((100% - 1120px) / 2));
 }
 
-/* The order stays in the right column all the way down, so the eye can follow it. */
 .band {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;
@@ -23,7 +23,8 @@
 }
 
 .band h1,
-.band h2,
+.try h2,
+.trouble h2,
 .demo h2,
 .roles h2 {
   margin: 0 0 16px;
@@ -38,7 +39,8 @@
   line-height: 1.05;
 }
 
-.band h2,
+.try h2,
+.trouble h2,
 .demo h2,
 .roles h2 {
   font-size: clamp(30px, 3.6vw, 44px);
@@ -112,8 +114,7 @@
   text-align: center;
 }
 
-.receipt .number,
-.ticket .number {
+.number {
   font-size: 44px;
   line-height: 1.2;
   font-weight: 800;
@@ -153,114 +154,58 @@
   text-align: right;
 }
 
-.kitchen {
-  background: #101a16;
-  color: #f1f4f0;
-}
-
-.ticket {
-  border-radius: 8px;
-  overflow: hidden;
-  background: #1c2a24;
-  font-size: 22px;
-}
-
-.ticket p {
-  margin: 12px 20px;
-}
-
-.ticket b {
-  display: inline-block;
-  min-width: 36px;
-}
-
-.ticket strong {
-  display: block;
-  margin-left: 36px;
-  color: var(--turmeric);
-}
-
-.strip {
-  padding: 8px 20px;
-  display: flex;
-  justify-content: space-between;
-  background: var(--new);
-  color: var(--white);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.start {
-  margin: 20px;
-  padding: 20px;
-  border-radius: 8px;
-  background: var(--turmeric);
-  color: var(--ink);
-  font-weight: 800;
-  text-align: center;
-}
-
-.stock {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 20px;
-}
-
-.stock caption {
-  padding-bottom: 8px;
-  color: var(--muted);
-  font-size: 16px;
-  text-align: left;
-}
-
-.stock th,
-.stock td {
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  font-weight: 400;
-  text-align: left;
-}
-
-.stock td {
-  font-weight: 800;
-  text-align: right;
-}
-
-.offline {
-  background: #dde5dd;
-}
-
-.banner {
-  padding: 14px 20px;
-  border-radius: 8px;
-  background: var(--error);
-  color: var(--white);
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.waiting {
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.waiting span {
-  padding: 24px 0;
-  border: 2px dashed var(--border);
-  border-radius: 8px;
-  background: var(--white);
-  font-size: 24px;
-  font-weight: 800;
-  text-align: center;
-}
-
+.try,
 .demo {
   padding-block: 88px;
 }
 
-.demo p {
+.trouble {
+  padding-block: 88px;
+  background: #101a16;
+  color: #f1f4f0;
+}
+
+.trouble dl {
+  margin: 0;
+}
+
+.trouble dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 4px 48px;
+  padding: 20px 0;
+  border-top: 1px solid #33443c;
+  font-size: 18px;
+}
+
+.trouble dt {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--turmeric);
+}
+
+.trouble dd {
+  margin: 0;
+}
+
+.demo figure {
+  margin: 40px 0 0;
+}
+
+.demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.demo figcaption {
+  margin-top: 12px;
+}
+
+.try > p,
+.demo > p {
   margin: 0 0 24px;
   font-size: 18px;
 }
@@ -345,6 +290,8 @@
     animation: none;
   }
 
+  .try,
+  .trouble,
   .demo {
     padding-block: 48px;
   }
@@ -353,6 +300,7 @@
     padding-bottom: 48px;
   }
 
+  .trouble dl div,
   .roles dl div {
     grid-template-columns: minmax(0, 1fr);
   }

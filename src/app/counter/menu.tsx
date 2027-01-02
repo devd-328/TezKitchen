@@ -48,7 +48,7 @@ export function Menu({ items, lines, onAdd, locked = false }: Props) {
 
 type TileProps = { item: MenuEntry; count: number; locked: boolean; onAdd: (itemId: string) => void };
 
-function Tile({ item, count, locked, onAdd }: TileProps) {
+export function Tile({ item, count, locked, onAdd }: TileProps) {
   return (
     <li data-category={item.category}>
       <button

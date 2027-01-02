@@ -1,25 +1,27 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import demoPoster from '../../docs/demo.png';
+import manager from '../../docs/manager.png';
 import { FoodArt } from '../components/food-art.tsx';
 import header from '../components/header.module.css';
 import welcome from '../components/welcome.module.css';
 import { HOME } from '../lib/roles.ts';
 import { pageUser } from '../server/page.ts';
+import { ingredients, menu, recipes } from '../server/sample-data.ts';
+import { Branch } from './branch.tsx';
 import styles from './landing.module.css';
 
 const CODE = 'https://github.com/devd-328/TezKitchen';
 
-/** What the order in the pictures takes from stock: 2 Crispy Burgers and 1 Fries, by the sample recipes. */
-const USED = [
-  ['Buns', '−2'],
-  ['Chicken fillets', '−2'],
-  ['Mayo', '−40 g'],
-  ['Lettuce', '−30 g'],
-  ['Potatoes', '−120 g'],
-];
+/** The branch on this page starts with order A-014 from the receipt above it. */
+const ITEMS = ['crispy', 'wings', 'fries', 'soft'];
+const items = menu.filter(({ id }) => ITEMS.includes(id)).map((item) => ({ ...item, contents: null, isAvailable: true }));
+const stock = ingredients
+  .filter(([id]) => items.some((item) => id in recipes[item.id]))
+  .map(([ingredientId, name, unit, quantity, lowStockLevel]) => ({ ingredientId, name, unit, quantity, lowStockLevel }));
 
-/** The landing page. It follows one order down the page, from the counter to the kitchen to the stock. */
+/** The landing page, for anyone who is not logged in. */
 export default async function Home() {
   const user = await pageUser();
   if (user) redirect(HOME[user.role]);
@@ -38,10 +40,10 @@ export default async function Home() {
             <h1>Take the order. The kitchen already has it.</h1>
             <p>TezKitchen runs the counter, the kitchen screen and the stock for fast food branches in Pakistan.</p>
             <div className={styles.actions}>
-              <a href="#demo" className={styles.main}>
-                Watch the demo
+              <a href="#try" className={styles.main}>
+                Try it yourself
               </a>
-              <a href={CODE}>See the code</a>
+              <a href="#demo">Watch the demo</a>
             </div>
           </div>
           <div
@@ -78,76 +80,38 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className={`${styles.band} ${styles.kitchen}`}>
-          <div className={styles.text}>
-            <h2>A second later, the cook sees it</h2>
-            <p>
-              Nobody shouts and nobody refreshes. The oldest order comes first, notes stand out in English or Urdu, and an
-              order that waits 10 minutes turns red.
-            </p>
-          </div>
-          <div
-            className={styles.ticket}
-            role="img"
-            aria-label="Kitchen ticket for the same order, A-014. It is new, and its button says Start preparing."
-          >
-            <div className={styles.strip}>
-              <span>New</span>
-              <span>Just now</span>
-            </div>
-            <p className={styles.number}>A-014</p>
-            <p>
-              <b>2</b>Crispy Burger
-              <strong>No onions</strong>
-            </p>
-            <p>
-              <b>1</b>Fries
-            </p>
-            <div className={styles.start}>Start preparing</div>
-          </div>
+        <section id="try" className={styles.try}>
+          <h2>Now run the branch yourself</h2>
+          <p>A-014 is waiting in the kitchen. Cook it and take the next order. Then switch the internet off and keep selling.</p>
+          <Branch items={items} stock={stock} recipes={recipes} />
         </section>
 
-        <section className={styles.band}>
-          <div className={styles.text}>
-            <h2>The stock has already gone down</h2>
-            <p>
-              Every item has a recipe, so each sale takes the right amount of each ingredient. The manager gets a warning
-              while there is still time to order more.
-            </p>
-          </div>
-          <table className={styles.stock}>
-            <caption>Taken from stock for A-014</caption>
-            <tbody>
-              {USED.map(([name, amount]) => (
-                <tr key={name}>
-                  <th scope="row">{name}</th>
-                  <td>{amount}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-
-        <section className={`${styles.band} ${styles.offline}`}>
-          <div className={styles.text}>
-            <h2>Internet down? Keep selling.</h2>
-            <p>
-              The counter saves orders on the device and still prints receipts. When the connection is back, it sends each
-              order once, even if the first try was cut off halfway.
-            </p>
-          </div>
-          <div role="img" aria-label="The counter while offline, with 3 orders waiting to sync">
-            <div className={styles.banner}>Offline. 3 orders waiting to sync.</div>
-            <div className={styles.waiting}>
-              <span>A-015</span>
-              <span>A-016</span>
-              <span>A-017</span>
+        <section className={styles.trouble}>
+          <h2>What it does when things go wrong</h2>
+          <dl>
+            <div>
+              <dt>Two cashiers sell the last bun at the same moment</dt>
+              <dd>
+                The stock check and the change are one step in the database, so only one order gets it. The other cashier
+                sees what is short.
+              </dd>
             </div>
-          </div>
+            <div>
+              <dt>The connection drops while an order is being sent</dt>
+              <dd>
+                The order has its own ID from the start. The counter sends it again, and the server recognises it instead
+                of saving it twice.
+              </dd>
+            </div>
+            <div>
+              <dt>The cashier cancels just as the cook starts</dt>
+              <dd>The first tap wins, and the other person is told.</dd>
+            </div>
+          </dl>
         </section>
 
         <section id="demo" className={styles.demo}>
-          <h2>See it working</h2>
+          <h2>See the real app</h2>
           <p>102 seconds, with captions and no sound. You don’t need a login to watch.</p>
           <video
             controls
@@ -159,6 +123,14 @@ export default async function Home() {
             src="/demo.mp4"
             aria-label="Demo of TezKitchen"
           />
+          <figure>
+            <Image
+              src={manager}
+              alt="The manager page, with sales today, sales by hour, low stock, best sellers and flagged orders"
+              sizes="(max-width: 1160px) 100vw, 1120px"
+            />
+            <figcaption>The manager’s page after a day of made-up orders.</figcaption>
+          </figure>
         </section>
 
         <section className={styles.roles}>
