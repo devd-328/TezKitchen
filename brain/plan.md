@@ -88,4 +88,4 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 
 | Step | What | Needs | Status | Pull request | Proof |
 |---|---|---|---|---|---|
-| 31 | Landing page (P1), [issue 85](https://github.com/devd-328/TezKitchen/issues/85) | 27 | In review | [86](https://github.com/devd-328/TezKitchen/pull/86) | `tests/browser/landing.spec.ts`, and the finished build checked in a headless browser at 1280, 800 and 390 px, with the video playing |
+| 31 | Landing page (P1), [issue 85](https://github.com/devd-328/TezKitchen/issues/85) | 27 | In review | [86](https://github.com/devd-328/TezKitchen/pull/86) | `tests/browser/landing.spec.ts` covers both login cases and plays the pretend branch, online and offline. The finished build was checked in a headless browser at 1280, 800 and 390 px, with the video playing |

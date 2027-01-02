@@ -76,9 +76,10 @@ White text on a coloured label.
 
 ### Landing page
 
-- One order, A-014, moves down the right side of the page: a receipt, a kitchen ticket, then what it took from stock. Each part has the colours of the place it shows.
+- Order A-014 ties the page together. Its receipt is at the top, and its ticket is waiting in the pretend kitchen below.
+- The pretend branch shows counter, kitchen and stock side by side, in the colours of the real screens. Below 1100 px the counter is above the other two, and on a phone all three are stacked.
 - The receipt prints out of the turmeric line under the header. That is the only movement. It is off on phones and for people who ask for less motion.
-- The amounts come from the sample menu and recipes. If those change, change them here too.
+- The pretend branch reads the sample menu, stock and recipes. Only the prices on the receipt are typed in, so change those by hand.
 
 ### Counter (landscape tablet)
 

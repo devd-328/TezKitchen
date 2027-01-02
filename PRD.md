@@ -50,7 +50,7 @@ All features are needed for version 1, except M4, which can wait if time runs sh
 
 | ID | Requirement | Done when |
 |---|---|---|
-| P1 | Show visitors what the app does | The main address explains the app and plays the demo without a login. Someone who is logged in goes straight to their own screen |
+| P1 | Show visitors what the app does | Without a login, the main address explains the app, plays the demo video and lets visitors run a pretend branch: place orders, cook them, watch the stock and switch the internet off. Nothing they do reaches the server. Someone who is logged in goes straight to their own screen |
 
 ### Login
 
