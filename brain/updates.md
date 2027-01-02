@@ -2,6 +2,19 @@
 
 A short note for each work session: what was done, what was learned and what is next. Newest first. Changes to the app itself go in [changelog.md](changelog.md).
 
+## Jan 2, 2027: landing page, step 31
+
+**Done**
+- A landing page at the main address. It follows one order from the counter to the kitchen to the stock, then shows the demo video
+- 185 automated tests and 5 browser tests pass
+
+**Learned**
+- A visitor without a login cookie never reaches the database, so the page opens even when the database is asleep
+
+**Not done**
+- Not merged yet, so it is not on the live site
+- Not checked in Safari or on a real phone
+
 ## Dec 31, 2026: version 1.2, steps 28 to 30
 
 **Done**

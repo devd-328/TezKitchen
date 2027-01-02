@@ -51,3 +51,7 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 - [x] A role that belongs to no branch (H3)
 - [x] Compare all branches, with low stock (H1, H2)
 - [x] Add the migrations and the head office login to the live database
+
+## Version 1.3: landing page
+
+- [ ] Landing page (P1). Built and tested, waiting to be merged

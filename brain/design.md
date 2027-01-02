@@ -74,6 +74,12 @@ White text on a coloured label.
 
 ## Screens
 
+### Landing page
+
+- One order, A-014, moves down the right side of the page: a receipt, a kitchen ticket, then what it took from stock. Each part has the colours of the place it shows.
+- The receipt prints out of the turmeric line under the header. That is the only movement. It is off on phones and for people who ask for less motion.
+- The amounts come from the sample menu and recipes. If those change, change them here too.
+
 ### Counter (landscape tablet)
 
 ```text

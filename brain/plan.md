@@ -83,3 +83,9 @@ If step 7 is still blocked, build step 12 with reloading only. Live messages are
 | 28 | Head office role and login (H3), [issue 78](https://github.com/devd-328/TezKitchen/issues/78) | 5 | Done | [81](https://github.com/devd-328/TezKitchen/pull/81) | `tests/access.test.ts` tries the role on every address, and `tests/database.test.ts` checks that only this role has no branch |
 | 29 | Report that compares all branches (H1, H2), [issue 79](https://github.com/devd-328/TezKitchen/issues/79) | 28 | Done | [82](https://github.com/devd-328/TezKitchen/pull/82) | `tests/reports.test.ts` compares each branch with its own manager report. Two mistakes were made on purpose, and the tests caught both |
 | 30 | Head office page, [issue 80](https://github.com/devd-328/TezKitchen/issues/80) | 29 | Done | [83](https://github.com/devd-328/TezKitchen/pull/83) | `tests/browser/head-office.spec.ts`, and the page checked in a headless browser at 1280, 800 and 390 px. The live database has the migrations and the login since Dec 31 |
+
+## Version 1.3: landing page
+
+| Step | What | Needs | Status | Pull request | Proof |
+|---|---|---|---|---|---|
+| 31 | Landing page (P1), [issue 85](https://github.com/devd-328/TezKitchen/issues/85) | 27 | In review | PRLINK | `tests/browser/landing.spec.ts`, and the finished build checked in a headless browser at 1280, 800 and 390 px, with the video playing |

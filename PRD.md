@@ -1,6 +1,6 @@
 # TezKitchen PRD
 
-Version 4 · Updated Dec 31, 2026 · Dev Das
+Version 5 · Updated Jan 2, 2027 · Dev Das
 
 ## Overview
 
@@ -29,6 +29,8 @@ Version 1 is successful when all of these work in a live demo:
 
 **Version 1.2** adds a head office page that compares all branches (H1 to H3). It is view only. Still left out: opening one branch's full day, changing stock or the menu from head office, date ranges, exports, and adding branches.
 
+**Version 1.3** adds a landing page (P1), so someone without a login can see what the app does. Still left out: prices, a sign-up form and a contact form.
+
 ## Users and roles
 
 Each user belongs to one branch and only sees that branch's data. Head office is the one exception: it belongs to no branch and sees a summary of all of them.
@@ -42,7 +44,13 @@ Each user belongs to one branch and only sees that branch's data. Head office is
 
 ## Features
 
-All features are needed for version 1, except M4, which can wait if time runs short. C9, C10 and M6 belong to version 1.1, and H1 to H3 to version 1.2.
+All features are needed for version 1, except M4, which can wait if time runs short. C9, C10 and M6 belong to version 1.1, H1 to H3 to version 1.2, and P1 to version 1.3.
+
+### Landing page
+
+| ID | Requirement | Done when |
+|---|---|---|
+| P1 | Show visitors what the app does | The main address explains the app and plays the demo without a login. Someone who is logged in goes straight to their own screen |
 
 ### Login
 
