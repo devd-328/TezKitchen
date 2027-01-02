@@ -1,0 +1,365 @@
+/* Each band looks like the place the order is in: green counter, dark kitchen, light office. */
+.band,
+.demo,
+.roles,
+.footer {
+  /* Full-width colour, with the content never wider than 1120px. */
+  padding-inline: max(20px, calc((100% - 1120px) / 2));
+}
+
+/* The order stays in the right column all the way down, so the eye can follow it. */
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: center;
+  gap: 32px 80px;
+  padding-block: 88px;
+}
+
+.text p {
+  max-width: 34em;
+  margin: 0;
+  font-size: 20px;
+}
+
+.band h1,
+.band h2,
+.demo h2,
+.roles h2 {
+  margin: 0 0 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.band h1 {
+  margin-bottom: 24px;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.05;
+}
+
+.band h2,
+.demo h2,
+.roles h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.15;
+}
+
+.counter {
+  background: var(--green);
+  color: var(--white);
+  overflow: hidden;
+}
+
+/* Two classes, so the smaller paddings further down don't pull the receipt off the header. */
+.band.counter {
+  padding-top: 0;
+}
+
+.counter .text {
+  padding-top: 64px;
+}
+
+.counter :focus-visible {
+  outline-color: var(--turmeric);
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.actions a {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  font-size: 18px;
+}
+
+.actions .main {
+  padding: 0 28px;
+  border-radius: 8px;
+  background: var(--turmeric);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* The receipt comes out of the line under the header, as if that were the printer. */
+.receipt {
+  align-self: start;
+  color: var(--ink);
+  animation: print 1400ms steps(14) backwards;
+}
+
+@keyframes print {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.paper {
+  padding: 32px 24px 20px;
+  background: var(--white);
+}
+
+.paper p {
+  margin: 0;
+  text-align: center;
+}
+
+.receipt .number,
+.ticket .number {
+  font-size: 44px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.item small {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--line);
+}
+
+.total strong {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.total span:nth-child(even) {
+  text-align: right;
+}
+
+.kitchen {
+  background: #101a16;
+  color: #f1f4f0;
+}
+
+.ticket {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1c2a24;
+  font-size: 22px;
+}
+
+.ticket p {
+  margin: 12px 20px;
+}
+
+.ticket b {
+  display: inline-block;
+  min-width: 36px;
+}
+
+.ticket strong {
+  display: block;
+  margin-left: 36px;
+  color: var(--turmeric);
+}
+
+.strip {
+  padding: 8px 20px;
+  display: flex;
+  justify-content: space-between;
+  background: var(--new);
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.start {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--turmeric);
+  color: var(--ink);
+  font-weight: 800;
+  text-align: center;
+}
+
+.stock {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+}
+
+.stock caption {
+  padding-bottom: 8px;
+  color: var(--muted);
+  font-size: 16px;
+  text-align: left;
+}
+
+.stock th,
+.stock td {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+}
+
+.stock td {
+  font-weight: 800;
+  text-align: right;
+}
+
+.offline {
+  background: #dde5dd;
+}
+
+.banner {
+  padding: 14px 20px;
+  border-radius: 8px;
+  background: var(--error);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.waiting {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.waiting span {
+  padding: 24px 0;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.demo {
+  padding-block: 88px;
+}
+
+.demo p {
+  margin: 0 0 24px;
+  font-size: 18px;
+}
+
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.roles {
+  padding-bottom: 88px;
+}
+
+.roles dl {
+  margin: 0;
+}
+
+.roles dl div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+}
+
+.roles dt {
+  font-weight: 800;
+}
+
+.roles dd {
+  margin: 0;
+}
+
+.footer {
+  padding-block: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  background: var(--green);
+  color: var(--white);
+}
+
+.footer p {
+  margin: 0 auto 0 0;
+}
+
+.footer a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: inherit;
+}
+
+.footer :focus-visible {
+  outline-color: var(--turmeric);
+}
+
+@media (max-width: 999px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px 40px;
+    padding-block: 64px;
+  }
+}
+
+@media (max-width: 719px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 48px;
+  }
+
+  .counter .text {
+    padding-top: 48px;
+  }
+
+  /* The receipt is below the text here, so sliding in would cover the heading. */
+  .receipt {
+    animation: none;
+  }
+
+  .demo {
+    padding-block: 48px;
+  }
+
+  .roles {
+    padding-bottom: 48px;
+  }
+
+  .roles dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt {
+    animation: none;
+  }
+}
