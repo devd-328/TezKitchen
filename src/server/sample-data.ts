@@ -36,6 +36,20 @@ export const menu = [
   { id: 'family', name: 'Family Deal', category: 'DEALS', price: 2450, contents: '8 pc chicken, 2 Fries, 4 Soft Drinks' },
 ] as const;
 
+/** What one of each menu item takes from stock. */
+export const recipes: Record<(typeof menu)[number]['id'], Record<string, number>> = {
+  crispy: { bun: 1, fillet: 1, mayo: 20, lettuce: 15 },
+  double: { bun: 1, fillet: 2, mayo: 30, lettuce: 20 },
+  chicken: { 'chicken-piece': 2 },
+  wings: { wing: 6 },
+  fries: { potato: 120 },
+  slaw: { cabbage: 100, mayo: 25 },
+  soft: { cup: 1, cola: 300 },
+  water: { 'water-bottle': 1 },
+  solo: { bun: 1, fillet: 1, mayo: 20, lettuce: 15, potato: 120, cup: 1, cola: 300 },
+  family: { 'chicken-piece': 8, potato: 240, cup: 4, cola: 1200 },
+};
+
 export const startingStock = branches.flatMap((branch) =>
   ingredients.map(([ingredientId, , , quantity, lowStockLevel]) => ({
     branchId: branch.id,

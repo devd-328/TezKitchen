@@ -2,7 +2,7 @@
 // so running this twice changes nothing and never overwrites real orders or stock.
 import { hashPassword } from '../src/server/password.ts';
 import { db } from '../src/server/db.ts';
-import { branches, ingredients, menu, SAMPLE_EMAIL, startingMenu, startingStock } from '../src/server/sample-data.ts';
+import { branches, ingredients, menu, recipes, SAMPLE_EMAIL, startingMenu, startingStock } from '../src/server/sample-data.ts';
 
 const password = process.env.SEED_PASSWORD ?? '';
 if (password.length < 8) throw new Error('Set SEED_PASSWORD in .env to at least 8 characters.');
@@ -16,19 +16,6 @@ const staff = [
   { name: 'Ayesha', role: 'MANAGER', branchId: 'karachi' },
   { name: 'Zara', role: 'HEAD_OFFICE', branchId: null },
 ] as const;
-
-const recipes: Record<(typeof menu)[number]['id'], Record<string, number>> = {
-  crispy: { bun: 1, fillet: 1, mayo: 20, lettuce: 15 },
-  double: { bun: 1, fillet: 2, mayo: 30, lettuce: 20 },
-  chicken: { 'chicken-piece': 2 },
-  wings: { wing: 6 },
-  fries: { potato: 120 },
-  slaw: { cabbage: 100, mayo: 25 },
-  soft: { cup: 1, cola: 300 },
-  water: { 'water-bottle': 1 },
-  solo: { bun: 1, fillet: 1, mayo: 20, lettuce: 15, potato: 120, cup: 1, cola: 300 },
-  family: { 'chicken-piece': 8, potato: 240, cup: 4, cola: 1200 },
-};
 
 const users = await Promise.all(
   staff.map(async (person) => ({
