@@ -54,4 +54,4 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 
 ## Version 1.3: landing page
 
-- [ ] Landing page (P1). Built and tested, waiting to be merged
+- [x] Landing page with a pretend branch to try (P1)

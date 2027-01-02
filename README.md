@@ -6,7 +6,7 @@ It is a portfolio project with an invented restaurant and made-up data.
 
 [![Watch the demo: an order placed at the counter appears on the kitchen phone](docs/demo.png)](https://tez-kitchen.vercel.app/demo.mp4)
 
-**[Watch the demo](https://tez-kitchen.vercel.app/demo.mp4)** (102 seconds, no sound). It shows an order going from the counter to the kitchen, the change and receipt, orders taken without internet, and the manager pages. Try the app at [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app).
+**[Watch the demo](https://tez-kitchen.vercel.app/demo.mp4)** (102 seconds, no sound). It shows an order going from the counter to the kitchen, the change and receipt, orders taken without internet, and the manager pages. At [tez-kitchen.vercel.app](https://tez-kitchen.vercel.app) you can run a small pretend branch without a login.
 
 ![The counter screen with a burger order, a note that says "No onions", and the change from Rs 2,000](docs/counter.png)
 
