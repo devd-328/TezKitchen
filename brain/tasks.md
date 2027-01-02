@@ -55,3 +55,4 @@ From the four-week plan in the [PRD](../PRD.md#four-week-plan). The detailed ste
 ## Version 1.3: landing page
 
 - [x] Landing page with a pretend branch to try (P1)
+- [x] Preview picture for shared links
