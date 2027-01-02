@@ -157,6 +157,7 @@ export default async function Home() {
       </main>
       <footer className={styles.footer}>
         <p>A portfolio project by Dev Das. The restaurant and its data are made up.</p>
+        <a href="https://www.linkedin.com/in/dev-das-webdev/">Ask for a login on LinkedIn</a>
         <a href={CODE}>See the code</a>
         <Link href="/login">Log in</Link>
       </footer>

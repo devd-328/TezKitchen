@@ -9,12 +9,12 @@ A short note for each work session: what was done, what was learned and what is 
 - 185 automated tests and 6 browser tests pass
 - It is live, and was tried there in Chrome at laptop and phone size
 - A preview picture for shared links
+- A link to Dev's LinkedIn, for people who want a login
 
 **Learned**
 - A visitor without a login cookie never reaches the database, so the page opens even when the database is asleep
 
 **Not done**
-- No way to ask for a login yet. Dev has to choose the address
 - Not checked in Safari or on a real phone
 
 ## Dec 31, 2026: version 1.2, steps 28 to 30

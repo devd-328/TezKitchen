@@ -8,6 +8,7 @@ Group changes under Added, Changed, Fixed or Removed. Newest version first.
 
 ### Added
 
+- The landing page links to Dev's LinkedIn, for people who want a login.
 - Links to the site show a picture of an order at the counter and in the kitchen when they are shared.
 - The main address shows a landing page with the demo video and a small branch that visitors can run themselves. Before, people without a login only saw the login form.
 - Log in with email and password. After 5 wrong tries, that email has to wait 15 minutes.
