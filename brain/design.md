@@ -81,6 +81,10 @@ White text on a coloured label.
 - The receipt prints out of the turmeric line under the header. That is the only movement. It is off on phones and for people who ask for less motion.
 - The pretend branch reads the sample menu, stock and recipes. Only the prices on the receipt are typed in, so change those by hand.
 
+### Preview picture
+
+- `src/app/opengraph-image.png`, 1200 x 630 px. It shows when a link to the site is shared. It is a finished picture, so draw a new one if the headline or the colours change.
+
 ### Counter (landscape tablet)
 
 ```text

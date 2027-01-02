@@ -7,6 +7,10 @@ test('a visitor sees the landing page, and someone who is logged in goes to thei
   // Nothing is loaded before the visitor presses play, so a missing file would go unnoticed.
   const video = await page.getByLabel('Demo of TezKitchen').getAttribute('src');
   expect((await page.request.head(video!)).ok()).toBe(true);
+  // The picture people see when the link is shared. Its address names the live site, so only the path is tried here.
+  const picture = await page.locator('meta[property="og:image"]').getAttribute('content');
+  const { pathname, search } = new URL(picture!);
+  expect((await page.request.get(pathname + search)).headers()['content-type']).toBe('image/png');
   await page.getByRole('banner').getByRole('link', { name: 'Log in' }).click();
   await expect(page).toHaveURL(/\/login$/);
 

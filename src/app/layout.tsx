@@ -8,6 +8,8 @@ const sans = Noto_Sans({ subsets: ['latin'], weight: 'variable', variable: '--fo
 const urdu = Noto_Naskh_Arabic({ subsets: ['arabic'], weight: 'variable', variable: '--font-urdu' });
 
 export const metadata: Metadata = {
+  // Shared links need the full address of their picture.
+  metadataBase: new URL('https://tez-kitchen.vercel.app'),
   title: 'TezKitchen',
   description: 'Counter, kitchen and stock for fast food branches.',
 };
